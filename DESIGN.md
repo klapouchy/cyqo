@@ -370,7 +370,7 @@ A joined minus key, value and plus key in one frame (56px keys, 52px tall, value
 - **Toast:** inverted (`ink` background, `body` text), 2px corners, centred above the fascia, fades in 200ms.
 
 ### Lists and tables
-Route rows are 60px, divided by hairlines, with a hollow 8px lamp that fills green when selected; the selected and hovered row take `face`. Each row is two lines: the name at weight 500, then one 0.8125rem `legend` line of distance, climbing, climb count, route type, personal best and source. Tables right-align figures, left-align the first column, and put 0.75rem lowercase headers over a 1px ink rule; rows divide with hairlines.
+Route rows are 60px, divided by hairlines, with a hollow 8px lamp that fills green when selected; the selected and hovered row take `face`. Each row is two lines: the name at weight 500, then one 0.8125rem `legend` line of plan time, distance, climbing, personal best and source. The list is grouped under sticky label-type headings with a count at the right: road, gravel and mtb first, then training by purpose (recovery, endurance, tempo, sweet spot, threshold, VO2max, anaerobic, race days, tests); within a group the shortest comes first. The suggested route carries a small engraved NEXT mark beside its name. The list scrolls inside its column (72vh, 62vh on phones). Tables right-align figures, left-align the first column, and put 0.75rem lowercase headers over a 1px ink rule; rows divide with hairlines.
 
 ### Navigation
 The section selector bank (home, ride, rides, settings) in the top fascia beside the 1.5rem weight 700 wordmark. The first position, home, holds the riding log and the route library. At 760px and below it becomes a full-width four-across row. While riding, the top fascia is hidden entirely.
@@ -383,7 +383,7 @@ The route profile is drawn as a tuning scale: the road is a 2 to 4px line in the
 
 ### Riding log (signature)
 Home's one glass window: what to ride next and the evidence for it.
-- **Cue line:** across the top, at least 76px tall with 16px block padding and a hairline beneath: the instruction, an evidence line and the cue key (see Cue line).
+- **Cue line:** across the top, at least 76px tall with 16px block padding and a hairline beneath: a label-type legend that says what the line is ("suggested next ride", "unfinished ride" or "getting started"), the route name as the headline, a sentence giving the advice and its reason, and the cue key (see Cue line). With no rides logged the line explains the panel instead of naming a route, and the key offers an easy first ride.
 - **Cells:** three, divided by 1px `glass-hairline` lines, each under a label-type legend on one baseline ("last 7 days", "load · last 6 weeks", "last rides") with a hairline under it. The cells stay hidden until a ride is logged.
 - **Figures:** load, 4-week average, time, rides and distance for the last 7 days in a three-column grid. Load is the lead figure at 3rem across two cells; the rest are figure size. At 760px and below the lead is 2.25rem and the rest 1.375rem.
 - **Load scope:** six weekly bars, oldest first, each with its value above and its week date below. Past weeks are `glass-legend` at 55%; the current week is `rider-yellow` with its value in `glass-ink` and the label "now". The 4-week average is a 1px dashed `glass-legend` line across the bars, named in the caption by a dashed 10px by 2px key. At least 196px tall, 120px at 760px and below.

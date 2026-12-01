@@ -61,3 +61,10 @@ Behaviour:
 - Suggestion rules, first match wins: no rides; 10 or more days off; load 50% over the 4-week average; hard ride today or yesterday; three days in a row; no hard session in 7 days; two hard sessions and nothing over 90 minutes in 14 days; load 25% under average; otherwise the next steady route. Routes are classed easy, steady, long or hard from their pacing plan and the least recently ridden match is offered.
 
 System change approved by the owner (2026-12-01). Asked: "Keep the key beside the suggestion and widen the rule, or move the key off the glass?" Owner's answer: "Keep key, widen rule (Recommended)". The One Glass Rule now allows one small key in the cue line to answer it (reconnect, resume, show route); no other controls sit on the glass. Last-ride rows on the glass open their ride detail.
+
+Home, second pass (2026-12-01). Owner's feedback on the first build: "I see 8 routes - there should be at least 50 training rotues - also the homepage is confusing - Start with recovery - why it's there? redesign it".
+
+- The cue line now names itself with a legend, leads with the route name, and gives the advice and its reason in one sentence. With no rides logged it explains the panel and offers an easy first ride instead of issuing an unexplained instruction.
+- Built-in routes are topped up automatically once per library version, so an existing library is no longer left with empty types and a key at the bottom of the page.
+- 44 workouts added (52 in all). The list is grouped by type and, within training, by purpose; rows lead with plan time; the suggested route is marked NEXT.
+- Built-in sessions are classed for the suggestion by their group (a recovery ride is "easy" whatever its plan intensity).
