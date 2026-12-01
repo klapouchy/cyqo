@@ -80,3 +80,10 @@ Home, fourth pass (2026-12-01). Owner's request: "redesign index.html routes and
 - The getting-started panel is removed. The riding log appears only when there is a suggestion or an unfinished ride.
 - Filters move into one fascia of selector banks: type, minutes of plan time, and purpose when type is training. A "clear filters" key appears while any filter is on.
 - Route tiles lead their last line with plan time; training tiles show the hardest plan target instead of climbing.
+
+Settings, data folder (2026-12-01). Owner's question: "would it be possible to store the progres in md files or some sort of database locally - so it's easy to move it between computers or when a browser crashes so no data is lost".
+
+- "Your data" in Settings now has two headed parts: "Data folder" (one sentence on what it does, a lamp with the folder's state, and the keys "choose data folder", "reconnect", "change folder", "stop using it") and "Backup file" (the existing download and restore keys). Browsers without folder access see one sentence pointing at the backup file instead.
+- Lamp states: off (no folder), green (folder name and last save time), amber (permission needed again), red (folder can't be reached, with the browser's reason).
+- When the folder needs permission again, a notice on Home says new rides are only kept in the browser, with a "reconnect" key. It uses the existing notice component.
+- No new components or tokens.

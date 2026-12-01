@@ -13,6 +13,7 @@ An indoor training app for smart trainers (built for Garmin Tacx) that runs enti
 - Pause, auto-pause, save for later and resume; every ride saves itself as you go.
 - Post rides to Strava as Virtual Rides, or download `.tcx`. Import routes from Strava, Komoot, Ride with GPS or any `.gpx`.
 - New built-in routes are added to an existing library automatically, once per library version.
+- Optional **data folder** (Chrome or Edge on a computer): rides, imported routes and settings are also written to a folder on your disk as plain files, so they survive a browser crash and can move between computers. See [Your data](#your-data).
 - **Home** shows the last 7 days, six weeks of training load, your last rides and a suggestion for the next one. The suggestion comes from fixed rules over your ride history, computed in the browser; no AI model is involved.
 - Home shows every route with its elevation profile on one page, grouped by type and purpose, so you can compare them without opening each one. Search routes and filter them by type (road, gravel, mtb, training), by plan time and, for training, by purpose. Type is guessed on import and can be changed per route.
 - 52 built-in training workouts, grouped by purpose: recovery, endurance, tempo, sweet spot, threshold, VO2max, anaerobic, race days and tests. Each is a terrain profile built so the pacing plan turns it into the session in its name ("4 × 8 min climbs" plans as four 8-minute climbs at about 104% FTP for a 75 kg rider at 250 W). The first eight are also GPX files in [`workouts/`](workouts/).
@@ -32,7 +33,35 @@ The tracks in [`routes/`](routes/) (also embedded in `index.html`) are derived f
 
 ## Your data
 
-Everything (routes, rides, settings, Strava keys) stays in your browser's storage. Nothing is sent to a server. Use **Settings → Your data** to back up or move to another browser.
+Everything (routes, rides, settings, Strava keys) stays in your browser's storage. Nothing is sent to a server.
+
+Browser storage is tied to one browser on one computer, and clearing site data removes it. **Settings → Your data** gives two ways to keep a copy outside the browser:
+
+### Data folder (Chrome or Edge on a computer)
+
+Choose a folder on your disk and cyqo keeps it up to date by itself: every ride with its full recording, the routes you imported, and your settings. Rides are written a second or two after they change (once a minute while riding).
+
+```
+cyqo-data/
+  README.md        what the folder is
+  rides.md         your ride log as a Markdown table, newest first
+  rides/<id>.json  one file per ride, with its recording
+  routes/<id>.json one file per imported route
+  settings.json    FTP, weight, bike and drag figures, mode, difficulty, intensity, theme
+  deleted.json     ids of rides and routes you removed
+```
+
+- **After a browser crash or cleared site data:** open cyqo, choose the same folder, and everything in it is read back.
+- **A second computer:** put the folder somewhere that syncs (iCloud Drive, Dropbox, a USB stick) and choose it there too. Each ride, each route and the settings are merged separately and the newest copy wins; a browser with untouched default settings takes the folder's. Changes made on another computer are picked up when cyqo is opened or reloaded, not while it is running.
+- The browser may ask for permission to the folder again in a new session; a notice on Home says so, with a `reconnect` key. Until then, new rides are only kept in the browser.
+- Built-in routes are not written (every copy of cyqo has them), and Strava keys are never written.
+- `rides.md` is a readable copy; the `.json` files are what cyqo reads back.
+
+Safari, Firefox and phone browsers have no folder access; use the backup file there.
+
+### Backup file
+
+`download backup` saves everything in one file and `restore from backup` reads it in another browser.
 
 ## Licence and credits
 
