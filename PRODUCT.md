@@ -51,7 +51,7 @@ Runs entirely in the browser as one HTML file. No account, no server, no subscri
 
 ## Evidence on Hand
 
-- Eight built-in workouts with authored descriptions (`workouts/*.gpx`, embedded in `index.html`).
+- 52 built-in workouts: eight with authored descriptions (`workouts/*.gpx`, embedded as points) and 44 stored as terrain recipes, each generated and checked against the app's own pacing plan for a 75 kg rider at 250 W FTP. Requested by the owner on 2026-12-01 ("there should be at least 50 training rotues").
 - Eleven built-in real routes under 150 km for the road, gravel and mtb types (`routes/*.gpx`, embedded in `index.html`), requested by the owner on 2026-12-01 ("source routes for all of the categories - keep them under 150km"). Tracks are derived from OpenStreetMap (ODbL); sources and method are in `README.md`.
 - `README.md` feature list.
 - No testimonials, user counts, benchmarks or press. Do not invent any.

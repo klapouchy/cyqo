@@ -12,9 +12,10 @@ An indoor training app for smart trainers (built for Garmin Tacx) that runs enti
 - **Phone remote**: press *Phone*, scan the QR code, control the ride from the handlebars.
 - Pause, auto-pause, save for later and resume; every ride saves itself as you go.
 - Post rides to Strava as Virtual Rides, or download `.tcx`. Import routes from Strava, Komoot, Ride with GPS or any `.gpx`.
+- New built-in routes are added to an existing library automatically, once per library version.
 - **Home** shows the last 7 days, six weeks of training load, your last rides and a suggestion for the next one. The suggestion comes from fixed rules over your ride history, computed in the browser; no AI model is involved.
 - Search routes and filter them by type: road, gravel, mtb or training. Type is guessed on import and can be changed per route.
-- 8 built-in training workouts (FTP test, threshold, VO2max, over-unders, endurance, mountain day, punchy, recovery). The GPX files are in [`workouts/`](workouts/).
+- 52 built-in training workouts, grouped by purpose: recovery, endurance, tempo, sweet spot, threshold, VO2max, anaerobic, race days and tests. Each is a terrain profile built so the pacing plan turns it into the session in its name ("4 × 8 min climbs" plans as four 8-minute climbs at about 104% FTP for a 75 kg rider at 250 W). The first eight are also GPX files in [`workouts/`](workouts/).
 - 11 built-in real routes, all under 150 km, as GPX in [`routes/`](routes/):
   - **Road:** Mont Ventoux from Bédoin (21 km), Passo dello Stelvio from Prato (24 km), Sella Ronda (50 km), Tour of Flanders blue loop (80 km), Serra de Tramuntana from Andratx to Pollença (110 km).
   - **Gravel:** Strade Bianche (136 km), Strade Bianche gravel sectors (60 km), Salzburg – Genneralm gravel tour (91 km).
