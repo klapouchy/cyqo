@@ -41,13 +41,13 @@ colors:
   glass-on-target: "#4cc47a"
   glass-over: "#ff6557"
   glass-under: "#74b0f2"
-  road-descent: "#5f7f9c"
-  road-flat: "#4fae62"
-  road-rise: "#93bb4e"
-  road-climb: "#dd9440"
-  road-steep: "#e0703c"
-  road-severe: "#d9463c"
-  road-wall: "#b85bbd"
+  road-descent: "#7f9db1"
+  road-flat: "#a3a9a5"
+  road-rise: "#cdbb8e"
+  road-climb: "#e6a955"
+  road-steep: "#ec8742"
+  road-severe: "#e85f43"
+  road-wall: "#ea648d"
 typography:
   display:
     fontFamily: "\"Helvetica Neue\", Helvetica, \"Nimbus Sans\", \"Liberation Sans\", Arial, sans-serif"
@@ -190,6 +190,8 @@ components:
   selector-bank-on:
     backgroundColor: "{colors.face-recess}"
     textColor: "{colors.ink}"
+  selector-bank-disabled:
+    textColor: "{colors.lamp-off}"
   glass:
     backgroundColor: "{colors.glass}"
     textColor: "{colors.glass-ink}"
@@ -241,7 +243,7 @@ The screen is read from a phone on the bars up to a TV across the room, mid-effo
 A neutral, faintly green-grey body in two finishes, one near-black glass, and four signal hues that are never used for decoration.
 
 ### Primary
-- **Rider Yellow** (`rider-yellow`, edged with `rider-yellow-edge`): the rider and the rider's next action. On the glass it is the centre-tune needle, the "you" pointer on the route scale, the power trace and the ridden part of the map. On the body it is the go key (ride this, start ride, resume, done) with `ink-on-yellow` text. Also the text selection colour. It is identical in both finishes.
+- **Rider Yellow** (`rider-yellow`, edged with `rider-yellow-edge`): the rider and the rider's next action. On the glass it is the centre-tune needle, the "you" pointer on the route scale, the power trace, the ridden part of the map and the current week on the load scope. On the body it is the go key (ride this, start ride, resume, done) with `ink-on-yellow` text. Also the text selection colour. It is identical in both finishes.
 
 ### Secondary
 - **On Green** (`lamp-on` on the body, `glass-on-target` on the glass): on, connected, selected, on target, ahead of plan. Lamps, the active selector lamp, the checked switch track, the "on target" word under the meter.
@@ -250,7 +252,7 @@ A neutral, faintly green-grey body in two finishes, one near-black glass, and fo
 - **Busy Amber** (`lamp-busy`): a lamp that is connecting, waiting or holding an unfinished ride; it blinks at 1.2s when live.
 
 ### Tertiary
-- **Road ramp** (`road-descent`, `road-flat`, `road-rise`, `road-climb`, `road-steep`, `road-severe`, `road-wall`): gradient bands at below -2%, under 2%, 4%, 6%, 8%, 10% and above. Fills the route profile, the next 2 km strip, the scenic road edge, gradient percentages drawn on those charts, and the square chip beside a gradient figure or a climb row.
+- **Road ramp** (`road-descent`, `road-flat`, `road-rise`, `road-climb`, `road-steep`, `road-severe`, `road-wall`): gradient bands at below -2%, under 2%, 4%, 6%, 8%, 10% and above. Flat road is neutral grey and descents steel; climbs run one warm sequence from sand through ochre and orange to vermilion and rose, so colour appears only where the road has something to say. Draws the road line and tints the land beneath it on the route profile and the next 2 km strip, the scenic road edge, gradient percentages drawn on those charts, and the square chip beside a gradient figure or a climb row.
 
 ### Neutral
 - **Body** (`body` / `body-anthracite`): the page behind everything.
@@ -297,13 +299,15 @@ A neutral, faintly green-grey body in two finishes, one near-black glass, and fo
 
 ## Layout
 
-A sticky top fascia holds the wordmark, a four-position selector bank for the sections, and the device keys. Views sit in a column up to 1440px wide with a fluid side pad of `max(2vw, 16px)`. Spacing is a seven-step scale from 4px to 48px; 12px and 16px do most of the work, 32px separates panels, 48px separates sections.
+A sticky top fascia holds the wordmark, a four-position selector bank for the sections (home, ride, rides, settings), and the device keys. Views sit in a column up to 1440px wide with a fluid side pad of `max(2vw, 16px)`. Spacing is a seven-step scale from 4px to 48px; 12px and 16px do most of the work, 32px separates panels, 48px separates sections.
 
-Routes is a 340px list column beside a fluid detail column. Settings is an auto-fit grid of sections at least 400px wide, each opened by a 1px ink rule. Forms auto-fill at 170px minimum.
+Home, the first section, stacks three bands: the riding log glass across the full width; 32px beneath it the library bar, with the "Routes" heading and its count at the left and the type selector bank and a search field up to 300px wide at the right, wrapping when short of room; then a 340px route list column beside a fluid detail column, 32px apart. Settings is an auto-fit grid of sections at least 400px wide, each opened by a 1px ink rule. Forms auto-fill at 170px minimum.
 
 The glass is laid out as a grid whose gap is 1px over the glass hairline tone, so cells are divided by engraved lines rather than boxed. Riding layout: power cell (1.3fr) beside a 2x2 of secondary readings (1fr), then the cue across the full width, then the scopes (route scale 2.2fr beside next 2 km 1fr, trace beside map), then an eight-cell stats row.
 
-While riding, the ride view owns the viewport. At 900px wide and 600px tall or more the page locks to `100dvh` with no scroll, the top fascia and notices are hidden, rows flex to fill, and legends and the cue scale with viewport height. Below 720px tall the trace and map row is dropped. Below 900px wide the same fit applies in one column of scopes, the stats row shows only its three key cells, and the fascia docks full width to the bottom with safe-area padding. At 760px and below everything is one column, the section selector becomes a four-across row, and tables reflow to two-column rows.
+The riding log uses the same grid: the cue line across the top, then three cells in a 1.25fr / 1fr / 1.15fr row (figures, load scope, last rides), each opened by a legend on one shared baseline. At 1100px and below the figures run full width as a six-column strip with the scope and the rides side by side beneath; at 760px and below the three cells stack and the figures return to three columns.
+
+While riding, the ride view owns the viewport. At 900px wide and 600px tall or more the page locks to `100dvh` with no scroll, the top fascia and notices are hidden, rows flex to fill, and legends and the cue scale with viewport height. Below 720px tall the trace and map row is dropped. Below 900px wide the same fit applies in one column of scopes, the stats row shows only its three key cells, and the fascia docks full width to the bottom with safe-area padding. At 760px and below everything is one column, the section selector becomes a four-across row, the library bar's type bank and search field each take the full width, and tables reflow to two-column rows.
 
 Touch targets are 44px at minimum, 48px by default, 52 to 64px on the ride fascia and 72px on the phone remote.
 
@@ -314,7 +318,7 @@ Flat. There is no shadow anywhere in the system. Depth is tonal and comes in thr
 ### Named Rules
 **The Flat Fascia Rule.** Nothing casts a shadow or glows. A key is distinguished by its 1px edge and lighter cap, and answers a press by moving down 1px and taking the recess tone.
 
-**The One Glass Rule.** Live and recorded signals (numerals, meter, cue, charts, map, summaries) sit on the glass. Controls never do, except a single small key inside the cue when an alarm needs an immediate answer.
+**The One Glass Rule.** Live and recorded signals (numerals, meter, cue, charts, map, summaries, the riding log) sit on the glass. The cue line may carry one small neutral key that answers it: reconnect on a trainer alarm, resume for an unfinished ride, show route for a suggestion. No other controls sit on the glass, and the yellow key stays on the body.
 
 ## Shapes
 
@@ -336,7 +340,11 @@ Flat push keys: quiet until pressed, with one yellow key per screen.
 - **Focus:** 2px solid outline in `ink`, offset 2px (inset on selector positions and list rows); `glass-ink` on the glass.
 
 ### Selector bank
-A row of joined positions in one 2px-cornered frame, used for section navigation, view, and trainer mode. Each position carries a 6px lamp before its lowercase label; the active position takes `face-recess`, `ink` text and a green lamp. Positions are 44px tall, 52px on the ride fascia, divided by 1px `key-edge` lines.
+A row of joined positions in one 2px-cornered frame, used for section navigation, view, trainer mode, the route type filter in the library bar and the per-route type bank under the route name in the route detail. Each position carries a 6px lamp before its lowercase label; the active position takes `face-recess`, `ink` text and a green lamp. Positions are 44px tall, 52px on the ride fascia, divided by 1px `key-edge` lines.
+- **Counts:** a filter position may carry its count after the label (0.8125rem, 400, `legend`, 6px gap).
+- **Disabled:** a position with nothing behind it keeps its place with no fill and its label and count in `lamp-off`.
+- **Phones:** at 760px and below a type bank spans the full width and its positions share the row at 0.875rem with 8px side padding; the lamps stay and the counts are hidden.
+- **Type bank in the route detail:** sits beside a 0.8125rem `legend` "type" legend, 12px under the route name; pressing a position sets the route's type.
 
 ### Device keys and lamps
 Small keys (44px, 0.875rem) in the top fascia, each led by an 8px lamp: grey off, green connected, amber blinking while connecting. The same lamp-and-label pair, without a key, reports trainer, heart rate and demo rider on the ride fascia and row status in lists.
@@ -351,6 +359,7 @@ A joined minus key, value and plus key in one frame (56px keys, 52px tall, value
 - **Style:** `well` background, 1px `key-edge` border, 2px corners, 48px tall, 12px side padding, 1rem text. Placeholders are lowercase in `legend`.
 - **Labels:** above the field at 0.8125rem in `legend`, 6px gap.
 - **Focus:** the system 2px ink outline; no glow or border colour shift.
+- **Search:** the same field with the native search appearance reset. Its cancel control is redrawn as a 16px cross of two diagonal strokes in `legend`. Up to 300px wide in the library bar, full width at 760px and below.
 
 ### Cards / Containers
 - **Glass:** `glass` background, 6px corners, no border, cells divided by 1px `glass-hairline` lines, cell padding 12px by 16px (12px by 24px for the power cell and cue).
@@ -361,24 +370,38 @@ A joined minus key, value and plus key in one frame (56px keys, 52px tall, value
 - **Toast:** inverted (`ink` background, `body` text), 2px corners, centred above the fascia, fades in 200ms.
 
 ### Lists and tables
-Route rows are 60px, divided by hairlines, with a hollow 8px lamp that fills green when selected; the selected and hovered row take `face`. Tables right-align figures, left-align the first column, and put 0.75rem lowercase headers over a 1px ink rule; rows divide with hairlines.
+Route rows are 60px, divided by hairlines, with a hollow 8px lamp that fills green when selected; the selected and hovered row take `face`. Each row is two lines: the name at weight 500, then one 0.8125rem `legend` line of distance, climbing, climb count, route type, personal best and source. Tables right-align figures, left-align the first column, and put 0.75rem lowercase headers over a 1px ink rule; rows divide with hairlines.
 
 ### Navigation
-The section selector bank in the top fascia beside the 1.5rem weight 700 wordmark. At 760px and below it becomes a full-width four-across row. While riding, the top fascia is hidden entirely.
+The section selector bank (home, ride, rides, settings) in the top fascia beside the 1.5rem weight 700 wordmark. The first position, home, holds the riding log and the route library. At 760px and below it becomes a full-width four-across row. While riding, the top fascia is hidden entirely.
 
 ### Centre-tune meter (signature)
 A horizontal track on the glass, divided into twelfths by hairlines, with a lighter centre band for the on-target window and a 3px `glass-ink` centre line. The yellow needle travels left for under and right for over (180ms ease-out). Beneath it, the low and high limits sit at the ends in legend type, and the centre word gives the watt delta and state ("-7 W · on target") in blue, green or red. With no target the needle dims to 30%.
 
 ### Route scale and scopes (signature)
-The route profile is drawn as a tuning scale: road-ramp fills under a thin `glass-ink` ridge line, the ridden part dimmed, a yellow "you" pointer with a round head, a grey "plan" or "best" ghost pointer, and legend-grey axis figures on hairline grid lines. Captions sit top-left of each scope in label type with 10px by 2px keys for each trace. Power is yellow, target is `glass-ink`, heart rate is a dashed `glass-legend` line; red never draws a trace. Canvas labels are weight 500 and lowercase where they are legends.
+The route profile is drawn as a tuning scale: the road is a 2 to 4px line in the road-ramp colour over a glass-coloured land mass tinted 62% with the same colour, the ridden part dimmed, a yellow "you" pointer with a round head, a grey "plan" or "best" ghost pointer, and legend-grey axis figures on hairline grid lines. Captions sit top-left of each scope in label type with 10px by 2px keys for each trace. Power is yellow, target is `glass-ink`, heart rate is a dashed `glass-legend` line; red never draws a trace. Canvas labels are weight 500 and lowercase where they are legends.
+
+### Riding log (signature)
+Home's one glass window: what to ride next and the evidence for it.
+- **Cue line:** across the top, at least 76px tall with 16px block padding and a hairline beneath: the instruction, an evidence line and the cue key (see Cue line).
+- **Cells:** three, divided by 1px `glass-hairline` lines, each under a label-type legend on one baseline ("last 7 days", "load · last 6 weeks", "last rides") with a hairline under it. The cells stay hidden until a ride is logged.
+- **Figures:** load, 4-week average, time, rides and distance for the last 7 days in a three-column grid. Load is the lead figure at 3rem across two cells; the rest are figure size. At 760px and below the lead is 2.25rem and the rest 1.375rem.
+- **Load scope:** six weekly bars, oldest first, each with its value above and its week date below. Past weeks are `glass-legend` at 55%; the current week is `rider-yellow` with its value in `glass-ink` and the label "now". The 4-week average is a 1px dashed `glass-legend` line across the bars, named in the caption by a dashed 10px by 2px key. At least 196px tall, 120px at 760px and below.
+- **Last rides:** the three most recent rides as two-line rows of at least 56px (52px at 760px and below), divided by hairlines: the name at 0.9375rem weight 500 with an ellipsis, then the date at the left and time, power and load at the right in 0.8125rem `glass-legend`. Each row is pressable and opens its ride detail; hover takes a slightly lighter glass tone and focus draws the `glass-ink` outline inset by 2px.
+- **Responsive:** three cells above 1100px; figures full width with scope and rides side by side from 1100px down to 761px; stacked at 760px and below.
+
+### Library bar
+The strip between the riding log and the route list: "Routes" in title type with the count beside it at 1rem, 400, `legend` ("12", or "4 of 12" when filtered); the type selector bank (all, road, gravel, mtb, training) with counts and disabled zero-count positions; and the search field with a lowercase placeholder. Items share one line with a 16px gap and wrap with 12px between lines; 32px above and 16px below, 24px above at 760px and below.
 
 ### Cue line
-One instruction at a time across the full glass width, led by a lamp: green live, yellow blinking when paused, red on a dark red ground for an alarm, with the reconnect key at the right.
+One instruction at a time across the full glass width, led by a lamp: green live, yellow blinking when paused, red on a dark red ground for an alarm. One small key (44px, neutral) may sit at the right to answer the cue: reconnect on an alarm, resume for an unfinished ride, show route for a suggestion.
+
+On home the cue tops the riding log and adds a second line of evidence under the instruction (0.875rem, 400, `glass-legend`). Its lamp is green for a suggestion, yellow and blinking (the paused state) for an unfinished ride, and off when there is nothing to suggest. At 760px and below the evidence drops to 0.8125rem, the route facts are left out and the key wraps beneath the text.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put every live or recorded signal on the glass and every control on the body.
+- **Do** put every live or recorded signal on the glass and every control on the body; the one small key that answers the cue is the only control on the glass.
 - **Do** keep the glass identical in both finishes; only the body changes between off-white and anthracite.
 - **Do** set numerals at weight 500 and make them bigger, not bolder, when they matter more.
 - **Do** write legends, key labels and units in lowercase, and headings in sentence case.

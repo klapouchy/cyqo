@@ -40,6 +40,7 @@ Runs entirely in the browser as one HTML file. No account, no server, no subscri
 - Storage names are a compatibility contract and must not change: localStorage keys `fv.*`, IndexedDB database `faux-ventoux` (stores `routes`, `rides`, `tracks`), remote channel names `dot-remote-*` / `dotrc-*`, the `window.FV` test hook.
 - Web Bluetooth only exists in Chromium browsers; everything except trainer control must work without it (Demo rider).
 - Behaviour changes approved for the 2026-11 redesign: ride-mode controls (chrome hidden while riding, one Pause, the rest when paused or on demand, steppers instead of the slider); a trainer gate at Start (connect or ride in demo) and a persistent on-dashboard trainer-loss alarm; a full finish screen that reopens from Rides as a ride detail, with Strava primary only when connected; demo rides flagged and excluded from personal bests, ghosts and Strava.
+- Behaviour changes approved on 2026-12-01: the first tab is "home" in place of "routes"; it carries a riding log (last 7 days, six weeks of load, last three rides) and one next-ride suggestion. Asked how the suggestion should be produced, the owner chose "Rules only (Recommended)": fixed rules over ride history, no AI model loaded or fetched. Routes carry a type (road, gravel, mtb, training), guessed on import and editable, and can be filtered by type and searched. Demo rides are excluded from the log and the suggestion.
 - Undecided: imperial units, dashboard customisation, sorting or bulk actions in Rides.
 
 ## Brand Commitments
@@ -51,6 +52,7 @@ Runs entirely in the browser as one HTML file. No account, no server, no subscri
 ## Evidence on Hand
 
 - Eight built-in workouts with authored descriptions (`workouts/*.gpx`, embedded in `index.html`).
+- Eleven built-in real routes under 150 km for the road, gravel and mtb types (`routes/*.gpx`, embedded in `index.html`), requested by the owner on 2026-12-01 ("source routes for all of the categories - keep them under 150km"). Tracks are derived from OpenStreetMap (ODbL); sources and method are in `README.md`.
 - `README.md` feature list.
 - No testimonials, user counts, benchmarks or press. Do not invent any.
 

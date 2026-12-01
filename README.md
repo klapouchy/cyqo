@@ -12,7 +12,22 @@ An indoor training app for smart trainers (built for Garmin Tacx) that runs enti
 - **Phone remote**: press *Phone*, scan the QR code, control the ride from the handlebars.
 - Pause, auto-pause, save for later and resume; every ride saves itself as you go.
 - Post rides to Strava as Virtual Rides, or download `.tcx`. Import routes from Strava, Komoot, Ride with GPS or any `.gpx`.
+- **Home** shows the last 7 days, six weeks of training load, your last rides and a suggestion for the next one. The suggestion comes from fixed rules over your ride history, computed in the browser; no AI model is involved.
+- Search routes and filter them by type: road, gravel, mtb or training. Type is guessed on import and can be changed per route.
 - 8 built-in training workouts (FTP test, threshold, VO2max, over-unders, endurance, mountain day, punchy, recovery). The GPX files are in [`workouts/`](workouts/).
+- 11 built-in real routes, all under 150 km, as GPX in [`routes/`](routes/):
+  - **Road:** Mont Ventoux from Bédoin (21 km), Passo dello Stelvio from Prato (24 km), Sella Ronda (50 km), Tour of Flanders blue loop (80 km), Serra de Tramuntana from Andratx to Pollença (110 km).
+  - **Gravel:** Strade Bianche (136 km), Strade Bianche gravel sectors (60 km), Salzburg – Genneralm gravel tour (91 km).
+  - **MTB:** Karwendel loop (63 km), Seiser Alm hut tour (22 km), Tremalzo big tour (32 km).
+
+## Built-in routes: sources and licence
+
+The tracks in [`routes/`](routes/) (also embedded in `index.html`) are derived from OpenStreetMap, © OpenStreetMap contributors, and are available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). They are not covered by this repository's MIT licence.
+
+- Flanders, Strade Bianche, Salzburg – Genneralm, Karwendel, Seiser Alm and Tremalzo follow signed routes as mapped in OpenStreetMap route relations (ids are in each route's description), read through [Waymarked Trails](https://waymarkedtrails.org). "Strade Bianche gravel sectors" is km 19 to 79 of the full signed route.
+- Ventoux, Stelvio, Sella Ronda and Tramuntana were routed on OpenStreetMap roads between named places and passes with [BRouter](https://brouter.de).
+- Elevation is from SRTM (the four routed road routes) and EU-DEM, produced using Copernicus data and information funded by the European Union (the six signed routes), sampled through [Open Topo Data](https://www.opentopodata.org) and smoothed. Tunnels and bridges are interpolated. Expect terrain-model error on steep off-road sections: gradients there are approximate.
+- Unpaved distances come from OpenStreetMap surface tags.
 
 ## Your data
 
