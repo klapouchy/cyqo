@@ -137,8 +137,10 @@ dd small,.unit{font-size:max(.45em,11px);font-weight:400;letter-spacing:0;color:
 .rt:focus-visible{outline-offset:-2px}
 .rt .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.5em;font-weight:500;line-height:1.25}
 .rt .nm .pb{margin:0 0 0 6px}
-.rt canvas{display:block;width:100%;height:56px;background:var(--g-bg);border-radius:var(--r1)}
-.rt .mt{font-size:.8125rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt canvas{display:block;width:100%;height:64px;background:var(--g-bg);border-radius:var(--r1)}
+.rt .mt{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);font-size:.8125rem;color:var(--mute);white-space:nowrap}
+.rt .mt b{font-size:.9375rem;font-weight:500;color:var(--ink)}
+.rt .mt span{overflow:hidden;text-overflow:ellipsis}
 .lib .none{margin:0;padding:var(--s5) 0;color:var(--mute)}
 .lib .none .btn{margin-left:var(--s3)}
 #routeAdd{margin-top:var(--s7)}
@@ -182,7 +184,16 @@ dd small,.unit{font-size:max(.45em,11px);font-weight:400;letter-spacing:0;color:
 .lr:focus-visible{outline-offset:-2px}
 .lr .d,.lr .v{font-size:.8125rem;color:var(--g-mute);white-space:nowrap}
 .lr .n{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.libbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);margin:var(--s6) 0 var(--s4)}
+.libbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);margin:var(--s6) 0 var(--s3)}
+#log[hidden]+.libbar{margin-top:0}
+.libbar .lnk{font-size:.875rem;font-weight:400;color:var(--mute);min-height:44px}
+.libbar .lnk:hover{color:var(--ink)}
+.filt{align-items:center;gap:var(--s3) var(--s6);margin-bottom:var(--s6)}
+.frow{display:flex;align-items:center;gap:var(--s3);min-width:0}
+.frow.wide{flex-basis:100%}
+.frow .lg{flex:none;min-width:4.6em}
+.filt .seg button{min-height:44px}
+#purpSel{display:none}
 .libbar h2{margin:0 auto 0 0}
 .libbar h2 span{margin-left:var(--s2);font-size:1rem;font-weight:400;letter-spacing:0;color:var(--mute)}
 .libbar input{width:min(100%,300px)}
@@ -424,9 +435,10 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
   .conn button.dev span{overflow:hidden;text-overflow:ellipsis}
   .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rt{padding:var(--s2) var(--s2) var(--s3)}
-  .rt canvas{height:44px}
+  .rt canvas{height:48px}
   .rt .nm{font-size:.9375rem}
   .rt .mt{font-size:.75rem}
+  .rt .mt b{font-size:.875rem}
   .imp{grid-template-columns:minmax(0,1fr)}
   .imp .drop{grid-row:auto}
   .rnav .pos{display:none}
@@ -470,8 +482,13 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
   #lastRides{grid-auto-rows:minmax(52px,1fr)}
   .libbar{margin-top:var(--s5)}
   .kinds{display:flex;width:100%}
-  .kinds button{flex:1 1 auto;padding:0 var(--s2);font-size:.875rem}
   .kinds small{display:none}
+  .filt{padding:var(--s3)}
+  .frow{flex-basis:100%;flex-direction:column;align-items:stretch;gap:6px}
+  .frow .seg{display:flex;width:100%}
+  .frow .seg button{flex:1 1 auto;padding:0 6px;font-size:.875rem}
+  #purpSeg{display:none}
+  #purpSel{display:block}
   .libbar input{width:100%}
   .rname{font-size:1.75rem}
   .kindrow .seg{display:flex;width:100%}
@@ -505,7 +522,7 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
 <section class="view on" id="v-routes">
   <p class="notice" id="btWarn" hidden><span>This browser can't use Bluetooth, so it can't reach the trainer. Open cyqo in <b>Chrome</b> or <b>Edge</b> on Windows, macOS, ChromeOS or Android (on iPhone/iPad use the Bluefy browser). Demo mode works anywhere.</span></p>
   <h1 class="vh">Home</h1>
-  <section class="glass log" aria-labelledby="logH">
+  <section class="glass log" id="log" aria-labelledby="logH" hidden>
     <h2 class="vh" id="logH">Riding log and next ride</h2>
     <div class="cue" id="nextCue"><i class="lamp"></i><p><span class="lg" id="nextLg">next ride</span><span id="nextText">—</span><small><span id="nextWhy"></span><span id="nextFacts" class="x"></span></small></p><button class="btn sm" id="nextBtn" hidden>show route</button></div>
     <div class="logrow" id="logRow" hidden>
@@ -516,8 +533,13 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
   </section>
   <div class="libbar">
     <h2 id="libH">Routes <span id="rcount"></span></h2>
-    <div class="seg kinds" id="kindSeg" role="group" aria-label="Route type"></div>
+    <button class="lnk" id="clrAll" hidden>clear filters</button>
     <input type="search" id="rsearch" placeholder="search routes" aria-label="Search routes">
+  </div>
+  <div class="fascia filt" role="group" aria-label="Route filters">
+    <div class="frow"><span class="lg" id="flType">type</span><div class="seg kinds" id="kindSeg" role="group" aria-labelledby="flType"></div></div>
+    <div class="frow"><span class="lg" id="flTime">minutes</span><div class="seg" id="timeSeg" role="group" aria-labelledby="flTime"></div></div>
+    <div class="frow wide" id="purpRow" hidden><span class="lg" id="flPurp">purpose</span><div class="seg" id="purpSeg" role="group" aria-labelledby="flPurp"></div><select id="purpSel" aria-labelledby="flPurp"></select></div>
   </div>
   <div class="lib" id="routeList"></div>
   <div id="routeAdd">
@@ -3157,6 +3179,9 @@ const kindOf = r => KINDS.includes(r.kind) ? r.kind : r.source === 'Workout' ? '
 const GROUPS = ['road', 'gravel', 'mtb', 'recovery', 'endurance', 'tempo', 'sweet spot', 'threshold', 'VO2max', 'anaerobic', 'race days', 'tests', 'training'];
 const groupOf = r => { const k = kindOf(r); if (k !== 'training') return k; const n = r.name.toLowerCase();
   return /recovery/.test(n) ? 'recovery' : /endurance/.test(n) ? 'endurance' : /tempo/.test(n) ? 'tempo' : /sweet spot/.test(n) ? 'sweet spot' : /vo2/.test(n) ? 'VO2max' : /anaerobic|sprint|punchy/.test(n) ? 'anaerobic' : /test/.test(n) ? 'tests' : /race day|mountain day/.test(n) ? 'race days' : /threshold|over-under|strength/.test(n) ? 'threshold' : 'training'; };
+const TIMES = [['any', 'any'], ['a', '&lt; 45'], ['b', '45–75'], ['c', '75–120'], ['d', '120 +']];
+let timeF = store.get('time', 'any'), purpF = 'all';
+const clearFilters = () => { kindF = 'all'; store.set('kind', kindF); timeF = 'any'; store.set('time', timeF); purpF = 'all'; filter = ''; $('#rsearch').value = ''; renderRoutes(); };
 const dur = s => { const m = Math.round(s / 60); return m < 90 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`; };
 let suggestion = null;
 const segSel = {};
@@ -3326,29 +3351,38 @@ function renderRoutes() {
   renderLog();
   const list = $('#routeList'), q = filter.trim().toLowerCase(), cnt = { all: routes.length, road: 0, gravel: 0, mtb: 0, training: 0 };
   for (const r of routes) cnt[kindOf(r)]++;
-  if (!cnt[kindF]) kindF = 'all';
-  const rs = routes.filter(r => (kindF === 'all' || kindOf(r) === kindF) && (!q || `${r.name} ${r.desc || ''} ${r.source || ''}`.toLowerCase().includes(q)));
+  if (!cnt[kindF]) kindF = 'all'; if (kindF !== 'training') purpF = 'all';
+  const inTime = r => { const m = Math.round(r.est / 60); return timeF === 'any' || (timeF === 'a' ? m < 45 : timeF === 'b' ? m >= 45 && m < 75 : timeF === 'c' ? m >= 75 && m < 120 : m >= 120); };
+  const rs = routes.filter(r => (kindF === 'all' || kindOf(r) === kindF) && inTime(r) && (purpF === 'all' || groupOf(r) === purpF) && (!q || `${r.name} ${r.desc || ''} ${r.source || ''}`.toLowerCase().includes(q)));
   $('#rcount').textContent = routes.length ? (rs.length === routes.length ? routes.length : `${rs.length} of ${routes.length}`) : '';
-  $('#kindSeg').innerHTML = ['all', ...KINDS].map(k => `<button data-k="${k}" class="${k === kindF ? 'on' : ''}" aria-pressed="${k === kindF}"${cnt[k] ? '' : ' disabled'}>${k}<small>${cnt[k]}</small></button>`).join('');
-  $('#kindSeg').querySelectorAll('button').forEach(b => b.onclick = () => { kindF = b.dataset.k; store.set('kind', kindF); renderRoutes(); const nb = $(`#kindSeg [data-k="${kindF}"]`); if (nb) nb.focus({ preventScroll: true }); });
+  $('#clrAll').hidden = !(kindF !== 'all' || timeF !== 'any' || purpF !== 'all' || q);
+  // one selector bank per question: what kind of road, how long, and for training what the session is for
+  const bank = (el, items, cur, set) => { el.innerHTML = items.map(([k, lab, n]) => `<button data-k="${k}" class="${k === cur ? 'on' : ''}" aria-pressed="${k === cur}"${n === 0 ? ' disabled' : ''}>${lab}${n != null ? `<small>${n}</small>` : ''}</button>`).join('');
+    el.querySelectorAll('button').forEach(b => b.onclick = () => { set(b.dataset.k); renderRoutes(); const nb = el.querySelector('.on'); if (nb) nb.focus({ preventScroll: true }); }); };
+  bank($('#kindSeg'), ['all', ...KINDS].map(k => [k, k, cnt[k]]), kindF, v => { kindF = v; store.set('kind', v); });
+  bank($('#timeSeg'), TIMES, timeF, v => { timeF = v; store.set('time', v); });
+  const purp = ['all', ...GROUPS.slice(3, 12)]; $('#purpRow').hidden = kindF !== 'training';
+  bank($('#purpSeg'), purp.map(g => [g, g]), purpF, v => { purpF = v; });
+  $('#purpSel').innerHTML = purp.map(g => `<option${g === purpF ? ' selected' : ''}>${g}</option>`).join(''); $('#purpSel').onchange = e => { purpF = e.target.value; renderRoutes(); };
   const nextId = suggestion && suggestion.go && suggestion.r ? suggestion.r.id : null;
   // inside a purpose group the name drops what the heading already says: "29 Threshold – 4 × 8 min climbs" reads "4 × 8 min climbs"
   const short = (r, g) => { const n = r.name.replace(/^\d+\s+/, ''), i = n.indexOf(' – '); return i > 0 && g.toLowerCase().startsWith(n.slice(0, i).toLowerCase().replace(/ spin$/, '').slice(0, 4)) && kindOf(r) === 'training' ? n.slice(i + 3) : n; };
-  const tile = (r, g) => { const pb = pbFor(segKey(r, 0, r.total)), t = short(r, g);
-    return `<button class="rt" data-id="${esc(r.id)}" aria-label="${esc(r.name)}, ${dur(r.est)}, ${km(r.total)} kilometres, ${Math.round(r.gain)} metres of climbing"><span class="nm">${esc(t.charAt(0).toUpperCase() + t.slice(1))}${r.id === nextId ? '<span class="pb">NEXT</span>' : ''}${pb ? '<span class="pb">PB</span>' : ''}</span><canvas data-id="${esc(r.id)}" aria-hidden="true"></canvas><span class="mt">${dur(r.est)} · ${km(r.total)} km · ${Math.round(r.gain)} m</span></button>`; };
+  const tile = (r, g) => { const pb = pbFor(segKey(r, 0, r.total)), t = short(r, g), top = r.climbs.reduce((m, c) => Math.max(m, c.frac || 0), 0);
+    return `<button class="rt" data-id="${esc(r.id)}" aria-label="${esc(r.name)}, ${dur(r.est)}, ${km(r.total)} kilometres, ${Math.round(r.gain)} metres of climbing"><span class="nm">${esc(t.charAt(0).toUpperCase() + t.slice(1))}${r.id === nextId ? '<span class="pb">NEXT</span>' : ''}${pb ? '<span class="pb">PB</span>' : ''}</span><canvas data-id="${esc(r.id)}" aria-hidden="true"></canvas><span class="mt"><b>${dur(r.est)}</b><span>${km(r.total)} km · ${kindOf(r) === 'training' && top ? Math.round(top * 100) + '% FTP' : Math.round(r.gain) + ' m'}</span></span></button>`; };
   const groups = new Map(); for (const r of rs) { const g = groupOf(r); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(r); }
   libOrder = [];
   list.innerHTML = GROUPS.filter(g => groups.has(g)).map(g => { const a = groups.get(g).sort((x, y) => KINDS.includes(g) && g !== 'training' ? x.total - y.total : x.est - y.est); a.forEach(r => libOrder.push(r.id));
     return `<section aria-labelledby="g-${GROUPS.indexOf(g)}"><h3 class="rgh" id="g-${GROUPS.indexOf(g)}">${g} <small>${a.length}</small></h3><div class="rgrid">${a.map(r => tile(r, g)).join('')}</div></section>`; }).join('')
-    || (routes.length ? `<p class="none">No ${kindF === 'all' ? '' : kindF + ' '}routes match${q ? ` “${esc(filter.trim())}”` : ''}.<button class="btn sm" id="clrF">show all routes</button></p>` : '<p class="none">No routes yet. Add a GPX file or a link below.</p>');
+    || (routes.length ? `<p class="none">No routes match these filters${q ? ` and “${esc(filter.trim())}”` : ''}.<button class="btn sm" id="clrF">show all routes</button></p>` : '<p class="none">No routes yet. Add a GPX file or a link below.</p>');
   list.querySelectorAll('.rt').forEach(b => b.onclick = () => openRoute(b.dataset.id));
-  const clr = $('#clrF'); if (clr) clr.onclick = () => { kindF = 'all'; store.set('kind', kindF); filter = ''; $('#rsearch').value = ''; renderRoutes(); $('#rsearch').focus(); };
+  const clr = $('#clrF'); if (clr) clr.onclick = () => { clearFilters(); $('#rsearch').focus(); };
   requestAnimationFrame(drawMinis); renderResume();
   if ($('#v-route').classList.contains('on')) renderDetail();
   const ml = missingLib().length; $('#libBtn').hidden = !ml; $('#libBtn').textContent = `add ${ml} built-in route${ml === 1 ? '' : 's'}`;
 }
 $('#libBtn').onclick = async () => { const n = await addLibrary(); renderRoutes(); toast(`Added ${n} built-in route${n === 1 ? '' : 's'}`); };
 $('#rsearch').oninput = e => { filter = e.target.value; renderRoutes(); };
+$('#clrAll').onclick = () => { clearFilters(); $('#kindSeg .on').focus({ preventScroll: true }); };
 // every route's profile at a glance: one small scope per route, on a shared minimum height scale so a flat ride looks flat
 let libOrder = [], homeScroll = 0;
 function drawMini(cv, r) {
@@ -3388,13 +3422,12 @@ function demand(r) {
   return r._dm = { k: S.ftp, ifp, mins, top, load: mins / 60 * ifp * ifp * 100, type };
 }
 function suggest(L) {
-  if (!routes.length) return { lg: 'getting started', text: 'Add a route to begin.', why: 'Drop a GPX file below, paste a link, or add the built-in routes.' };
+  if (!routes.length || !L.length) return null;
   const today = dayStart(Date.now()), ago = t => Math.round((today - dayStart(t)) / DAY), last = id => { const x = L.find(e => e.h.routeId === id); return x ? x.t : 0; };
   const pick = type => { const order = { easy: r => demand(r).load, hard: r => -demand(r).ifp, long: r => -demand(r).mins, steady: r => Math.abs(demand(r).ifp - 0.78) }[type];
     const pool = routes.filter(r => demand(r).type === type); return (pool.length ? pool.slice().sort((a, b) => last(a.id) - last(b.id) || order(a) - order(b)) : routes.slice().sort((a, b) => order(a) - order(b)))[0]; };
   const facts = r => { const d = demand(r); return `${km(r.total)} km, about ${dur(r.est)}, load ${Math.round(d.load)}.`; };
   const out = (lead, type, why) => { const r = pick(type); return { lg: 'suggested next ride', text: r.name, why: `${lead} ${why}`, facts: facts(r), r, go: true }; };
-  if (!L.length) { const r = pick('easy'); return { lg: 'getting started', text: 'Pick a route below, then press ride this.', why: 'After your first ride, this panel shows your last 7 days, your training load and a suggested next ride. Demo rides don\'t count.', r, key: 'show an easy first ride' }; }
   const now = Date.now(), wk = L.filter(e => now - e.t < 7 * DAY), load7 = Math.round(wk.reduce((a, e) => a + e.load, 0)), chronic = Math.round(L.filter(e => now - e.t >= 7 * DAY && now - e.t < 35 * DAY).reduce((a, e) => a + e.load, 0) / 4);
   const d0 = ago(L[0].t), isHard = e => e.ifr >= 0.85 && e.h.time >= 900, hard7 = wk.filter(isHard).length, long14 = L.some(e => now - e.t < 14 * DAY && e.h.time >= 5400);
   const days = new Set(L.map(e => ago(e.t))); let streak = 0; for (let d = days.has(0) ? 0 : 1; days.has(d); d++) streak++;
@@ -3413,8 +3446,9 @@ function renderLog() {
   const L = logged(), now = Date.now(), cue = $('#nextCue'), btn = $('#nextBtn');
   const un = rides.filter(x => x.status === 'paused' && x.id !== R.id).sort((a, b) => b.updated.localeCompare(a.updated))[0];
   const sg = suggestion = un ? { lg: 'unfinished ride', text: un.name, why: `Saved at km ${km(un.dist)} of ${km(un.b - un.a)}, ${fmtT(un.time)} ridden. Resume it, or pick another route below.`, un } : suggest(L);
+  $('#log').hidden = !sg; if (!sg) { drawLog = () => {}; return; }
   $('#nextLg').textContent = sg.lg || 'next ride'; $('#nextText').textContent = sg.text; $('#nextWhy').textContent = sg.why || ''; $('#nextFacts').textContent = sg.facts ? ' ' + sg.facts : ''; cue.classList.toggle('go', !!sg.go); cue.classList.toggle('paused', !!sg.un);
-  btn.hidden = !(sg.r || sg.un); btn.textContent = sg.un ? 'resume' : sg.key || 'show route'; btn.onclick = () => sg.un ? resumeRide(sg.un.id) : sg.r && showRoute(sg.r.id);
+  btn.hidden = !(sg.r || sg.un); btn.textContent = sg.un ? 'resume' : 'show route'; btn.onclick = () => sg.un ? resumeRide(sg.un.id) : sg.r && showRoute(sg.r.id);
   $('#logRow').hidden = !L.length; if (!L.length) { drawLog = () => {}; return; }
   const wk = L.filter(e => now - e.t < 7 * DAY), sum = f => wk.reduce((a, e) => a + (f(e) || 0), 0), raw = [5, 4, 3, 2, 1, 0].map(k => L.filter(e => now - e.t >= k * 7 * DAY && now - e.t < (k + 1) * 7 * DAY).reduce((a, e) => a + e.load, 0)), weeks = raw.map(Math.round);
   const avg4 = Math.round((raw[1] + raw[2] + raw[3] + raw[4]) / 4);
