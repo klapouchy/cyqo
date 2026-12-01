@@ -36,3 +36,28 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 ## Unresolved
 
 - Header theme key removed; theme stays in Settings.
+
+## Home (2026-12-01)
+
+Extension inside the established world; no new identity. The first tab is renamed from "routes" to "home" and gains two things above and around the existing route list and detail.
+
+Owner's request: "redesing the home page - so routes can be searched and filetered by type - road, gravel,mtb or trainings - also homepage should have summary of last rides and inisghts/suggestion what next based on activity - is there hosted llm mini that can do that offline on a static page?"
+
+Resolved with the owner:
+
+- Insights. Asked how the "what next" suggestion should be produced (rules, rules plus Chrome's built-in model, rules plus a WebLLM download). Owner's answer: "Rules only (Recommended)". No model is loaded or fetched.
+- Navigation. Asked where the home lives. Owner's answer: "Home replaces Routes (Recommended)". Tabs are home, ride, rides, settings.
+
+Structure:
+
+- Riding log: one glass window. The cue line across the top carries one instruction for the next ride and the evidence for it, with a neutral "show route" key (the yellow key stays on "ride this"). Beneath it, three cells divided by hairlines, each under a legend on one baseline: five figures for the last 7 days with load as the lead figure beside its 4-week average, a six-week load scope with the current week in rider yellow and the average as a dashed line, and the last three rides, each opening its ride detail. When a saved unfinished ride exists the cue shows that instead of a suggestion, with the paused lamp and a "resume" key.
+- Library bar: "Routes" with the count, a selector bank for type (all, road, gravel, mtb, training) with counts, and a search field matching name, description and source.
+- Route detail: a type bank under the route name sets the route's type.
+
+Behaviour:
+
+- Route type is stored on the route as `kind`. Built-in workouts are training. Imports are guessed from the GPX track type, the Strava route sub-type or activity sport type, and name keywords, defaulting to road; the owner can change it per route.
+- Load is hours × (normalized power ÷ FTP)² × 100 at the current FTP setting. Demo rides and rides under a minute are excluded from the log and the suggestion.
+- Suggestion rules, first match wins: no rides; 10 or more days off; load 50% over the 4-week average; hard ride today or yesterday; three days in a row; no hard session in 7 days; two hard sessions and nothing over 90 minutes in 14 days; load 25% under average; otherwise the next steady route. Routes are classed easy, steady, long or hard from their pacing plan and the least recently ridden match is offered.
+
+System change approved by the owner (2026-12-01). Asked: "Keep the key beside the suggestion and widen the rule, or move the key off the glass?" Owner's answer: "Keep key, widen rule (Recommended)". The One Glass Rule now allows one small key in the cue line to answer it (reconnect, resume, show route); no other controls sit on the glass. Last-ride rows on the glass open their ride detail.

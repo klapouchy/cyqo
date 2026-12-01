@@ -129,8 +129,8 @@ dd small,.unit{font-size:max(.45em,11px);font-weight:400;letter-spacing:0;color:
 /* routes */
 .routes{display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-areas:"nav detail" "add detail";grid-template-rows:auto 1fr;gap:var(--s6) var(--s6);align-items:start}
 #routeNav{grid-area:nav}#routeDetail{grid-area:detail}#routeAdd{grid-area:add}
-#routeAdd h2{font-size:1.0625rem;margin:0 0 var(--s3);padding-top:var(--s3);border-top:1px solid var(--ink)}
-.rlist{display:grid;margin-top:var(--s3);border-top:1px solid var(--line);max-height:min(58vh,620px);overflow:auto}
+#routeAdd h3{font-size:1.0625rem;margin:0 0 var(--s3);padding-top:var(--s3);border-top:1px solid var(--ink)}
+.rlist{display:grid;border-top:1px solid var(--line);max-height:min(58vh,620px);overflow:auto}
 .rcard{display:grid;grid-template-columns:8px minmax(0,1fr);column-gap:var(--s3);align-items:center;width:100%;min-height:60px;padding:var(--s2) var(--s3) var(--s2) var(--s2);text-align:left;background:none;border:0;border-bottom:1px solid var(--line)}
 .rcard::before{content:"";grid-row:1/3;width:8px;height:8px;border-radius:50%;border:1px solid var(--keyln)}
 .rcard:hover{background:var(--face)}
@@ -146,7 +146,43 @@ dd small,.unit{font-size:max(.45em,11px);font-weight:400;letter-spacing:0;color:
 .drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .drop:focus-within{outline:2px solid var(--focus);outline-offset:2px}
 .linkrow{display:flex;gap:var(--s2)}.linkrow .btn{flex:none}
-.detail>h1{margin-bottom:var(--s4)}
+.rname{font-size:2.25rem;line-height:1.1;margin:0 0 var(--s3)}
+.kindrow{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2) var(--s3);margin:0 0 var(--s4);font-size:.8125rem;color:var(--mute)}
+.detail h3.sub{font-size:1.375rem;line-height:1.2;margin:var(--s7) 0 var(--s3)}
+.log .cue{grid-area:auto;align-items:flex-start;min-height:76px;padding-block:var(--s4);border-bottom:1px solid var(--g-line)}
+.log .cue .lamp{margin-top:.36em;flex:none}
+.log .cue.go .lamp{background:var(--g-ok)}
+.log .cue .btn{align-self:center}
+.log .cue p{flex:1 1 260px;display:flex;flex-direction:column;gap:3px;margin:0}
+#nextText{text-wrap:balance}
+.log .cue small{font-size:.875rem;font-weight:400;line-height:1.4;color:var(--g-mute)}
+.logrow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.15fr);gap:1px;background:var(--g-line)}
+.logrow>*{background:var(--g-bg)}
+.week{display:flex;flex-direction:column}
+.log .hd{margin:0;padding:var(--s2) var(--s4);font-size:var(--lg);line-height:1.2;letter-spacing:.03em;color:var(--g-mute)}
+.log .figs{flex:1;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;border-top:1px solid var(--g-line);border-bottom:0}
+.k-avg{background:repeating-linear-gradient(90deg,var(--g-mute) 0 3px,transparent 3px 5px)}
+.log .cv{height:auto;min-height:196px}
+.log .cv::before{content:"";position:absolute;inset:calc(var(--s2) * 2 + var(--lg) * 1.2) 0 auto;height:1px;background:var(--g-line)}
+.lastr{display:flex;flex-direction:column}
+#lastRides{display:grid;flex:1;grid-auto-rows:minmax(56px,1fr)}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--s3);align-content:center;width:100%;padding:var(--s2) var(--s4);background:none;border:0;border-top:1px solid var(--g-line);color:var(--g-ink);text-align:left;font-size:.9375rem}
+.lr .n{grid-column:1/-1}
+.lr:hover{background:var(--g-well)}
+.lr:focus-visible{outline-offset:-2px}
+.lr .d,.lr .v{font-size:.8125rem;color:var(--g-mute);white-space:nowrap}
+.lr .n{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);margin:var(--s6) 0 var(--s4)}
+.libbar h2{margin:0 auto 0 0}
+.libbar h2 span{margin-left:var(--s2);font-size:1rem;font-weight:400;letter-spacing:0;color:var(--mute)}
+.libbar input{width:min(100%,300px)}
+input[type=search]{-webkit-appearance:none;appearance:none}
+input[type=search]::-webkit-search-decoration{-webkit-appearance:none}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin-left:var(--s2);cursor:pointer;background:linear-gradient(45deg,transparent 46%,var(--mute) 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,var(--mute) 46% 54%,transparent 54%)}
+.kinds button{gap:6px}
+.seg button:disabled,.seg button:disabled:hover{background:none;color:var(--lampOff);cursor:default}
+.seg button:disabled small{color:inherit}
+.kinds small,.kindrow small{font-size:.8125rem;font-weight:400;color:var(--mute)}
 .segrow{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:end;margin:var(--s4) 0 var(--s2)}
 .segrow .field{width:112px}
 .segrow .go{margin-left:auto;min-width:200px;min-height:56px;font-size:1.0625rem}
@@ -396,6 +432,35 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
   .stats dd{font-size:1.0625rem}
   .rtab thead{display:none}.rtab tr{display:grid;grid-template-columns:1fr 1fr;padding:var(--s3) 0;border-bottom:1px solid var(--line)}.rtab td{border:0;padding:2px 4px;text-align:left;white-space:normal}.rtab td.full{grid-column:1/-1}.acts{justify-content:flex-start;margin-top:var(--s2)}
 }
+@media (max-width:1100px){
+  .logrow{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  .log .figs{grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .logrow{grid-template-columns:minmax(0,1fr)}
+  .log .figs{grid-column:auto;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .log .figs div{padding:var(--s2) var(--s3)}
+  .log .figs dd{font-size:1.375rem}
+  .log .figs .t dd{font-size:2.25rem}
+  .log .cue{padding:var(--s3) var(--s4);flex-wrap:wrap;row-gap:var(--s2)}
+  .log .cue p{flex:1 1 calc(100% - 2em)}
+  .log .cue .btn{margin-left:calc(.55em + var(--s3));align-self:auto}
+  .log .cue small{font-size:.8125rem}
+  .log .cue .x{display:none}
+  .log .hd{padding-inline:var(--s3)}
+  .log .cap{left:var(--s3);right:var(--s3)}
+  .log .cv{min-height:120px}
+  .lr{padding-inline:var(--s3)}
+  #lastRides{grid-auto-rows:minmax(52px,1fr)}
+  .libbar{margin-top:var(--s5)}
+  .kinds{display:flex;width:100%}
+  .kinds button{flex:1 1 auto;padding:0 var(--s2);font-size:.875rem}
+  .kinds small{display:none}
+  .libbar input{width:100%}
+  .rname{font-size:1.75rem}
+  .kindrow .seg{display:flex;width:100%}
+  .kindrow .seg button{flex:1 1 auto;padding:0 var(--s2);font-size:.875rem}
+}
 @media (prefers-reduced-motion:reduce){
   .btn,.dev,.sw .track,.sw .track::after,.tune .needle,#toast{transition:none}
   .dev.busy>i,.st.busy>i,.tag.live::before,.cue.paused .lamp{animation:none}
@@ -406,7 +471,7 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
 <header class="top">
   <a class="brand" href="#" id="brand" aria-label="cyqo home">cyqo</a>
   <nav class="seg" aria-label="Sections">
-    <button data-view="routes" class="on" aria-current="page">routes</button>
+    <button data-view="routes" class="on" aria-current="page">home</button>
     <button data-view="ride">ride</button>
     <button data-view="rides">rides</button>
     <button data-view="settings">settings</button>
@@ -423,15 +488,28 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
 <p class="notice alarm sys" id="sysWarn" role="alert" hidden><span></span></p>
 <section class="view on" id="v-routes">
   <p class="notice" id="btWarn" hidden><span>This browser can't use Bluetooth, so it can't reach the trainer. Open cyqo in <b>Chrome</b> or <b>Edge</b> on Windows, macOS, ChromeOS or Android (on iPhone/iPad use the Bluefy browser). Demo mode works anywhere.</span></p>
-  <div class="notice resume" hidden></div>
+  <h1 class="vh">Home</h1>
+  <section class="glass log" aria-labelledby="logH">
+    <h2 class="vh" id="logH">Riding log and next ride</h2>
+    <div class="cue" id="nextCue"><i class="lamp"></i><p><span id="nextText">—</span><small><span id="nextWhy"></span><span id="nextFacts" class="x"></span></small></p><button class="btn sm" id="nextBtn" hidden>show route</button></div>
+    <div class="logrow" id="logRow" hidden>
+      <div class="week"><p class="hd">last 7 days</p><dl class="figs" id="logFigs"></dl></div>
+      <div class="cv"><span class="cap">load · last 6 weeks<i class="k k-avg"></i>4-week average</span><canvas id="cLoad" role="img" aria-label="Weekly training load"></canvas></div>
+      <div class="lastr"><p class="hd">last rides</p><div id="lastRides"></div></div>
+    </div>
+  </section>
+  <div class="libbar">
+    <h2 id="libH">Routes <span id="rcount"></span></h2>
+    <div class="seg kinds" id="kindSeg" role="group" aria-label="Route type"></div>
+    <input type="search" id="rsearch" placeholder="search routes" aria-label="Search routes">
+  </div>
   <div class="routes">
     <div id="routeNav">
-      <input type="search" id="rsearch" placeholder="filter routes" aria-label="Filter routes">
       <div class="rlist" id="routeList"></div>
     </div>
     <div id="routeDetail"></div>
     <div id="routeAdd">
-      <h2>Add routes</h2>
+      <h3>Add routes</h3>
       <div class="imp">
         <label class="drop" id="drop"><strong>Drop GPX files here</strong><span class="muted small">or click to choose files</span><input type="file" id="file" accept=".gpx,application/gpx+xml" multiple aria-label="Choose GPX files"></label>
         <form class="linkrow" id="linkForm"><input type="url" id="linkIn" placeholder="paste a route link" aria-label="Route link"><button class="btn" type="submit">import</button></form>
@@ -445,7 +523,7 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
 
 <section class="view" id="v-ride">
   <div class="notice resume" hidden></div>
-  <div id="rideEmpty" class="empty"><h1>No mountain loaded</h1><p>Pick a route on the Routes tab and press <b>ride this</b>. The mountain will wait.</p><button class="btn" id="emptyGo">choose a route</button></div>
+  <div id="rideEmpty" class="empty"><h1>No mountain loaded</h1><p>Pick a route on the home tab and press <b>ride this</b>. The mountain will wait.</p><button class="btn" id="emptyGo">choose a route</button></div>
   <div class="deck" id="dash" hidden>
     <div class="glass readout">
       <div class="r-pow">
@@ -2956,7 +3034,8 @@ function parseGPX(text, fname) {
   const nm = (doc.getElementsByTagNameNS('*', 'trk')[0] || doc.getElementsByTagNameNS('*', 'metadata')[0] || doc).getElementsByTagNameNS('*', 'name')[0];
   const name = (nm && nm.textContent.trim()) || (fname || 'Route').replace(/\.gpx$/i, '');
   const ds = (doc.getElementsByTagNameNS('*', 'trk')[0] || doc).getElementsByTagNameNS('*', 'desc')[0] || doc.getElementsByTagNameNS('*', 'desc')[0];
-  return { name, pts: raw, noEle, desc: ds ? ds.textContent.trim().slice(0, 2000) : '' };
+  const ty = (doc.getElementsByTagNameNS('*', 'trk')[0] || doc).getElementsByTagNameNS('*', 'type')[0], desc = ds ? ds.textContent.trim().slice(0, 2000) : '';
+  return { name, pts: raw, noEle, desc, kind: guessKind(name, desc, ty && ty.textContent) };
 }
 function buildRoute(name, raw) {
   const d = [0], keep = [raw[0]];
@@ -3026,14 +3105,23 @@ function workoutPts(w) { const a = w.p.split(',').map(Number), pts = []; let la 
 const missingWorkouts = () => WORKOUTS.filter(w => !routes.some(r => r.name === w.n));
 async function addLibrary() {
   const add = missingWorkouts(); let first = null;
-  for (const w of add) { const r = buildRoute(w.n, workoutPts(w)); r.desc = w.d; r.source = 'Workout'; r.added = new Date(Date.now() + routes.length).toISOString(); hydrate(r); routes.push(r); await saveRoute(r); first = first || r; }
+  for (const w of add) { const r = buildRoute(w.n, workoutPts(w)); r.desc = w.d; r.source = 'Workout'; r.kind = 'training'; r.added = new Date(Date.now() + routes.length).toISOString(); hydrate(r); routes.push(r); await saveRoute(r); first = first || r; }
   for (const sm of routes.filter(x => x.sample)) { routes = routes.filter(x => x !== sm); idb.del('routes', sm.id); }
   return add.length;
 }
 
 /* ================= library ================= */
-const ROUTE_KEYS = ['id', 'name', 'lat', 'lon', 'ele', 'dist', 'added', 'sample', 'desc', 'source'];
-let routes = [], rides = [], selId = store.get('sel', null), filter = '';
+const ROUTE_KEYS = ['id', 'name', 'lat', 'lon', 'ele', 'dist', 'added', 'sample', 'desc', 'source', 'kind'];
+let routes = [], rides = [], selId = store.get('sel', null), filter = '', kindF = store.get('kind', 'all');
+const KINDS = ['road', 'gravel', 'mtb', 'training'];
+function guessKind(name, desc, type) {
+  const t = String(type || '').toLowerCase(), s = `${name || ''} ${desc || ''}`.toLowerCase();
+  if (/mountain|mtb/.test(t)) return 'mtb'; if (/gravel|cyclocross/.test(t)) return 'gravel';
+  if (/\b(mtb|mountain ?bik\w*|single ?track|enduro|trail ride)\b/.test(s)) return 'mtb';
+  if (/\b(gravel|schotter|unpaved|cyclo-?cross|dirt road)\b/.test(s)) return 'gravel';
+  return 'road';
+}
+const kindOf = r => KINDS.includes(r.kind) ? r.kind : r.source === 'Workout' ? 'training' : guessKind(r.name, r.desc);
 const segSel = {};
 const saveRoute = r => idb.put('routes', Object.fromEntries(ROUTE_KEYS.map(k => [k, r[k]])));
 const segKey = (r, a, b) => `${r.id}:${Math.round(a)}-${Math.round(b)}`;
@@ -3046,7 +3134,7 @@ async function addRoute(r, quiet) {
   if (dlgImport && $('#dlg').open) $('#dlg').close();
 }
 async function addGpxText(text, fname, source) {
-  const g = parseGPX(text, fname); const r = buildRoute(g.name, g.pts); if (g.desc) r.desc = g.desc; if (source) r.source = source;
+  const g = parseGPX(text, fname); const r = buildRoute(g.name, g.pts); if (g.desc) r.desc = g.desc; if (source) r.source = source; r.kind = g.kind;
   await addRoute(r, true); if (g.noEle) toast(`${g.name}: no elevation in the file, so it will ride flat`, 6000); return r;
 }
 async function addFiles(files) {
@@ -3160,7 +3248,8 @@ async function importStravaRoute(id) {
   const meta = await (await strava.api(`/routes/${id}`)).json().catch(() => ({}));
   const gpx = await (await strava.api(`/routes/${id}/export_gpx`)).text();
   const r = await addGpxText(gpx, (meta.name || 'Strava route') + '.gpx', 'Strava');
-  if (meta.name && r.name !== meta.name) { r.name = meta.name; saveRoute(r); renderRoutes(); }
+  const sk = { 1: 'road', 2: 'mtb', 3: 'gravel', 4: 'mtb', 5: 'gravel' }[meta.sub_type];
+  if ((meta.name && r.name !== meta.name) || (sk && sk !== r.kind)) { if (meta.name) r.name = meta.name; if (sk) r.kind = sk; saveRoute(r); renderRoutes(); }
   toast(`Imported “${r.name}” from Strava`);
 }
 async function importStravaActivity(id) {
@@ -3170,6 +3259,7 @@ async function importStravaActivity(id) {
   if (!ll || ll.length < 2) throw new Error('That activity has no GPS track (indoor rides can\'t be imported)');
   const pts = ll.map((p, i) => ({ lat: p[0], lon: p[1], ele: al ? al[i] : NaN })); const noEle = fillEle(pts);
   const r = buildRoute(meta.name || 'Strava ride', pts); r.source = 'Strava'; r.desc = `Your Strava ride from ${new Date(meta.start_date).toLocaleDateString()}${meta.total_elevation_gain ? `: ${(meta.distance / 1000).toFixed(1)} km, ${Math.round(meta.total_elevation_gain)} m up` : ''}.`;
+  r.kind = /Mountain/i.test(meta.sport_type || '') ? 'mtb' : /Gravel/i.test(meta.sport_type || '') ? 'gravel' : guessKind(r.name, '', '');
   await addRoute(r, true); toast(`Imported “${r.name}” from Strava${noEle ? ' (no elevation, rides flat)' : ''}`);
 }
 async function stravaPicker() {
@@ -3196,26 +3286,105 @@ $('#stravaPick').onclick = stravaPicker;
 
 /* ================= routes view ================= */
 function renderRoutes() {
-  const list = $('#routeList'), q = filter.toLowerCase();
-  const rs = routes.filter(r => !q || r.name.toLowerCase().includes(q));
-  list.innerHTML = rs.map(r => { const pb = pbFor(segKey(r, 0, r.total));
-    return `<button class="rcard ${r.id === selId ? 'on' : ''}" data-id="${esc(r.id)}"${r.id === selId ? ' aria-current="true"' : ''}><span class="nm">${esc(r.name)}</span><span class="mt">${km(r.total)} km · ${Math.round(r.gain)} m up · ${r.climbs.length} climb${r.climbs.length === 1 ? '' : 's'}${pb ? ' · PB ' + fmtT(pb.time) : ''}${r.source ? ' · ' + esc(r.source) : ''}</span></button>`; }).join('') || `<p class="muted none">${routes.length ? 'No routes match.' : 'No routes yet.'}</p>`;
+  const list = $('#routeList'), q = filter.trim().toLowerCase(), cnt = { all: routes.length, road: 0, gravel: 0, mtb: 0, training: 0 };
+  for (const r of routes) cnt[kindOf(r)]++;
+  if (!cnt[kindF]) kindF = 'all';
+  const rs = routes.filter(r => (kindF === 'all' || kindOf(r) === kindF) && (!q || `${r.name} ${r.desc || ''} ${r.source || ''}`.toLowerCase().includes(q)));
+  if (rs.length && !rs.some(r => r.id === selId)) selId = rs[0].id;
+  $('#rcount').textContent = routes.length ? (rs.length === routes.length ? routes.length : `${rs.length} of ${routes.length}`) : '';
+  $('#kindSeg').innerHTML = ['all', ...KINDS].map(k => `<button data-k="${k}" class="${k === kindF ? 'on' : ''}" aria-pressed="${k === kindF}"${cnt[k] ? '' : ' disabled'}>${k}<small>${cnt[k]}</small></button>`).join('');
+  $('#kindSeg').querySelectorAll('button').forEach(b => b.onclick = () => { kindF = b.dataset.k; store.set('kind', kindF); renderRoutes(); const nb = $(`#kindSeg [data-k="${kindF}"]`); if (nb) nb.focus({ preventScroll: true }); });
+  list.innerHTML = rs.map(r => { const pb = pbFor(segKey(r, 0, r.total)), src = r.source && r.source !== 'Workout' ? ' · ' + esc(r.source) : '';
+    return `<button class="rcard ${r.id === selId ? 'on' : ''}" data-id="${esc(r.id)}"${r.id === selId ? ' aria-current="true"' : ''}><span class="nm">${esc(r.name)}</span><span class="mt">${km(r.total)} km · ${Math.round(r.gain)} m up · ${r.climbs.length} climb${r.climbs.length === 1 ? '' : 's'} · ${kindOf(r)}${pb ? ' · PB ' + fmtT(pb.time) : ''}${src}</span></button>`; }).join('') || `<p class="muted none">${routes.length ? 'No routes match.' : 'No routes yet.'}</p>`;
   list.querySelectorAll('.rcard').forEach(b => b.onclick = () => { selId = b.dataset.id; store.set('sel', selId); const top = list.scrollTop; renderRoutes(); list.scrollTop = top;
     const nb = list.querySelector('.rcard.on'); if (nb) nb.focus({ preventScroll: true });
     if (matchMedia('(max-width: 760px)').matches) $('#routeDetail').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' }); });
-  renderDetail(); renderResume();
+  renderDetail(routes.length && !rs.length); renderResume(); renderLog();
   $('#libBtn').hidden = !missingWorkouts().length;
 }
 $('#libBtn').onclick = async () => { const n = await addLibrary(); renderRoutes(); toast(`Added ${n} training workout${n === 1 ? '' : 's'}`); };
 $('#rsearch').oninput = e => { filter = e.target.value; renderRoutes(); };
+function showRoute(id) {
+  const r = routeById(id); if (!r) return;
+  if (kindF !== 'all' && kindOf(r) !== kindF) { kindF = 'all'; store.set('kind', kindF); }
+  filter = ''; $('#rsearch').value = ''; selId = id; store.set('sel', selId); renderRoutes();
+  const on = $('#routeList .rcard.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+  const h = $('#routeDetail .rname'); if (h) { h.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'center' }); h.focus({ preventScroll: true }); }
+}
+
+/* ================= home: riding log and next-ride suggestion ================= */
+const DAY = 864e5, dayStart = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return +d; };
+const loadOf = h => h.time / 3600 * ((h.np || h.avgP || 0) / S.ftp) ** 2 * 100;
+const logged = () => rides.filter(h => !h.demo && h.time >= 60).map(h => ({ h, t: +new Date(h.startTime || h.updated), load: loadOf(h), ifr: (h.np || h.avgP || 0) / S.ftp })).filter(x => isFinite(x.t)).sort((a, b) => b.t - a.t);
+function demand(r) {
+  if (r._dm && r._dm.k === S.ftp) return r._dm; let s4 = 0, T = 0;
+  for (let i = 1; i < r.n; i++) { const dt = r.tPlan[i] - r.tPlan[i - 1]; s4 += r.frac[i] ** 4 * dt; T += dt; }
+  const ifp = T ? (s4 / T) ** 0.25 : 0.7, mins = r.est / 60, top = r.climbs.reduce((m, c) => Math.max(m, c.frac || 0), 0);
+  const type = top >= 0.97 || ifp >= 0.86 ? 'hard' : mins >= 90 ? 'long' : ifp < 0.74 && mins <= 60 ? 'easy' : 'steady';
+  return r._dm = { k: S.ftp, ifp, mins, top, load: mins / 60 * ifp * ifp * 100, type };
+}
+function suggest(L) {
+  if (!routes.length) return { text: 'Add a route to get started.', why: 'Drop a GPX file below, paste a link, or add the training workouts.' };
+  const today = dayStart(Date.now()), ago = t => Math.round((today - dayStart(t)) / DAY), last = id => { const x = L.find(e => e.h.routeId === id); return x ? x.t : 0; };
+  const pick = type => { const order = { easy: r => demand(r).load, hard: r => -demand(r).ifp, long: r => -demand(r).mins, steady: r => Math.abs(demand(r).ifp - 0.78) }[type];
+    const pool = routes.filter(r => demand(r).type === type); return (pool.length ? pool.slice().sort((a, b) => last(a.id) - last(b.id) || order(a) - order(b)) : routes.slice().sort((a, b) => order(a) - order(b)))[0]; };
+  const facts = r => { const d = demand(r); return `${km(r.total)} km, about ${fmtT(r.est)} at plan pace, load ${Math.round(d.load)}.`; };
+  const out = (lead, type, why) => { const r = pick(type); return { text: `${lead} ${r.name}.`, why, facts: facts(r), r, go: true }; };
+  if (!L.length) return out('Start with', 'easy', 'No rides logged yet. Demo rides don\'t count here.');
+  const now = Date.now(), wk = L.filter(e => now - e.t < 7 * DAY), load7 = Math.round(wk.reduce((a, e) => a + e.load, 0)), chronic = Math.round(L.filter(e => now - e.t >= 7 * DAY && now - e.t < 35 * DAY).reduce((a, e) => a + e.load, 0) / 4);
+  const d0 = ago(L[0].t), isHard = e => e.ifr >= 0.85 && e.h.time >= 900, hard7 = wk.filter(isHard).length, long14 = L.some(e => now - e.t < 14 * DAY && e.h.time >= 5400);
+  const days = new Set(L.map(e => ago(e.t))); let streak = 0; for (let d = days.has(0) ? 0 : 1; days.has(d); d++) streak++;
+  const pct = chronic ? Math.round((load7 / chronic - 1) * 100) : 0;
+  if (d0 >= 10) return out('Ease back in with', 'easy', `${d0} days since your last ride.`);
+  if (chronic >= 80 && pct >= 50) return out('Ride easy or rest:', 'easy', `Load ${load7} in 7 days, ${pct}% over your 4-week average of ${chronic}.`);
+  if (d0 <= 1 && isHard(L[0])) return out('Spin easy:', 'easy', `${d0 ? 'Yesterday' : 'Today'}'s ride was hard (intensity ${L[0].ifr.toFixed(2)}). Recover before the next one.`);
+  if (streak >= 3) return out('Take an easy day:', 'easy', `${streak} days in a row.`);
+  if (!hard7) return out('Time for intensity:', 'hard', 'No hard session in the last 7 days.');
+  if (hard7 >= 2 && !long14) return out('Go long and steady:', 'long', `${hard7} hard sessions in 7 days, nothing over 90 minutes in 14.`);
+  if (chronic >= 50 && pct <= -25) return out('Keep the load level:', 'steady', `Load ${load7} in 7 days, ${-pct}% under your 4-week average of ${chronic}.`);
+  return out('Next:', 'steady', `On track: load ${load7} in 7 days${chronic ? `, 4-week average ${chronic}` : ''}.`);
+}
+let drawLog = () => {};
+function renderLog() {
+  const L = logged(), now = Date.now(), cue = $('#nextCue'), btn = $('#nextBtn');
+  const un = rides.filter(x => x.status === 'paused' && x.id !== R.id).sort((a, b) => b.updated.localeCompare(a.updated))[0];
+  const sg = un ? { text: `Unfinished: ${un.name}.`, why: `Saved at km ${km(un.dist)} of ${km(un.b - un.a)}, ${fmtT(un.time)} ridden. Resume it, or pick another route below.`, un } : suggest(L);
+  $('#nextText').textContent = sg.text; $('#nextWhy').textContent = sg.why || ''; $('#nextFacts').textContent = sg.facts ? ' ' + sg.facts : ''; cue.classList.toggle('go', !!sg.go); cue.classList.toggle('paused', !!sg.un);
+  btn.hidden = !(sg.r || sg.un); btn.textContent = sg.un ? 'resume' : 'show route'; btn.onclick = () => sg.un ? resumeRide(sg.un.id) : sg.r && showRoute(sg.r.id);
+  $('#logRow').hidden = !L.length; if (!L.length) { drawLog = () => {}; return; }
+  const wk = L.filter(e => now - e.t < 7 * DAY), sum = f => wk.reduce((a, e) => a + (f(e) || 0), 0), weeks = [5, 4, 3, 2, 1, 0].map(k => Math.round(L.filter(e => now - e.t >= k * 7 * DAY && now - e.t < (k + 1) * 7 * DAY).reduce((a, e) => a + e.load, 0)));
+  const avg4 = Math.round((weeks[1] + weeks[2] + weeks[3] + weeks[4]) / 4);
+  $('#logFigs').innerHTML = `<div class="t"><dt>load</dt><dd>${weeks[5]}</dd></div><div><dt>4-week average</dt><dd>${avg4}</dd></div>
+    <div><dt>time</dt><dd>${fmtT(sum(e => e.h.time))}</dd></div><div><dt>rides</dt><dd>${wk.length}</dd></div><div><dt>distance</dt><dd>${(sum(e => e.h.dist) / 1000).toFixed(1)}<small>km</small></dd></div>`;
+  const sd = t => new Date(t).toLocaleDateString([], { day: 'numeric', month: 'short' });
+  $('#lastRides').innerHTML = L.slice(0, 3).map(e => `<button class="lr" data-id="${esc(e.h.id)}"><span class="n">${esc(e.h.name)}</span><span class="d">${sd(e.t)}</span><span class="v">${fmtT(e.h.time)} · ${Math.round(e.h.np || e.h.avgP || 0)} W · load ${Math.round(e.load)}</span></button>`).join('');
+  $('#lastRides').querySelectorAll('.lr').forEach(b => b.onclick = () => openDetail(b.dataset.id));
+  $('#cLoad').setAttribute('aria-label', `Training load by week, oldest first: ${weeks.join(', ')}. This week ${weeks[5]}, 4-week average ${avg4}.`);
+  drawLog = () => drawLoad($('#cLoad'), weeks, avg4, k => sd(now - (k + 1) * 7 * DAY + DAY));
+  drawLog();
+}
+function drawLoad(cv, weeks, avg, lab) {
+  const [c, w, h] = fit(cv); if (w < 60 || h < 60) return; const T = css(), f = fpx(h, 13);
+  const pad = { l: f * 1.3, r: f * 1.3, t: f * 3.6, b: f * 1.9 }, base = h - pad.b, mx = Math.max(50, avg, ...weeks) * 1.12, Y = v => base - v / mx * (base - pad.t);
+  const n = weeks.length, slot = (w - pad.l - pad.r) / n, bw = Math.min(slot * 0.56, f * 4.2);
+  c.fillStyle = T.line; c.fillRect(pad.l, Math.round(base), w - pad.l - pad.r, 1);
+  c.font = `${f}px ${FONT}`; c.textAlign = 'center';
+  weeks.forEach((v, i) => { const x = pad.l + slot * (i + 0.5), y = Y(v), now = i === n - 1;
+    c.fillStyle = now ? T.you : T.mute; c.globalAlpha = now ? 1 : .55; c.fillRect(Math.round(x - bw / 2), Math.round(y), Math.round(bw), Math.max(v ? 2 : 0, Math.round(base - y))); c.globalAlpha = 1;
+    c.fillStyle = now ? T.ink : T.mute; c.fillText(v, x, y - f * 0.45); c.fillStyle = T.mute; c.fillText(now ? 'now' : lab(n - 1 - i), x, h - f * 0.5); });
+  if (avg > 0) { const y = Math.round(Y(avg)) + .5; c.strokeStyle = T.mute; c.lineWidth = 1; c.setLineDash([3, 2]); c.beginPath(); c.moveTo(pad.l, y); c.lineTo(w - pad.r, y); c.stroke(); c.setLineDash([]); c.globalAlpha = 1; }
+}
+if ('ResizeObserver' in window) new ResizeObserver(() => drawLog()).observe($('#cLoad'));
 let drawDetail = () => {};
-function renderDetail() {
+function renderDetail(none) {
   const r = routeById(selId) || routes[0]; const box = $('#routeDetail');
+  if (none) { box.innerHTML = `<div class="empty">No ${kindF === 'all' ? '' : kindF + ' '}routes match${filter.trim() ? ` “${esc(filter.trim())}”` : ''}.<br><button class="btn" id="clrF">show all routes</button></div>`; drawDetail = () => {}; $('#clrF').onclick = () => { kindF = 'all'; store.set('kind', kindF); filter = ''; $('#rsearch').value = ''; renderRoutes(); $('#rsearch').focus(); }; return; }
   if (!r) { box.innerHTML = '<div class="empty">Add a GPX file or import a link to get started.</div>'; drawDetail = () => {}; return; }
   selId = r.id;
   const sg = segSel[r.id] || [0, r.total], pb = pbFor(segKey(r, 0, r.total)), ftp = S.ftp, paused = rides.filter(x => x.routeId === r.id && x.status === 'paused').length;
   box.innerHTML = `<div class="detail">
-    <h1>${esc(r.name)}</h1>
+    <h3 class="rname" tabindex="-1">${esc(r.name)}</h3>
+    <div class="kindrow"><span id="kindLab">type</span><div class="seg" role="group" aria-labelledby="kindLab">${KINDS.map(k => `<button data-kind="${k}" class="${kindOf(r) === k ? 'on' : ''}" aria-pressed="${kindOf(r) === k}">${k}</button>`).join('')}</div></div>
     ${r.sample ? '<p class="muted small">A sample route so you can try things out. It disappears when you add your first route.</p>' : ''}
     <div class="glass">
       <dl class="figs">
@@ -3236,7 +3405,7 @@ function renderDetail() {
     </div>
     <p class="muted small" id="segNote"></p>
     ${r.desc ? `<p class="desc">${esc(r.desc)}</p>` : ''}
-    <h2>Climbs and how to pace them</h2>
+    <h3 class="sub">Climbs and how to pace them</h3>
     ${r.climbs.length ? `<div class="scroll"><table class="ctab"><thead><tr><th>climb</th><th class="x">starts at</th><th>length</th><th>avg</th><th class="x">max</th><th class="x">gain</th><th>target</th><th class="x">est. time</th><th class="x"><span class="vh">practise</span></th></tr></thead><tbody>
       ${r.climbs.map(c => `<tr class="click" data-c="${c.no}"><td><span class="chip" style="background:${gcol(c.avg)}"></span>Climb ${c.no}</td><td class="x">km ${km(r.dist[c.a])}</td><td>${km(c.len)} km</td><td>${c.avg.toFixed(1)}%</td><td class="x">${c.max.toFixed(1)}%</td><td class="x">${Math.round(c.gain)} m</td><td><b>${c.watts} W</b> <span class="muted">${Math.round(c.frac * 100)}%</span></td><td class="x">${fmtT(c.sec)}</td><td class="x"><button class="btn ghost sm" data-practice="${c.no}">practise</button></td></tr>`).join('')}
     </tbody></table></div><p class="muted small measure">Targets come from your FTP and how long each climb should take, capped so the whole ride stays sustainable. Tap a climb, or press practise, to set the segment to that climb plus 300 m either side.</p>`
@@ -3244,6 +3413,7 @@ function renderDetail() {
     <div class="tail"><button class="btn ghost" id="renRoute">rename</button><button class="btn ghost danger" id="delRoute">remove route</button></div>
   </div>`;
   drawDetail = () => { const c = $('#cDetail'); if (c) drawProfile(c, r, 0, r.total, { seg: segSel[r.id] || [0, r.total], climbs: true, fmax: 15 }); };
+  box.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => { r.kind = b.dataset.kind; saveRoute(r); if (kindF !== 'all') { kindF = r.kind; store.set('kind', kindF); } renderRoutes(); const nb = $(`#routeDetail [data-kind="${r.kind}"]`); if (nb) nb.focus({ preventScroll: true }); });
   const setSeg = (a, b) => { a = clamp(a, 0, r.total); b = clamp(b, 0, r.total); if (b - a < 200) { b = Math.min(r.total, a + 200); a = Math.min(a, b - 200); } segSel[r.id] = [a, b];
     $('#segA').value = (a / 1000).toFixed(1); $('#segB').value = (b / 1000).toFixed(1);
     const p0 = at(r, a), p1 = at(r, b); $('#segNote').textContent = (a > 0 || b < r.total) ? `Segment: ${km(b - a)} km, ${Math.round(Math.max(0, p1.ele - p0.ele))} m net climb, plan time ${fmtT(p1.tPlan - p0.tPlan)}` : '';
@@ -3839,7 +4009,7 @@ function show(v) {
   if (was && was.id !== 'v-' + v) window.scrollTo(0, 0);
   document.title = v === 'routes' ? 'cyqo' : `cyqo · ${v === 'detail' ? 'ride' : v}`;
   syncChrome();
-  if (v === 'ride') requestAnimationFrame(() => render(true)); if (v === 'routes') requestAnimationFrame(drawDetail); if (v === 'rides') renderRides(); if (v === 'detail') requestAnimationFrame(drawTrace);
+  if (v === 'ride') requestAnimationFrame(() => render(true)); if (v === 'routes') { renderLog(); requestAnimationFrame(drawDetail); } if (v === 'rides') renderRides(); if (v === 'detail') requestAnimationFrame(drawTrace);
 }
 $$('nav button').forEach(b => b.onclick = () => show(b.dataset.view));
 $('#brand').onclick = e => { e.preventDefault(); show('routes'); };

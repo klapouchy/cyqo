@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T00:00:00Z",
+  "generatedAt": "2026-12-01T00:00:00Z",
   "title": "Design System: cyqo",
   "extensions": {
     "colorMeta": {
@@ -592,106 +592,106 @@
       "road-descent": {
         "role": "tertiary",
         "displayName": "Road: descent, below -2%",
-        "canonical": "#5f7f9c",
+        "canonical": "#7f9db1",
         "tonalRamp": [
-          "oklch(15% 0.058 246)",
-          "oklch(26% 0.058 246)",
-          "oklch(38% 0.058 246)",
-          "oklch(49% 0.058 246)",
-          "oklch(61% 0.058 246)",
-          "oklch(72% 0.058 246)",
-          "oklch(84% 0.058 246)",
-          "oklch(95% 0.058 246)"
+          "oklch(15% 0.045 238)",
+          "oklch(26% 0.045 238)",
+          "oklch(38% 0.045 238)",
+          "oklch(49% 0.045 238)",
+          "oklch(61% 0.045 238)",
+          "oklch(72% 0.045 238)",
+          "oklch(84% 0.045 238)",
+          "oklch(95% 0.045 238)"
         ]
       },
       "road-flat": {
         "role": "tertiary",
         "displayName": "Road: flat, under 2%",
-        "canonical": "#4fae62",
+        "canonical": "#a3a9a5",
         "tonalRamp": [
-          "oklch(15% 0.143 148)",
-          "oklch(26% 0.143 148)",
-          "oklch(38% 0.143 148)",
-          "oklch(49% 0.143 148)",
-          "oklch(61% 0.143 148)",
-          "oklch(72% 0.143 148)",
-          "oklch(84% 0.143 148)",
-          "oklch(95% 0.143 148)"
+          "oklch(15% 0.009 157)",
+          "oklch(26% 0.009 157)",
+          "oklch(38% 0.009 157)",
+          "oklch(49% 0.009 157)",
+          "oklch(61% 0.009 157)",
+          "oklch(72% 0.009 157)",
+          "oklch(84% 0.009 157)",
+          "oklch(95% 0.009 157)"
         ]
       },
       "road-rise": {
         "role": "tertiary",
         "displayName": "Road: rise, under 4%",
-        "canonical": "#93bb4e",
+        "canonical": "#cdbb8e",
         "tonalRamp": [
-          "oklch(15% 0.145 127)",
-          "oklch(26% 0.145 127)",
-          "oklch(38% 0.145 127)",
-          "oklch(49% 0.145 127)",
-          "oklch(61% 0.145 127)",
-          "oklch(72% 0.145 127)",
-          "oklch(84% 0.145 127)",
-          "oklch(95% 0.145 127)"
+          "oklch(15% 0.063 89)",
+          "oklch(26% 0.063 89)",
+          "oklch(38% 0.063 89)",
+          "oklch(49% 0.063 89)",
+          "oklch(61% 0.063 89)",
+          "oklch(72% 0.063 89)",
+          "oklch(84% 0.063 89)",
+          "oklch(95% 0.063 89)"
         ]
       },
       "road-climb": {
         "role": "tertiary",
         "displayName": "Road: climb, under 6%",
-        "canonical": "#dd9440",
+        "canonical": "#e6a955",
         "tonalRamp": [
-          "oklch(15% 0.132 67)",
-          "oklch(26% 0.132 67)",
-          "oklch(38% 0.132 67)",
-          "oklch(49% 0.132 67)",
-          "oklch(61% 0.132 67)",
-          "oklch(72% 0.132 67)",
-          "oklch(84% 0.132 67)",
-          "oklch(95% 0.132 67)"
+          "oklch(15% 0.124 73)",
+          "oklch(26% 0.124 73)",
+          "oklch(38% 0.124 73)",
+          "oklch(49% 0.124 73)",
+          "oklch(61% 0.124 73)",
+          "oklch(72% 0.124 73)",
+          "oklch(84% 0.124 73)",
+          "oklch(95% 0.124 73)"
         ]
       },
       "road-steep": {
         "role": "tertiary",
         "displayName": "Road: steep, under 8%",
-        "canonical": "#e0703c",
+        "canonical": "#ec8742",
         "tonalRamp": [
-          "oklch(15% 0.155 44)",
-          "oklch(26% 0.155 44)",
-          "oklch(38% 0.155 44)",
-          "oklch(49% 0.155 44)",
-          "oklch(61% 0.155 44)",
-          "oklch(72% 0.155 44)",
-          "oklch(84% 0.155 44)",
-          "oklch(95% 0.155 44)"
+          "oklch(15% 0.148 52)",
+          "oklch(26% 0.148 52)",
+          "oklch(38% 0.148 52)",
+          "oklch(49% 0.148 52)",
+          "oklch(61% 0.148 52)",
+          "oklch(72% 0.148 52)",
+          "oklch(84% 0.148 52)",
+          "oklch(95% 0.148 52)"
         ]
       },
       "road-severe": {
         "role": "tertiary",
         "displayName": "Road: severe, under 10%",
-        "canonical": "#d9463c",
+        "canonical": "#e85f43",
         "tonalRamp": [
-          "oklch(15% 0.185 28)",
-          "oklch(26% 0.185 28)",
-          "oklch(38% 0.185 28)",
-          "oklch(49% 0.185 28)",
-          "oklch(61% 0.185 28)",
-          "oklch(72% 0.185 28)",
-          "oklch(84% 0.185 28)",
-          "oklch(95% 0.185 28)"
+          "oklch(15% 0.176 33)",
+          "oklch(26% 0.176 33)",
+          "oklch(38% 0.176 33)",
+          "oklch(49% 0.176 33)",
+          "oklch(61% 0.176 33)",
+          "oklch(72% 0.176 33)",
+          "oklch(84% 0.176 33)",
+          "oklch(95% 0.176 33)"
         ]
       },
       "road-wall": {
         "role": "tertiary",
         "displayName": "Road: wall, 10% and above",
-        "canonical": "#b85bbd",
+        "canonical": "#ea648d",
         "tonalRamp": [
-          "oklch(15% 0.172 325)",
-          "oklch(26% 0.172 325)",
-          "oklch(38% 0.172 325)",
-          "oklch(49% 0.172 325)",
-          "oklch(61% 0.172 325)",
-          "oklch(72% 0.172 325)",
-          "oklch(84% 0.172 325)",
-          "oklch(95% 0.172 325)"
+          "oklch(15% 0.170 4)",
+          "oklch(26% 0.170 4)",
+          "oklch(38% 0.170 4)",
+          "oklch(49% 0.170 4)",
+          "oklch(61% 0.170 4)",
+          "oklch(72% 0.170 4)",
+          "oklch(84% 0.170 4)",
+          "oklch(95% 0.170 4)"
         ]
       }
     },
@@ -751,7 +751,7 @@
       },
       {
         "name": "needle",
-        "value": "transform .22s cubic-bezier(.2,.8,.2,1)",
+        "value": "transform .18s cubic-bezier(.2,.8,.2,1)",
         "purpose": "Centre-tune needle travel."
       },
       {
@@ -821,9 +821,9 @@
       "name": "Selector Bank",
       "kind": "nav",
       "refersTo": "selector-bank",
-      "description": "Joined positions with a lamp each; used for section navigation, view and trainer mode.",
-      "html": "<nav class=\"ds-seg\"><button class=\"ds-on\">routes</button><button>ride</button><button>rides</button><button>settings</button></nav>",
-      "css": ".ds-seg{display:inline-flex;background:var(--key);border:1px solid var(--keyln);border-radius:var(--r1)} .ds-seg button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:none;border:0;border-right:1px solid var(--keyln);color:var(--mute);font:500 .9375rem var(--font);white-space:nowrap;cursor:pointer} .ds-seg button:last-child{border-right:0} .ds-seg button::before{content:\"\";width:6px;height:6px;border-radius:50%;background:var(--lampOff)} .ds-seg button:hover{color:var(--ink)} .ds-seg button.ds-on{background:var(--face2);color:var(--ink)} .ds-seg button.ds-on::before{background:var(--lampOk)} .ds-seg button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}"
+      "description": "Joined positions with a lamp each; used for section navigation, view, trainer mode, the route type filter and the per-route type bank.",
+      "html": "<nav class=\"ds-seg\"><button class=\"ds-on\">home</button><button>ride</button><button>rides</button><button>settings</button></nav>",
+      "css": ".ds-seg{display:inline-flex;background:var(--key);border:1px solid var(--keyln);border-radius:var(--r1)} .ds-seg button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:none;border:0;border-right:1px solid var(--keyln);color:var(--mute);font:500 .9375rem var(--font);white-space:nowrap;cursor:pointer} .ds-seg button:last-child{border-right:0} .ds-seg button::before{content:\"\";width:6px;height:6px;border-radius:50%;background:var(--lampOff)} .ds-seg button:hover{color:var(--ink)} .ds-seg button.ds-on{background:var(--face2);color:var(--ink)} .ds-seg button.ds-on::before{background:var(--lampOk)} .ds-seg button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px} .ds-seg button:disabled,.ds-seg button:disabled:hover{background:none;color:var(--lampOff);cursor:default}"
     },
     {
       "name": "Device Key with Lamp",
@@ -863,7 +863,7 @@
       "refersTo": "glass",
       "description": "Signature: the power numeral over the meter. Yellow needle left of centre is under, right is over; the word and watt delta sit beneath.",
       "html": "<div class=\"ds-glass\"><span class=\"ds-lg\">power · 3 s</span><div class=\"ds-pow\"><b>234</b><span>W</span></div><div class=\"ds-trk\"><i class=\"ds-band\"></i><i class=\"ds-ctr\"></i><i class=\"ds-needle\"></i></div><div class=\"ds-tlg\"><span>low −72 W</span><b>−7 W · on target</b><span>+72 W high</span></div><div class=\"ds-cue\"><i></i>Climb 1: 3.58 km to the top, 5.9% average · hold 241 W</div></div>",
-      "css": ".ds-glass{background:var(--g-bg);color:var(--g-ink);border-radius:var(--r2);overflow:hidden;padding:12px 24px 0;font-family:var(--font);font-variant-numeric:tabular-nums;width:520px;max-width:100%} .ds-lg,.ds-tlg{font-size:.75rem;letter-spacing:.03em;color:var(--g-mute)} .ds-pow{display:flex;align-items:baseline;margin:12px 0} .ds-pow b{font-weight:500;font-size:6rem;line-height:.84;letter-spacing:-.04em} .ds-pow span{font-size:1.5rem;color:var(--g-mute);margin-left:.3em} .ds-trk{position:relative;height:16px;background-color:#1b1d1e;background-image:repeating-linear-gradient(90deg,var(--g-line) 0 1px,transparent 1px calc(100% / 12));border-radius:1px} .ds-band{position:absolute;top:0;bottom:0;left:36.67%;width:26.66%;background:rgba(241,243,241,.13)} .ds-ctr{position:absolute;top:-4px;bottom:-4px;left:50%;width:3px;margin-left:-1.5px;background:var(--g-ink)} .ds-needle{position:absolute;top:-5px;bottom:-5px;left:44%;width:8px;background:var(--you);border-radius:1px;transition:left .22s cubic-bezier(.2,.8,.2,1)} .ds-glass:hover .ds-needle{left:49%} .ds-tlg{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px} .ds-tlg b{font-size:1.125rem;font-weight:500;letter-spacing:0;color:var(--g-ok)} .ds-cue{display:flex;align-items:center;gap:12px;margin:16px -24px 0;padding:12px 24px;border-top:1px solid var(--g-line);font-size:1.125rem;font-weight:500;line-height:1.25} .ds-cue i{width:.55em;height:.55em;border-radius:50%;background:var(--g-ok);flex:none}"
+      "css": ".ds-glass{background:var(--g-bg);color:var(--g-ink);border-radius:var(--r2);overflow:hidden;padding:12px 24px 0;font-family:var(--font);font-variant-numeric:tabular-nums;width:520px;max-width:100%} .ds-lg,.ds-tlg{font-size:.75rem;letter-spacing:.03em;color:var(--g-mute)} .ds-pow{display:flex;align-items:baseline;margin:12px 0} .ds-pow b{font-weight:500;font-size:6rem;line-height:.84;letter-spacing:-.04em} .ds-pow span{font-size:1.5rem;color:var(--g-mute);margin-left:.3em} .ds-trk{position:relative;height:16px;background-color:#1b1d1e;background-image:repeating-linear-gradient(90deg,var(--g-line) 0 1px,transparent 1px calc(100% / 12));border-radius:1px} .ds-band{position:absolute;top:0;bottom:0;left:36.67%;width:26.66%;background:rgba(241,243,241,.13)} .ds-ctr{position:absolute;top:-4px;bottom:-4px;left:50%;width:3px;margin-left:-1.5px;background:var(--g-ink)} .ds-needle{position:absolute;top:-5px;bottom:-5px;left:44%;width:8px;background:var(--you);border-radius:1px;transition:left .18s cubic-bezier(.2,.8,.2,1)} .ds-glass:hover .ds-needle{left:49%} .ds-tlg{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px} .ds-tlg b{font-size:1.125rem;font-weight:500;letter-spacing:0;color:var(--g-ok)} .ds-cue{display:flex;align-items:center;gap:12px;margin:16px -24px 0;padding:12px 24px;border-top:1px solid var(--g-line);font-size:1.125rem;font-weight:500;line-height:1.25} .ds-cue i{width:.55em;height:.55em;border-radius:50%;background:var(--g-ok);flex:none}"
     },
     {
       "name": "Notice",
@@ -872,6 +872,22 @@
       "description": "Lamp-led strip for a pending state, with its action key at the right.",
       "html": "<div class=\"ds-notice\"><span><b>Unfinished ride:</b> 01 FTP test · km 14.2 of 25.2</span><button class=\"ds-nkey\">resume</button></div>",
       "css": ".ds-notice{display:flex;gap:12px;align-items:center;padding:12px 16px;background:var(--face);color:var(--ink);border:1px solid var(--line);border-radius:var(--r1);font:400 .9375rem var(--font)} .ds-notice::before{content:\"\";width:8px;height:8px;border-radius:50%;background:var(--lampBusy);flex:none} .ds-notice span{flex:1} .ds-nkey{min-height:44px;padding:0 12px;background:var(--key);color:var(--ink);border:1px solid var(--keyln);border-radius:var(--r1);font:500 .875rem var(--font);cursor:pointer} .ds-nkey:hover{background:var(--face2)} .ds-nkey:focus-visible{outline:2px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "Riding Log",
+      "kind": "custom",
+      "refersTo": "glass",
+      "description": "Signature: home's glass window. The cue line with its evidence and one neutral key, then figures for the last 7 days, a six-week load scope and the last three rides as pressable rows.",
+      "html": "<section class=\"ds-log\"><div class=\"ds-log-cue\"><i></i><p><span>Time for intensity: 01 FTP test.</span><small>No hard session in the last 7 days. 25.2 km, about 52:10 at plan pace, load 71.</small></p><button class=\"ds-log-key\">show route</button></div><div class=\"ds-log-row\"><div class=\"ds-log-cell\"><p class=\"ds-log-hd\">last 7 days</p><dl class=\"ds-log-figs\"><div class=\"ds-log-t\"><dt>load</dt><dd>214</dd></div><div><dt>4-week average</dt><dd>188</dd></div><div><dt>time</dt><dd>4:12:30</dd></div><div><dt>rides</dt><dd>3</dd></div><div><dt>distance</dt><dd>96.4<small>km</small></dd></div></dl></div><div class=\"ds-log-cell\"><p class=\"ds-log-hd\">load · last 6 weeks<i></i>4-week average</p><div class=\"ds-log-bars\"><u></u><span style=\"--v:52%\"><b>131</b><em>20 Oct</em></span><span style=\"--v:70%\"><b>176</b><em>27 Oct</em></span><span style=\"--v:80%\"><b>201</b><em>3 Nov</em></span><span style=\"--v:65%\"><b>163</b><em>10 Nov</em></span><span style=\"--v:84%\"><b>212</b><em>17 Nov</em></span><span class=\"ds-now\" style=\"--v:85%\"><b>214</b><em>now</em></span></div></div><div class=\"ds-log-cell\"><p class=\"ds-log-hd\">last rides</p><button class=\"ds-log-lr\"><span class=\"ds-n\">Col du Galibier</span><span>29 Nov</span><span>1:34:10 · 205 W · load 96</span></button><button class=\"ds-log-lr\"><span class=\"ds-n\">03 Sweet spot 2 x 20</span><span>27 Nov</span><span>1:05:00 · 221 W · load 74</span></button><button class=\"ds-log-lr\"><span class=\"ds-n\">Recovery spin</span><span>25 Nov</span><span>45:20 · 142 W · load 24</span></button></div></div></section>",
+      "css": ".ds-log{background:var(--g-bg);color:var(--g-ink);border-radius:var(--r2);overflow:hidden;font-family:var(--font);font-variant-numeric:tabular-nums;width:960px;max-width:100%} .ds-log-cue{display:flex;align-items:flex-start;gap:12px;min-height:76px;padding:16px 24px;border-bottom:1px solid var(--g-line);font-size:1.125rem;font-weight:500;line-height:1.25} .ds-log-cue i{width:.55em;height:.55em;margin-top:.36em;border-radius:50%;background:var(--g-ok);flex:none} .ds-log-cue p{flex:1 1 260px;display:flex;flex-direction:column;gap:3px;margin:0} .ds-log-cue small{font-size:.875rem;font-weight:400;line-height:1.4;color:var(--g-mute)} .ds-log-key{align-self:center;flex:none;min-height:44px;padding:0 12px;background:var(--key);color:var(--ink);border:1px solid var(--keyln);border-radius:var(--r1);font:500 .875rem var(--font);letter-spacing:.01em;white-space:nowrap;cursor:pointer;transition:background-color .12s,transform .08s} .ds-log-key:hover{background:var(--face2)} .ds-log-key:active{transform:translateY(1px);background:var(--face2)} .ds-log-key:focus-visible{outline:2px solid var(--g-ink);outline-offset:2px} .ds-log-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.15fr);gap:1px;background:var(--g-line)} .ds-log-cell{display:flex;flex-direction:column;background:var(--g-bg)} .ds-log-hd{margin:0;padding:8px 16px;border-bottom:1px solid var(--g-line);font-size:.75rem;line-height:1.2;letter-spacing:.03em;color:var(--g-mute);white-space:nowrap} .ds-log-hd i{display:inline-block;width:10px;height:2px;vertical-align:middle;margin:0 5px 0 12px;background:repeating-linear-gradient(90deg,var(--g-mute) 0 3px,transparent 3px 5px)} .ds-log-figs{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:1px;margin:0;background:var(--g-line)} .ds-log-figs div{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:12px 16px 16px;background:var(--g-bg)} .ds-log-figs .ds-log-t{grid-column:span 2} .ds-log-figs dt{font-size:.75rem;letter-spacing:.03em;color:var(--g-mute)} .ds-log-figs dd{margin:0;font-size:1.625rem;font-weight:500;line-height:1.1;white-space:nowrap} .ds-log-figs .ds-log-t dd{font-size:3rem;line-height:1;letter-spacing:-.03em} .ds-log-figs small{font-size:max(.45em,11px);font-weight:400;color:var(--g-mute);margin-left:.18em} .ds-log-bars{position:relative;flex:1;display:flex;align-items:flex-end;gap:12px;min-height:160px;padding:28px 16px 24px} .ds-log-bars span{position:relative;flex:1;height:var(--v);background:rgba(154,158,155,.55)} .ds-log-bars .ds-now{background:var(--you)} .ds-log-bars b,.ds-log-bars em{position:absolute;left:50%;transform:translateX(-50%);font-size:.75rem;font-weight:400;font-style:normal;color:var(--g-mute);white-space:nowrap} .ds-log-bars b{bottom:calc(100% + 4px)} .ds-log-bars em{top:calc(100% + 5px)} .ds-log-bars .ds-now b{color:var(--g-ink)} .ds-log-bars u{position:absolute;left:16px;right:16px;bottom:calc(24px + (100% - 52px) * .72);height:1px;background:repeating-linear-gradient(90deg,var(--g-mute) 0 3px,transparent 3px 5px)} .ds-log-lr{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-content:center;min-height:56px;width:100%;padding:8px 16px;background:none;border:0;border-top:1px solid var(--g-line);color:var(--g-ink);text-align:left;font:400 .9375rem var(--font);cursor:pointer} .ds-log-hd+.ds-log-lr{border-top:0} .ds-log-lr span{font-size:.8125rem;color:var(--g-mute);white-space:nowrap} .ds-log-lr .ds-n{grid-column:1/-1;font-size:.9375rem;font-weight:500;color:var(--g-ink);overflow:hidden;text-overflow:ellipsis} .ds-log-lr:hover{background:var(--g-well)} .ds-log-lr:focus-visible{outline:2px solid var(--g-ink);outline-offset:-2px}"
+    },
+    {
+      "name": "Library Bar",
+      "kind": "custom",
+      "refersTo": "selector-bank",
+      "description": "Heading with count, the route type bank with counts and a disabled zero-count position, and the search field with its redrawn cancel cross.",
+      "html": "<div class=\"ds-lib\"><h2>Routes <span>4 of 12</span></h2><div class=\"ds-lib-seg\" role=\"group\" aria-label=\"Route type\"><button>all<small>12</small></button><button class=\"ds-on\" aria-pressed=\"true\">road<small>4</small></button><button>gravel<small>2</small></button><button disabled>mtb<small>0</small></button><button>training<small>6</small></button></div><input type=\"search\" placeholder=\"search routes\" aria-label=\"Search routes\"></div>",
+      "css": ".ds-lib{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;font-family:var(--font);color:var(--ink);width:900px;max-width:100%} .ds-lib h2{margin:0 auto 0 0;font-size:1.375rem;font-weight:500;line-height:1.2;letter-spacing:-.015em} .ds-lib h2 span{margin-left:8px;font-size:1rem;font-weight:400;letter-spacing:0;color:var(--mute)} .ds-lib-seg{display:inline-flex;background:var(--key);border:1px solid var(--keyln);border-radius:var(--r1)} .ds-lib-seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;background:none;border:0;border-right:1px solid var(--keyln);color:var(--mute);font:500 .9375rem var(--font);white-space:nowrap;cursor:pointer} .ds-lib-seg button:last-child{border-right:0} .ds-lib-seg button::before{content:\"\";width:6px;height:6px;border-radius:50%;background:var(--lampOff);flex:none} .ds-lib-seg small{font-size:.8125rem;font-weight:400;color:var(--mute)} .ds-lib-seg button:hover{color:var(--ink)} .ds-lib-seg button.ds-on{background:var(--face2);color:var(--ink)} .ds-lib-seg button.ds-on::before{background:var(--lampOk)} .ds-lib-seg button:disabled,.ds-lib-seg button:disabled:hover{background:none;color:var(--lampOff);cursor:default} .ds-lib-seg button:disabled small{color:inherit} .ds-lib-seg button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px} .ds-lib input{-webkit-appearance:none;appearance:none;width:min(100%,300px);min-height:48px;padding:0 12px;background:var(--well);color:var(--ink);border:1px solid var(--keyln);border-radius:var(--r1);font:400 1rem var(--font);caret-color:var(--ink)} .ds-lib input::placeholder{color:var(--mute);opacity:1} .ds-lib input::-webkit-search-decoration{-webkit-appearance:none} .ds-lib input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin-left:8px;cursor:pointer;background:linear-gradient(45deg,transparent 46%,var(--mute) 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,var(--mute) 46% 54%,transparent 54%)} .ds-lib input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}"
     }
   ],
   "narrative": {
@@ -923,7 +939,7 @@
       },
       {
         "name": "The One Glass Rule",
-        "body": "Live and recorded signals (numerals, meter, cue, charts, map, summaries) sit on the glass. Controls never do, except a single small key inside the cue when an alarm needs an immediate answer.",
+        "body": "Live and recorded signals (numerals, meter, cue, charts, map, summaries, the riding log) sit on the glass. The cue line may carry one small neutral key that answers it: reconnect on a trainer alarm, resume for an unfinished ride, show route for a suggestion. No other controls sit on the glass, and the yellow key stays on the body.",
         "section": "elevation"
       },
       {
@@ -933,7 +949,7 @@
       }
     ],
     "dos": [
-      "Do put every live or recorded signal on the glass and every control on the body.",
+      "Do put every live or recorded signal on the glass and every control on the body; the one small key that answers the cue is the only control on the glass.",
       "Do keep the glass identical in both finishes; only the body changes between off-white and anthracite.",
       "Do set numerals at weight 500 and make them bigger, not bolder, when they matter more.",
       "Do write legends, key labels and units in lowercase, and headings in sentence case.",
