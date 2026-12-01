@@ -1,0 +1,957 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: cyqo",
+  "extensions": {
+    "colorMeta": {
+      "rider-yellow": {
+        "role": "primary",
+        "displayName": "Rider Yellow",
+        "canonical": "#f2c200",
+        "tonalRamp": [
+          "oklch(15% 0.170 91)",
+          "oklch(26% 0.170 91)",
+          "oklch(38% 0.170 91)",
+          "oklch(49% 0.170 91)",
+          "oklch(61% 0.170 91)",
+          "oklch(72% 0.170 91)",
+          "oklch(84% 0.170 91)",
+          "oklch(95% 0.170 91)"
+        ]
+      },
+      "rider-yellow-edge": {
+        "role": "primary",
+        "displayName": "Rider Yellow Edge",
+        "canonical": "#c39b00",
+        "tonalRamp": [
+          "oklch(15% 0.144 90)",
+          "oklch(26% 0.144 90)",
+          "oklch(38% 0.144 90)",
+          "oklch(49% 0.144 90)",
+          "oklch(61% 0.144 90)",
+          "oklch(72% 0.144 90)",
+          "oklch(84% 0.144 90)",
+          "oklch(95% 0.144 90)"
+        ]
+      },
+      "rider-yellow-hover": {
+        "role": "primary",
+        "displayName": "Rider Yellow, hover",
+        "canonical": "#ffd31f",
+        "tonalRamp": [
+          "oklch(15% 0.175 93)",
+          "oklch(26% 0.175 93)",
+          "oklch(38% 0.175 93)",
+          "oklch(49% 0.175 93)",
+          "oklch(61% 0.175 93)",
+          "oklch(72% 0.175 93)",
+          "oklch(84% 0.175 93)",
+          "oklch(95% 0.175 93)"
+        ]
+      },
+      "rider-yellow-pressed": {
+        "role": "primary",
+        "displayName": "Rider Yellow, pressed",
+        "canonical": "#dcb100",
+        "tonalRamp": [
+          "oklch(15% 0.159 91)",
+          "oklch(26% 0.159 91)",
+          "oklch(38% 0.159 91)",
+          "oklch(49% 0.159 91)",
+          "oklch(61% 0.159 91)",
+          "oklch(72% 0.159 91)",
+          "oklch(84% 0.159 91)",
+          "oklch(95% 0.159 91)"
+        ]
+      },
+      "ink-on-yellow": {
+        "role": "neutral",
+        "displayName": "Ink on Yellow",
+        "canonical": "#161717",
+        "tonalRamp": [
+          "oklch(15% 0.002 197)",
+          "oklch(26% 0.002 197)",
+          "oklch(38% 0.002 197)",
+          "oklch(49% 0.002 197)",
+          "oklch(61% 0.002 197)",
+          "oklch(72% 0.002 197)",
+          "oklch(84% 0.002 197)",
+          "oklch(95% 0.002 197)"
+        ]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Body",
+        "canonical": "#e5e7e5",
+        "tonalRamp": [
+          "oklch(15% 0.003 146)",
+          "oklch(26% 0.003 146)",
+          "oklch(38% 0.003 146)",
+          "oklch(49% 0.003 146)",
+          "oklch(61% 0.003 146)",
+          "oklch(72% 0.003 146)",
+          "oklch(84% 0.003 146)",
+          "oklch(95% 0.003 146)"
+        ]
+      },
+      "face": {
+        "role": "neutral",
+        "displayName": "Face",
+        "canonical": "#f2f4f2",
+        "tonalRamp": [
+          "oklch(15% 0.003 146)",
+          "oklch(26% 0.003 146)",
+          "oklch(38% 0.003 146)",
+          "oklch(49% 0.003 146)",
+          "oklch(61% 0.003 146)",
+          "oklch(72% 0.003 146)",
+          "oklch(84% 0.003 146)",
+          "oklch(95% 0.003 146)"
+        ]
+      },
+      "face-recess": {
+        "role": "neutral",
+        "displayName": "Face Recess",
+        "canonical": "#dbdedb",
+        "tonalRamp": [
+          "oklch(15% 0.005 146)",
+          "oklch(26% 0.005 146)",
+          "oklch(38% 0.005 146)",
+          "oklch(49% 0.005 146)",
+          "oklch(61% 0.005 146)",
+          "oklch(72% 0.005 146)",
+          "oklch(84% 0.005 146)",
+          "oklch(95% 0.005 146)"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Well",
+        "canonical": "#dde0dd",
+        "tonalRamp": [
+          "oklch(15% 0.005 146)",
+          "oklch(26% 0.005 146)",
+          "oklch(38% 0.005 146)",
+          "oklch(49% 0.005 146)",
+          "oklch(61% 0.005 146)",
+          "oklch(72% 0.005 146)",
+          "oklch(84% 0.005 146)",
+          "oklch(95% 0.005 146)"
+        ]
+      },
+      "key": {
+        "role": "neutral",
+        "displayName": "Key",
+        "canonical": "#fbfcfb",
+        "tonalRamp": [
+          "oklch(15% 0.002 146)",
+          "oklch(26% 0.002 146)",
+          "oklch(38% 0.002 146)",
+          "oklch(49% 0.002 146)",
+          "oklch(61% 0.002 146)",
+          "oklch(72% 0.002 146)",
+          "oklch(84% 0.002 146)",
+          "oklch(95% 0.002 146)"
+        ]
+      },
+      "key-edge": {
+        "role": "neutral",
+        "displayName": "Key Edge",
+        "canonical": "#aab0ab",
+        "tonalRamp": [
+          "oklch(15% 0.010 151)",
+          "oklch(26% 0.010 151)",
+          "oklch(38% 0.010 151)",
+          "oklch(49% 0.010 151)",
+          "oklch(61% 0.010 151)",
+          "oklch(72% 0.010 151)",
+          "oklch(84% 0.010 151)",
+          "oklch(95% 0.010 151)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#c2c6c2",
+        "tonalRamp": [
+          "oklch(15% 0.007 146)",
+          "oklch(26% 0.007 146)",
+          "oklch(38% 0.007 146)",
+          "oklch(49% 0.007 146)",
+          "oklch(61% 0.007 146)",
+          "oklch(72% 0.007 146)",
+          "oklch(84% 0.007 146)",
+          "oklch(95% 0.007 146)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#161717",
+        "tonalRamp": [
+          "oklch(15% 0.002 197)",
+          "oklch(26% 0.002 197)",
+          "oklch(38% 0.002 197)",
+          "oklch(49% 0.002 197)",
+          "oklch(61% 0.002 197)",
+          "oklch(72% 0.002 197)",
+          "oklch(84% 0.002 197)",
+          "oklch(95% 0.002 197)"
+        ]
+      },
+      "legend": {
+        "role": "neutral",
+        "displayName": "Legend",
+        "canonical": "#565a57",
+        "tonalRamp": [
+          "oklch(15% 0.007 154)",
+          "oklch(26% 0.007 154)",
+          "oklch(38% 0.007 154)",
+          "oklch(49% 0.007 154)",
+          "oklch(61% 0.007 154)",
+          "oklch(72% 0.007 154)",
+          "oklch(84% 0.007 154)",
+          "oklch(95% 0.007 154)"
+        ]
+      },
+      "stop-red": {
+        "role": "secondary",
+        "displayName": "Stop Red",
+        "canonical": "#c5281c",
+        "tonalRamp": [
+          "oklch(15% 0.194 30)",
+          "oklch(26% 0.194 30)",
+          "oklch(38% 0.194 30)",
+          "oklch(49% 0.194 30)",
+          "oklch(61% 0.194 30)",
+          "oklch(72% 0.194 30)",
+          "oklch(84% 0.194 30)",
+          "oklch(95% 0.194 30)"
+        ]
+      },
+      "lamp-off": {
+        "role": "neutral",
+        "displayName": "Lamp Off",
+        "canonical": "#9ea39f",
+        "tonalRamp": [
+          "oklch(15% 0.008 152)",
+          "oklch(26% 0.008 152)",
+          "oklch(38% 0.008 152)",
+          "oklch(49% 0.008 152)",
+          "oklch(61% 0.008 152)",
+          "oklch(72% 0.008 152)",
+          "oklch(84% 0.008 152)",
+          "oklch(95% 0.008 152)"
+        ]
+      },
+      "lamp-on": {
+        "role": "secondary",
+        "displayName": "On Green lamp",
+        "canonical": "#1c8a48",
+        "tonalRamp": [
+          "oklch(15% 0.138 151)",
+          "oklch(26% 0.138 151)",
+          "oklch(38% 0.138 151)",
+          "oklch(49% 0.138 151)",
+          "oklch(61% 0.138 151)",
+          "oklch(72% 0.138 151)",
+          "oklch(84% 0.138 151)",
+          "oklch(95% 0.138 151)"
+        ]
+      },
+      "lamp-busy": {
+        "role": "secondary",
+        "displayName": "Busy Amber lamp",
+        "canonical": "#d99a00",
+        "tonalRamp": [
+          "oklch(15% 0.151 79)",
+          "oklch(26% 0.151 79)",
+          "oklch(38% 0.151 79)",
+          "oklch(49% 0.151 79)",
+          "oklch(61% 0.151 79)",
+          "oklch(72% 0.151 79)",
+          "oklch(84% 0.151 79)",
+          "oklch(95% 0.151 79)"
+        ]
+      },
+      "lamp-alarm": {
+        "role": "secondary",
+        "displayName": "Alarm Red lamp",
+        "canonical": "#d93426",
+        "tonalRamp": [
+          "oklch(15% 0.203 30)",
+          "oklch(26% 0.203 30)",
+          "oklch(38% 0.203 30)",
+          "oklch(49% 0.203 30)",
+          "oklch(61% 0.203 30)",
+          "oklch(72% 0.203 30)",
+          "oklch(84% 0.203 30)",
+          "oklch(95% 0.203 30)"
+        ]
+      },
+      "body-anthracite": {
+        "role": "neutral",
+        "displayName": "Body (anthracite)",
+        "canonical": "#131414",
+        "tonalRamp": [
+          "oklch(15% 0.002 197)",
+          "oklch(26% 0.002 197)",
+          "oklch(38% 0.002 197)",
+          "oklch(49% 0.002 197)",
+          "oklch(61% 0.002 197)",
+          "oklch(72% 0.002 197)",
+          "oklch(84% 0.002 197)",
+          "oklch(95% 0.002 197)"
+        ]
+      },
+      "face-anthracite": {
+        "role": "neutral",
+        "displayName": "Face (anthracite)",
+        "canonical": "#202222",
+        "tonalRamp": [
+          "oklch(15% 0.003 197)",
+          "oklch(26% 0.003 197)",
+          "oklch(38% 0.003 197)",
+          "oklch(49% 0.003 197)",
+          "oklch(61% 0.003 197)",
+          "oklch(72% 0.003 197)",
+          "oklch(84% 0.003 197)",
+          "oklch(95% 0.003 197)"
+        ]
+      },
+      "face-recess-anthracite": {
+        "role": "neutral",
+        "displayName": "Face Recess (anthracite)",
+        "canonical": "#2b2e2e",
+        "tonalRamp": [
+          "oklch(15% 0.004 197)",
+          "oklch(26% 0.004 197)",
+          "oklch(38% 0.004 197)",
+          "oklch(49% 0.004 197)",
+          "oklch(61% 0.004 197)",
+          "oklch(72% 0.004 197)",
+          "oklch(84% 0.004 197)",
+          "oklch(95% 0.004 197)"
+        ]
+      },
+      "well-anthracite": {
+        "role": "neutral",
+        "displayName": "Well (anthracite)",
+        "canonical": "#1a1c1c",
+        "tonalRamp": [
+          "oklch(15% 0.003 197)",
+          "oklch(26% 0.003 197)",
+          "oklch(38% 0.003 197)",
+          "oklch(49% 0.003 197)",
+          "oklch(61% 0.003 197)",
+          "oklch(72% 0.003 197)",
+          "oklch(84% 0.003 197)",
+          "oklch(95% 0.003 197)"
+        ]
+      },
+      "key-anthracite": {
+        "role": "neutral",
+        "displayName": "Key (anthracite)",
+        "canonical": "#2c2f2f",
+        "tonalRamp": [
+          "oklch(15% 0.004 197)",
+          "oklch(26% 0.004 197)",
+          "oklch(38% 0.004 197)",
+          "oklch(49% 0.004 197)",
+          "oklch(61% 0.004 197)",
+          "oklch(72% 0.004 197)",
+          "oklch(84% 0.004 197)",
+          "oklch(95% 0.004 197)"
+        ]
+      },
+      "key-edge-anthracite": {
+        "role": "neutral",
+        "displayName": "Key Edge (anthracite)",
+        "canonical": "#50544f",
+        "tonalRamp": [
+          "oklch(15% 0.010 139)",
+          "oklch(26% 0.010 139)",
+          "oklch(38% 0.010 139)",
+          "oklch(49% 0.010 139)",
+          "oklch(61% 0.010 139)",
+          "oklch(72% 0.010 139)",
+          "oklch(84% 0.010 139)",
+          "oklch(95% 0.010 139)"
+        ]
+      },
+      "hairline-anthracite": {
+        "role": "neutral",
+        "displayName": "Hairline (anthracite)",
+        "canonical": "#3b3e3e",
+        "tonalRamp": [
+          "oklch(15% 0.004 197)",
+          "oklch(26% 0.004 197)",
+          "oklch(38% 0.004 197)",
+          "oklch(49% 0.004 197)",
+          "oklch(61% 0.004 197)",
+          "oklch(72% 0.004 197)",
+          "oklch(84% 0.004 197)",
+          "oklch(95% 0.004 197)"
+        ]
+      },
+      "ink-anthracite": {
+        "role": "neutral",
+        "displayName": "Ink (anthracite)",
+        "canonical": "#efeeea",
+        "tonalRamp": [
+          "oklch(15% 0.005 95)",
+          "oklch(26% 0.005 95)",
+          "oklch(38% 0.005 95)",
+          "oklch(49% 0.005 95)",
+          "oklch(61% 0.005 95)",
+          "oklch(72% 0.005 95)",
+          "oklch(84% 0.005 95)",
+          "oklch(95% 0.005 95)"
+        ]
+      },
+      "legend-anthracite": {
+        "role": "neutral",
+        "displayName": "Legend (anthracite)",
+        "canonical": "#a2a4a0",
+        "tonalRamp": [
+          "oklch(15% 0.006 129)",
+          "oklch(26% 0.006 129)",
+          "oklch(38% 0.006 129)",
+          "oklch(49% 0.006 129)",
+          "oklch(61% 0.006 129)",
+          "oklch(72% 0.006 129)",
+          "oklch(84% 0.006 129)",
+          "oklch(95% 0.006 129)"
+        ]
+      },
+      "stop-red-anthracite": {
+        "role": "secondary",
+        "displayName": "Stop Red (anthracite)",
+        "canonical": "#ff7468",
+        "tonalRamp": [
+          "oklch(15% 0.172 27)",
+          "oklch(26% 0.172 27)",
+          "oklch(38% 0.172 27)",
+          "oklch(49% 0.172 27)",
+          "oklch(61% 0.172 27)",
+          "oklch(72% 0.172 27)",
+          "oklch(84% 0.172 27)",
+          "oklch(95% 0.172 27)"
+        ]
+      },
+      "lamp-off-anthracite": {
+        "role": "neutral",
+        "displayName": "Lamp Off (anthracite)",
+        "canonical": "#636663",
+        "tonalRamp": [
+          "oklch(15% 0.006 145)",
+          "oklch(26% 0.006 145)",
+          "oklch(38% 0.006 145)",
+          "oklch(49% 0.006 145)",
+          "oklch(61% 0.006 145)",
+          "oklch(72% 0.006 145)",
+          "oklch(84% 0.006 145)",
+          "oklch(95% 0.006 145)"
+        ]
+      },
+      "lamp-on-anthracite": {
+        "role": "secondary",
+        "displayName": "On Green lamp (anthracite)",
+        "canonical": "#3fb56c",
+        "tonalRamp": [
+          "oklch(15% 0.150 153)",
+          "oklch(26% 0.150 153)",
+          "oklch(38% 0.150 153)",
+          "oklch(49% 0.150 153)",
+          "oklch(61% 0.150 153)",
+          "oklch(72% 0.150 153)",
+          "oklch(84% 0.150 153)",
+          "oklch(95% 0.150 153)"
+        ]
+      },
+      "glass": {
+        "role": "neutral",
+        "displayName": "Glass",
+        "canonical": "#0f1011",
+        "tonalRamp": [
+          "oklch(15% 0.003 248)",
+          "oklch(26% 0.003 248)",
+          "oklch(38% 0.003 248)",
+          "oklch(49% 0.003 248)",
+          "oklch(61% 0.003 248)",
+          "oklch(72% 0.003 248)",
+          "oklch(84% 0.003 248)",
+          "oklch(95% 0.003 248)"
+        ]
+      },
+      "glass-anthracite": {
+        "role": "neutral",
+        "displayName": "Glass (anthracite)",
+        "canonical": "#090a0a",
+        "tonalRamp": [
+          "oklch(15% 0.002 197)",
+          "oklch(26% 0.002 197)",
+          "oklch(38% 0.002 197)",
+          "oklch(49% 0.002 197)",
+          "oklch(61% 0.002 197)",
+          "oklch(72% 0.002 197)",
+          "oklch(84% 0.002 197)",
+          "oklch(95% 0.002 197)"
+        ]
+      },
+      "glass-hairline": {
+        "role": "neutral",
+        "displayName": "Glass Hairline",
+        "canonical": "#2d3032",
+        "tonalRamp": [
+          "oklch(15% 0.006 237)",
+          "oklch(26% 0.006 237)",
+          "oklch(38% 0.006 237)",
+          "oklch(49% 0.006 237)",
+          "oklch(61% 0.006 237)",
+          "oklch(72% 0.006 237)",
+          "oklch(84% 0.006 237)",
+          "oklch(95% 0.006 237)"
+        ]
+      },
+      "glass-ink": {
+        "role": "neutral",
+        "displayName": "Glass Ink",
+        "canonical": "#f1f3f1",
+        "tonalRamp": [
+          "oklch(15% 0.003 146)",
+          "oklch(26% 0.003 146)",
+          "oklch(38% 0.003 146)",
+          "oklch(49% 0.003 146)",
+          "oklch(61% 0.003 146)",
+          "oklch(72% 0.003 146)",
+          "oklch(84% 0.003 146)",
+          "oklch(95% 0.003 146)"
+        ]
+      },
+      "glass-legend": {
+        "role": "neutral",
+        "displayName": "Glass Legend",
+        "canonical": "#9a9e9b",
+        "tonalRamp": [
+          "oklch(15% 0.006 154)",
+          "oklch(26% 0.006 154)",
+          "oklch(38% 0.006 154)",
+          "oklch(49% 0.006 154)",
+          "oklch(61% 0.006 154)",
+          "oklch(72% 0.006 154)",
+          "oklch(84% 0.006 154)",
+          "oklch(95% 0.006 154)"
+        ]
+      },
+      "glass-on-target": {
+        "role": "secondary",
+        "displayName": "On Target Green (glass)",
+        "canonical": "#4cc47a",
+        "tonalRamp": [
+          "oklch(15% 0.152 153)",
+          "oklch(26% 0.152 153)",
+          "oklch(38% 0.152 153)",
+          "oklch(49% 0.152 153)",
+          "oklch(61% 0.152 153)",
+          "oklch(72% 0.152 153)",
+          "oklch(84% 0.152 153)",
+          "oklch(95% 0.152 153)"
+        ]
+      },
+      "glass-over": {
+        "role": "secondary",
+        "displayName": "Over Red (glass)",
+        "canonical": "#ff6557",
+        "tonalRamp": [
+          "oklch(15% 0.190 28)",
+          "oklch(26% 0.190 28)",
+          "oklch(38% 0.190 28)",
+          "oklch(49% 0.190 28)",
+          "oklch(61% 0.190 28)",
+          "oklch(72% 0.190 28)",
+          "oklch(84% 0.190 28)",
+          "oklch(95% 0.190 28)"
+        ]
+      },
+      "glass-under": {
+        "role": "secondary",
+        "displayName": "Under Blue (glass)",
+        "canonical": "#74b0f2",
+        "tonalRamp": [
+          "oklch(15% 0.115 252)",
+          "oklch(26% 0.115 252)",
+          "oklch(38% 0.115 252)",
+          "oklch(49% 0.115 252)",
+          "oklch(61% 0.115 252)",
+          "oklch(72% 0.115 252)",
+          "oklch(84% 0.115 252)",
+          "oklch(95% 0.115 252)"
+        ]
+      },
+      "road-descent": {
+        "role": "tertiary",
+        "displayName": "Road: descent, below -2%",
+        "canonical": "#5f7f9c",
+        "tonalRamp": [
+          "oklch(15% 0.058 246)",
+          "oklch(26% 0.058 246)",
+          "oklch(38% 0.058 246)",
+          "oklch(49% 0.058 246)",
+          "oklch(61% 0.058 246)",
+          "oklch(72% 0.058 246)",
+          "oklch(84% 0.058 246)",
+          "oklch(95% 0.058 246)"
+        ]
+      },
+      "road-flat": {
+        "role": "tertiary",
+        "displayName": "Road: flat, under 2%",
+        "canonical": "#4fae62",
+        "tonalRamp": [
+          "oklch(15% 0.143 148)",
+          "oklch(26% 0.143 148)",
+          "oklch(38% 0.143 148)",
+          "oklch(49% 0.143 148)",
+          "oklch(61% 0.143 148)",
+          "oklch(72% 0.143 148)",
+          "oklch(84% 0.143 148)",
+          "oklch(95% 0.143 148)"
+        ]
+      },
+      "road-rise": {
+        "role": "tertiary",
+        "displayName": "Road: rise, under 4%",
+        "canonical": "#93bb4e",
+        "tonalRamp": [
+          "oklch(15% 0.145 127)",
+          "oklch(26% 0.145 127)",
+          "oklch(38% 0.145 127)",
+          "oklch(49% 0.145 127)",
+          "oklch(61% 0.145 127)",
+          "oklch(72% 0.145 127)",
+          "oklch(84% 0.145 127)",
+          "oklch(95% 0.145 127)"
+        ]
+      },
+      "road-climb": {
+        "role": "tertiary",
+        "displayName": "Road: climb, under 6%",
+        "canonical": "#dd9440",
+        "tonalRamp": [
+          "oklch(15% 0.132 67)",
+          "oklch(26% 0.132 67)",
+          "oklch(38% 0.132 67)",
+          "oklch(49% 0.132 67)",
+          "oklch(61% 0.132 67)",
+          "oklch(72% 0.132 67)",
+          "oklch(84% 0.132 67)",
+          "oklch(95% 0.132 67)"
+        ]
+      },
+      "road-steep": {
+        "role": "tertiary",
+        "displayName": "Road: steep, under 8%",
+        "canonical": "#e0703c",
+        "tonalRamp": [
+          "oklch(15% 0.155 44)",
+          "oklch(26% 0.155 44)",
+          "oklch(38% 0.155 44)",
+          "oklch(49% 0.155 44)",
+          "oklch(61% 0.155 44)",
+          "oklch(72% 0.155 44)",
+          "oklch(84% 0.155 44)",
+          "oklch(95% 0.155 44)"
+        ]
+      },
+      "road-severe": {
+        "role": "tertiary",
+        "displayName": "Road: severe, under 10%",
+        "canonical": "#d9463c",
+        "tonalRamp": [
+          "oklch(15% 0.185 28)",
+          "oklch(26% 0.185 28)",
+          "oklch(38% 0.185 28)",
+          "oklch(49% 0.185 28)",
+          "oklch(61% 0.185 28)",
+          "oklch(72% 0.185 28)",
+          "oklch(84% 0.185 28)",
+          "oklch(95% 0.185 28)"
+        ]
+      },
+      "road-wall": {
+        "role": "tertiary",
+        "displayName": "Road: wall, 10% and above",
+        "canonical": "#b85bbd",
+        "tonalRamp": [
+          "oklch(15% 0.172 325)",
+          "oklch(26% 0.172 325)",
+          "oklch(38% 0.172 325)",
+          "oklch(49% 0.172 325)",
+          "oklch(61% 0.172 325)",
+          "oklch(72% 0.172 325)",
+          "oklch(84% 0.172 325)",
+          "oklch(95% 0.172 325)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The live power numeral on the glass; sized from its cell."
+      },
+      "display-secondary": {
+        "displayName": "Display secondary",
+        "purpose": "Cadence, speed, heart rate and gradient numerals."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Route name, view titles, the finish line. 1.75rem at 760px and below."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Minor group headings."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Static readouts on glass summaries; 3rem for the lead figure, 1.25rem in the riding stats row."
+      },
+      "cue": {
+        "displayName": "Cue",
+        "purpose": "The single current instruction on the glass."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose, capped at 68ch."
+      },
+      "key": {
+        "displayName": "Key",
+        "purpose": "Key and selector labels, lowercase."
+      },
+      "label": {
+        "displayName": "Legend",
+        "purpose": "Lowercase legends over glass cells, table headers, control group legends."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "key-press",
+        "value": "transform .08s, background-color .12s",
+        "purpose": "A key moves 1px down and takes the recess tone."
+      },
+      {
+        "name": "switch",
+        "value": ".15s",
+        "purpose": "Switch track colour and thumb travel."
+      },
+      {
+        "name": "needle",
+        "value": "transform .22s cubic-bezier(.2,.8,.2,1)",
+        "purpose": "Centre-tune needle travel."
+      },
+      {
+        "name": "toast",
+        "value": "opacity .2s",
+        "purpose": "Toast fade."
+      },
+      {
+        "name": "lamp-blink",
+        "value": "blink 1.2s infinite (opacity to .25 at 50%)",
+        "purpose": "Busy, live and paused lamps. Removed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "max-width: 760px"
+      },
+      {
+        "name": "narrow",
+        "value": "max-width: 899px"
+      },
+      {
+        "name": "stats-wrap",
+        "value": "max-width: 1100px"
+      },
+      {
+        "name": "ride-fit",
+        "value": "min-width: 900px and min-height: 600px"
+      },
+      {
+        "name": "ride-fit-short",
+        "value": "min-width: 900px and min-height: 600px and max-height: 719px"
+      },
+      {
+        "name": "riding-narrow-fit",
+        "value": "max-width: 899px and min-height: 560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Key",
+      "kind": "button",
+      "refersTo": "key",
+      "description": "Default flat push key for any action that is not the one yellow action.",
+      "html": "<button class=\"ds-key\">whole route</button>",
+      "css": ".ds-key{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;background:var(--key);color:var(--ink);border:1px solid var(--keyln);border-radius:var(--r1);font:500 .9375rem var(--font);letter-spacing:.01em;white-space:nowrap;cursor:pointer;transition:background-color .12s,transform .08s} .ds-key:hover{background:var(--face2)} .ds-key:active{transform:translateY(1px);background:var(--face2)} .ds-key:focus-visible{outline:2px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "Go Key",
+      "kind": "button",
+      "refersTo": "key-go",
+      "description": "The one yellow key per screen: the action that puts the rider on the road or completes the flow.",
+      "html": "<button class=\"ds-key ds-key-go\">ride this</button>",
+      "css": ".ds-key{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;background:var(--key);color:var(--ink);border:1px solid var(--keyln);border-radius:var(--r1);font:500 .9375rem var(--font);letter-spacing:.01em;white-space:nowrap;cursor:pointer;transition:background-color .12s,transform .08s} .ds-key:hover{background:var(--face2)} .ds-key:active{transform:translateY(1px);background:var(--face2)} .ds-key:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-key-go{background:var(--go);border-color:var(--goln);color:var(--goInk);min-width:200px;min-height:56px;font-size:1.0625rem} .ds-key-go:hover{background:#ffd31f} .ds-key-go:active{background:#dcb100}"
+    },
+    {
+      "name": "Ghost and Stop Keys",
+      "kind": "button",
+      "refersTo": "key-ghost",
+      "description": "Ghost for secondary actions; red label text marks finish, delete and remove.",
+      "html": "<span class=\"ds-row\"><button class=\"ds-key ds-key-ghost\">rename</button><button class=\"ds-key ds-key-ghost ds-key-stop\">remove route</button></span>",
+      "css": ".ds-key{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;background:var(--key);color:var(--ink);border:1px solid var(--keyln);border-radius:var(--r1);font:500 .9375rem var(--font);letter-spacing:.01em;white-space:nowrap;cursor:pointer;transition:background-color .12s,transform .08s} .ds-key:hover{background:var(--face2)} .ds-key:active{transform:translateY(1px);background:var(--face2)} .ds-key:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-row{display:flex;gap:8px} .ds-key-ghost{background:transparent;border-color:var(--line)} .ds-key-ghost:hover{background:var(--face);border-color:var(--keyln)} .ds-key-stop{color:var(--stop)}"
+    },
+    {
+      "name": "Selector Bank",
+      "kind": "nav",
+      "refersTo": "selector-bank",
+      "description": "Joined positions with a lamp each; used for section navigation, view and trainer mode.",
+      "html": "<nav class=\"ds-seg\"><button class=\"ds-on\">routes</button><button>ride</button><button>rides</button><button>settings</button></nav>",
+      "css": ".ds-seg{display:inline-flex;background:var(--key);border:1px solid var(--keyln);border-radius:var(--r1)} .ds-seg button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:none;border:0;border-right:1px solid var(--keyln);color:var(--mute);font:500 .9375rem var(--font);white-space:nowrap;cursor:pointer} .ds-seg button:last-child{border-right:0} .ds-seg button::before{content:\"\";width:6px;height:6px;border-radius:50%;background:var(--lampOff)} .ds-seg button:hover{color:var(--ink)} .ds-seg button.ds-on{background:var(--face2);color:var(--ink)} .ds-seg button.ds-on::before{background:var(--lampOk)} .ds-seg button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}"
+    },
+    {
+      "name": "Device Key with Lamp",
+      "kind": "chip",
+      "refersTo": "key-small",
+      "description": "Small key led by a round state lamp: grey off, green on, amber blinking while busy.",
+      "html": "<span class=\"ds-row\"><button class=\"ds-dev\"><i></i>connect trainer</button><button class=\"ds-dev ds-ok\"><i></i>heart rate</button><button class=\"ds-dev ds-busy\"><i></i>phone</button></span>",
+      "css": "@keyframes ds-blink{50%{opacity:.25}} .ds-row{display:flex;gap:8px} .ds-dev{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;background:var(--key);color:var(--ink);border:1px solid var(--keyln);border-radius:var(--r1);font:500 .875rem var(--font);white-space:nowrap;cursor:pointer} .ds-dev:hover{background:var(--face2)} .ds-dev:active{transform:translateY(1px)} .ds-dev:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-dev i{width:8px;height:8px;border-radius:50%;background:var(--lampOff)} .ds-ok i{background:var(--lampOk)} .ds-busy i{background:var(--lampBusy);animation:ds-blink 1.2s infinite} @media (prefers-reduced-motion:reduce){.ds-busy i{animation:none}}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text field on the recessed well tone with its lowercase legend above.",
+      "html": "<label class=\"ds-field\">rider weight (kg)<input type=\"text\" value=\"72\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font:400 .8125rem var(--font);color:var(--mute);width:200px} .ds-field input{background:var(--well);color:var(--ink);border:1px solid var(--keyln);border-radius:var(--r1);padding:0 12px;min-height:48px;width:100%;font:400 1rem var(--font);font-variant-numeric:tabular-nums;caret-color:var(--ink)} .ds-field input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "Switch",
+      "kind": "input",
+      "refersTo": "key",
+      "description": "On/off switch; the track turns lamp green when on.",
+      "html": "<label class=\"ds-sw\"><input type=\"checkbox\" role=\"switch\" checked><span class=\"ds-track\"></span>demo</label>",
+      "css": ".ds-sw{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 .875rem var(--font);color:var(--ink);cursor:pointer} .ds-sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer} .ds-track{width:34px;height:18px;border-radius:9px;background:var(--face2);border:1px solid var(--keyln);position:relative;transition:background-color .15s,border-color .15s} .ds-track::after{content:\"\";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--mute);transition:transform .15s} .ds-sw input:checked+.ds-track{background:var(--lampOk);border-color:var(--lampOk)} .ds-sw input:checked+.ds-track::after{transform:translateX(16px);background:#fff} .ds-sw input:focus-visible+.ds-track{outline:2px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "Stepper",
+      "kind": "custom",
+      "refersTo": "key",
+      "description": "Joined minus, value and plus for trainer difficulty and intensity; replaces a slider.",
+      "html": "<div class=\"ds-step\"><button aria-label=\"Less\">−</button><b>100%</b><button aria-label=\"More\">+</button></div>",
+      "css": ".ds-step{display:inline-flex;align-items:center;background:var(--key);color:var(--ink);border:1px solid var(--keyln);border-radius:var(--r1);font-family:var(--font);font-variant-numeric:tabular-nums} .ds-step button{width:56px;min-height:52px;background:none;border:0;color:inherit;font:400 1.5rem/1 var(--font);cursor:pointer} .ds-step button:hover{background:var(--face2)} .ds-step button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px} .ds-step b{min-width:76px;text-align:center;font-size:1.125rem;font-weight:500}"
+    },
+    {
+      "name": "Glass Readout with Centre-Tune Meter",
+      "kind": "custom",
+      "refersTo": "glass",
+      "description": "Signature: the power numeral over the meter. Yellow needle left of centre is under, right is over; the word and watt delta sit beneath.",
+      "html": "<div class=\"ds-glass\"><span class=\"ds-lg\">power · 3 s</span><div class=\"ds-pow\"><b>234</b><span>W</span></div><div class=\"ds-trk\"><i class=\"ds-band\"></i><i class=\"ds-ctr\"></i><i class=\"ds-needle\"></i></div><div class=\"ds-tlg\"><span>low −72 W</span><b>−7 W · on target</b><span>+72 W high</span></div><div class=\"ds-cue\"><i></i>Climb 1: 3.58 km to the top, 5.9% average · hold 241 W</div></div>",
+      "css": ".ds-glass{background:var(--g-bg);color:var(--g-ink);border-radius:var(--r2);overflow:hidden;padding:12px 24px 0;font-family:var(--font);font-variant-numeric:tabular-nums;width:520px;max-width:100%} .ds-lg,.ds-tlg{font-size:.75rem;letter-spacing:.03em;color:var(--g-mute)} .ds-pow{display:flex;align-items:baseline;margin:12px 0} .ds-pow b{font-weight:500;font-size:6rem;line-height:.84;letter-spacing:-.04em} .ds-pow span{font-size:1.5rem;color:var(--g-mute);margin-left:.3em} .ds-trk{position:relative;height:16px;background-color:#1b1d1e;background-image:repeating-linear-gradient(90deg,var(--g-line) 0 1px,transparent 1px calc(100% / 12));border-radius:1px} .ds-band{position:absolute;top:0;bottom:0;left:36.67%;width:26.66%;background:rgba(241,243,241,.13)} .ds-ctr{position:absolute;top:-4px;bottom:-4px;left:50%;width:3px;margin-left:-1.5px;background:var(--g-ink)} .ds-needle{position:absolute;top:-5px;bottom:-5px;left:44%;width:8px;background:var(--you);border-radius:1px;transition:left .22s cubic-bezier(.2,.8,.2,1)} .ds-glass:hover .ds-needle{left:49%} .ds-tlg{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px} .ds-tlg b{font-size:1.125rem;font-weight:500;letter-spacing:0;color:var(--g-ok)} .ds-cue{display:flex;align-items:center;gap:12px;margin:16px -24px 0;padding:12px 24px;border-top:1px solid var(--g-line);font-size:1.125rem;font-weight:500;line-height:1.25} .ds-cue i{width:.55em;height:.55em;border-radius:50%;background:var(--g-ok);flex:none}"
+    },
+    {
+      "name": "Notice",
+      "kind": "card",
+      "refersTo": "notice",
+      "description": "Lamp-led strip for a pending state, with its action key at the right.",
+      "html": "<div class=\"ds-notice\"><span><b>Unfinished ride:</b> 01 FTP test · km 14.2 of 25.2</span><button class=\"ds-nkey\">resume</button></div>",
+      "css": ".ds-notice{display:flex;gap:12px;align-items:center;padding:12px 16px;background:var(--face);color:var(--ink);border:1px solid var(--line);border-radius:var(--r1);font:400 .9375rem var(--font)} .ds-notice::before{content:\"\";width:8px;height:8px;border-radius:50%;background:var(--lampBusy);flex:none} .ds-notice span{flex:1} .ds-nkey{min-height:44px;padding:0 12px;background:var(--key);color:var(--ink);border:1px solid var(--keyln);border-radius:var(--r1);font:500 .875rem var(--font);cursor:pointer} .ds-nkey:hover{background:var(--face2)} .ds-nkey:focus-visible{outline:2px solid var(--ink);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Receiver Tuned to a Road",
+    "overview": "cyqo is built as a Braun hi-fi panel, the direction the owner pinned as \"as if Dieter Rams designed it\". The app is a lacquered instrument body in two finishes, off-white and anthracite, and every live signal sits behind one black glass window that is the same in both. The rider is the pointer on the scale: holding target power is holding the yellow needle on centre. Everything outside the glass is fascia: flat keys, recessed fields, round lamps, lowercase legends, hairline dividers.\n\nThe system is quiet so the reading can be loud. There is one typeface, one numeral weight, no shadow, no gradient fill, no icon set and no decorative colour. Hue appears only when it means something, and each hue means one thing. Density follows the instrument: the glass is tiled edge to edge in cells separated by 1px engraved lines; the body around it is sparse, with content held to a readable measure.\n\nThe screen is read from a phone on the bars up to a TV across the room, mid-effort. Legibility at distance is a product requirement, so the ride view takes the whole viewport while riding and its numerals size from their own cell.",
+    "keyCharacteristics": [
+      "One black glass window carries every live signal, in both finishes.",
+      "Colour is code: yellow is the rider, green is on, red is stop or over, blue is under.",
+      "Platform grotesque, numerals at one weight (500), legends lowercase.",
+      "Flat throughout: 1px borders and tonal steps, no shadows.",
+      "Round means lamp (state); square means road (gradient).",
+      "The ride view owns the viewport; numerals scale in container units."
+    ],
+    "rules": [
+      {
+        "name": "The Colour Is Code Rule",
+        "body": "A hue appears only where it carries its meaning: yellow is the rider, green is on or on target, red is stop, alarm or over, blue is under or behind. If a coloured element would mean nothing with its hue removed, it should be ink or legend grey.",
+        "section": "colors"
+      },
+      {
+        "name": "The Road Ramp Rule",
+        "body": "The seven-step gradient ramp colours the road and its direct annotations, and nothing else. It never colours a key, a lamp, a numeral cell or a state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never Colour Alone Rule",
+        "body": "Every coloured state also carries a word or a position: the meter word reads \"on target\", the needle sits left or right of centre, a lamp has a label beside it.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Weight Rule",
+        "body": "Numerals are 500, always. Importance is carried by size, never by a heavier weight. Body copy is 400; 700 is reserved for the wordmark and small engraved marks.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lowercase Legend Rule",
+        "body": "Legends, key labels, navigation and units are lowercase (\"ride this\", \"to go\", \"trainer difficulty\"). Headings and sentences use sentence case. Acronyms and unit symbols keep their capitals (FTP, ERG, NP, W, kJ).",
+        "section": "typography"
+      },
+      {
+        "name": "The Container Numeral Rule",
+        "body": "Live numerals size in container units (`cqh` / `cqw`) from the cell that holds them, with a minimum of both axes so they never clip.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Fascia Rule",
+        "body": "Nothing casts a shadow or glows. A key is distinguished by its 1px edge and lighter cap, and answers a press by moving down 1px and taking the recess tone.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Glass Rule",
+        "body": "Live and recorded signals (numerals, meter, cue, charts, map, summaries) sit on the glass. Controls never do, except a single small key inside the cue when an alarm needs an immediate answer.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Lamp And Chip Rule",
+        "body": "Round means state: a lamp is off, on, busy or alarm. Square means road: a chip is a gradient band. Neither is used as ornament.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do put every live or recorded signal on the glass and every control on the body.",
+      "Do keep the glass identical in both finishes; only the body changes between off-white and anthracite.",
+      "Do set numerals at weight 500 and make them bigger, not bolder, when they matter more.",
+      "Do write legends, key labels and units in lowercase, and headings in sentence case.",
+      "Do size live numerals in container units so the same view works from a phone to a TV.",
+      "Do give one screen one yellow key, on the action that moves the rider forward.",
+      "Do pair every coloured state with a word or a position.",
+      "Do divide with 1px lines and tonal steps: `well` for fields, `face` for panels, `key` for caps.",
+      "Do keep motion to state changes of 80 to 200ms, and remove it under reduced motion."
+    ],
+    "donts": [
+      "Don't use shadow, glow or blur for elevation. Depth is tone and a 1px edge.",
+      "Don't use yellow, green, red or blue for decoration, emphasis or branding.",
+      "Don't use the road ramp for anything that is not the road.",
+      "Don't fetch or embed a webfont; the platform grotesque is the owner's decision.",
+      "Don't lay out readings as equal-weight boxed cards; the glass is one window with a clear lead numeral.",
+      "Don't use a round dot as ornament or a square chip as a state lamp.",
+      "Don't put a slider on the ride fascia; adjustments are stepped keys.",
+      "Don't show app chrome while riding; the ride view owns the viewport."
+    ]
+  }
+}

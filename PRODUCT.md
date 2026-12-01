@@ -1,0 +1,67 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Indoor cyclists with a smart trainer (built for Garmin Tacx; any FTMS trainer, with Tacx FE-C fallback) riding in Chrome or Edge, or Bluefy on iPhone/iPad.
+
+Two situations:
+
+- **On the bike, mid-effort.** Hands sweaty, attention narrow, heart rate high. The screen is whatever the rider owns: a phone or tablet on the bars, a laptop or monitor about a metre away, or a TV across the room (confirmed 2026-11-30: all of these; the ride screen must scale from phone to TV). A phone can also act as a handlebar remote for a bigger screen.
+- **Off the bike, planning.** Choosing or importing a route, reading how to pace its climbs, reviewing past rides, setting FTP and weights.
+
+The app is public (GitHub Pages, MIT licence); riders arrive with no account and no onboarding call.
+
+## Product Purpose
+
+Ride real GPX routes indoors with a pacing plan built from the rider's FTP: a power target for every climb, a flat target, and a ghost to race (the plan, or the rider's own best). Success is a rider who holds the right power on each climb, finishes, and has the ride saved and ready to post.
+
+## Positioning
+
+Runs entirely in the browser as one HTML file. No account, no server, no subscription: routes, rides, settings and Strava keys stay in the browser's storage. The pacing plan and ghost are computed from the rider's own FTP on the actual road profile, and the trainer is driven directly over Web Bluetooth.
+
+## Operating Context
+
+- Trainer control: **Sim** mode sends the road gradient (scaled by trainer difficulty); **ERG** mode holds the plan's target watts (scaled by intensity).
+- Routes: drop `.gpx` files, paste a Strava / Komoot / Ride with GPS / `.gpx` link, pick from the rider's Strava, or use the 8 built-in training workouts.
+- Riding: live power (3 s), cadence, speed, heart rate, gradient; route profile, next 2 km, 10-minute power trace, map; an optional Scenic side-on road view.
+- Rides save themselves every 20 seconds; pause, auto-pause, save for later and resume. Finished rides post to Strava as Virtual Rides or download as `.tcx`.
+- Phone remote pairs by QR code (PeerJS, or BroadcastChannel in the same browser).
+- Keyboard while riding: Space start/pause, F full screen, V switch view, arrow up/down adjust difficulty or intensity.
+
+## Capabilities and Constraints
+
+- Single `index.html`, no build step, deployed as a static file. Vendored PeerJS and qrcode-generator stay inline.
+- Storage names are a compatibility contract and must not change: localStorage keys `fv.*`, IndexedDB database `faux-ventoux` (stores `routes`, `rides`, `tracks`), remote channel names `dot-remote-*` / `dotrc-*`, the `window.FV` test hook.
+- Web Bluetooth only exists in Chromium browsers; everything except trainer control must work without it (Demo rider).
+- Behaviour changes approved for the 2026-11 redesign: ride-mode controls (chrome hidden while riding, one Pause, the rest when paused or on demand, steppers instead of the slider); a trainer gate at Start (connect or ride in demo) and a persistent on-dashboard trainer-loss alarm; a full finish screen that reopens from Rides as a ride detail, with Strava primary only when connected; demo rides flagged and excluded from personal bests, ghosts and Strava.
+- Undecided: imperial units, dashboard customisation, sorting or bulk actions in Rides.
+
+## Brand Commitments
+
+- Name: **cyqo**.
+- Visual direction pinned by the owner on 2026-11-30, verbatim: "redesing it as if dieter rams designed it".
+- Asked which current identity elements are binding (black dot mark, gradient colour ramp, copy voice, Scenic view), the owner ticked no option and typed the Rams instruction instead. None was named as binding, so none is recorded as a brand commitment. *Interpretation (not the owner's words):* the gradient-to-colour encoding, the copy voice and the Scenic view are kept as product content and function, and may be restyled.
+
+## Evidence on Hand
+
+- Eight built-in workouts with authored descriptions (`workouts/*.gpx`, embedded in `index.html`).
+- `README.md` feature list.
+- No testimonials, user counts, benchmarks or press. Do not invent any.
+
+## Product Principles
+
+1. The ride screen is the product. Everything else exists to get a rider onto it and to keep what they did.
+2. One instruction at a time: the plan is spoken as a single current cue, not left for the rider to derive.
+3. Nothing is lost. Rides save themselves, pauses are free, and a dropped connection is survivable.
+4. The rider's data stays with the rider.
+5. No trainer, no problem: every surface is explorable with the Demo rider, and demo data never pollutes real records.
+
+## Accessibility & Inclusion
+
+Legibility at distance and under effort is a product requirement, not a nicety: primary numerals must scale with the viewport from phone to TV, and state must never be carried by colour alone.
