@@ -68,3 +68,15 @@ Home, second pass (2026-12-01). Owner's feedback on the first build: "I see 8 ro
 - Built-in routes are topped up automatically once per library version, so an existing library is no longer left with empty types and a key at the bottom of the page.
 - 44 workouts added (52 in all). The list is grouped by type and, within training, by purpose; rows lead with plan time; the suggested route is marked NEXT.
 - Built-in sessions are classed for the suggestion by their group (a recovery ride is "easy" whatever its plan intensity).
+
+Home, third pass (2026-12-01). Owner's request: "redesign it would be good to see overview all off rides with charts not having me click through". Asked which list was meant, the owner chose "Route library".
+
+- The name-only list and side-by-side detail are replaced by a route overview: every route as a tile with its elevation profile in a small glass scope, grouped by type and purpose in ruled grids on the body.
+- A route opens in its own view under the home tab, with previous and next keys (and the left and right arrow keys) to step through the current filter, and "all routes" (or Escape) to return to the same scroll position.
+- The yellow key stays on "ride this" in the route view; tiles are neutral.
+
+Home, fourth pass (2026-12-01). Owner's request: "redesign index.html routes and filters remove this getting started" (quoting the empty-state panel text).
+
+- The getting-started panel is removed. The riding log appears only when there is a suggestion or an unfinished ride.
+- Filters move into one fascia of selector banks: type, minutes of plan time, and purpose when type is training. A "clear filters" key appears while any filter is on.
+- Route tiles lead their last line with plan time; training tiles show the hardest plan target instead of climbing.
