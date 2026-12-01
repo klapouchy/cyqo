@@ -1,0 +1,4 @@
+# impeccable local state: review screenshots, live sessions, critique snapshots (machine paths)
+.impeccable/review/
+.impeccable/live/
+.impeccable/critique/
