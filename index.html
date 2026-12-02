@@ -250,10 +250,12 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--face)}
 #dash.split .cue{font-size:1.0625rem;line-height:1.3;padding:var(--s3) var(--s4)}
 #dash.split .r-pow{padding-inline:var(--s4)}
 #dash.split #tGradeSent{display:none}
-body.ride-fit #dash.split{grid-template-rows:minmax(0,1fr) auto}
-body.ride-fit #dash.split .readout{grid-template-rows:minmax(0,1.5fr) minmax(0,1.15fr) auto auto;align-content:stretch}
-body.ride-fit #dash.split .media{min-height:0}
-body.ride-fit #dash.split .cue{font-size:clamp(1rem,2vh,1.5rem)}
+@media (min-width:900px) and (min-height:600px){
+  body.ride-fit #dash.split{grid-template-rows:minmax(0,1fr) auto}
+  body.ride-fit #dash.split .readout{grid-template-rows:minmax(0,1.5fr) minmax(0,1.15fr) auto auto;align-content:stretch}
+  body.ride-fit #dash.split .media{min-height:0}
+  body.ride-fit #dash.split .cue{font-size:clamp(1rem,2vh,1.5rem)}
+}
 .mbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s2) var(--s3);border-bottom:1px solid var(--line)}
 .mbar .seg button{min-height:44px}
 .mbar .btn{min-height:44px}
@@ -262,12 +264,18 @@ body.ride-fit #dash.split .cue{font-size:clamp(1rem,2vh,1.5rem)}
 .mbody{flex:1 1 0;min-height:0;overflow:auto;display:flex;flex-direction:column}
 .mcredit{margin:0;padding:var(--s2) var(--s4);border-top:1px solid var(--line);font-size:.8125rem;color:var(--mute)}
 .mcredit:empty{display:none}.mcredit a{color:inherit}
-.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--s4);align-items:baseline;width:100%;padding:var(--s3) var(--s4);border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--ink);min-height:56px;flex:none}
+.mrow{display:flex;align-items:stretch;border-bottom:1px solid var(--line);flex:none}
+.mmain{flex:1 1 0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--s4);align-items:baseline;align-content:center;padding:var(--s3) var(--s4);border:0;background:none;text-align:left;color:var(--ink);min-height:56px;text-decoration:none}
+.mstar{flex:none;width:56px;border:0;border-left:1px solid var(--line);background:none;color:var(--mute);font-size:1.375rem;line-height:1}
+.mstar[aria-pressed="true"]{color:var(--ink)}
+.mstar:hover{color:var(--ink)}
+.mbar .mstar{width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r1)}
+.mread .mnext{margin-top:2em;font-weight:500}
 .mrow:hover,.mrow.on{background:var(--face2)}
 .mrow b{font-weight:500;font-size:1.0625rem;overflow-wrap:anywhere}
 .mrow small{grid-column:1;color:var(--mute);font-size:.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mrow .tg{grid-row:1/span 2;grid-column:2;align-self:center;font-size:.6875rem;font-weight:700;letter-spacing:.04em;color:var(--mute);border:1px solid currentColor;border-radius:var(--r1);padding:0 5px;line-height:1.5}
-.mrow:disabled{opacity:.6}
+.mmain:disabled{opacity:.6}
 .mtools{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;padding:var(--s3) var(--s4);border-bottom:1px solid var(--line);flex:none}
 .mtools form{display:flex;gap:var(--s2);flex:1 1 220px;min-width:0}.mtools input{flex:1;min-width:0}
 .mtools .seg{flex-wrap:wrap}
@@ -293,8 +301,9 @@ body.ride-fit #dash.split .cue{font-size:clamp(1rem,2vh,1.5rem)}
   #dash.split .r-pow,#dash.split .r-sec{height:150px}
   body.riding #dash.split{grid-template-rows:auto minmax(0,1fr) auto}
   body.riding #dash.split .readout{grid-template-rows:150px auto}
-  #dash.split .media{min-height:52vh}
+  #dash.split .media{min-height:60vh}
   body.riding #dash.split .media{min-height:0}
+  .mbar:has(#mBack)>.seg[role="group"]{display:none}
   .mread{padding:var(--s4) var(--s4) 40vh}
 }
 .ridehead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s2) var(--s4)}
@@ -3147,11 +3156,11 @@ const store = {
 };
 let oldS = null; try { oldS = JSON.parse(localStorage.getItem('rt.settings') || 'null'); } catch (e) {}
 const freshUser = !oldS && store.get('settings', null) === null;
-const S = Object.assign({ ftp: 250, weight: 75, bike: 9, cda: 0.32, crr: 0.004, difficulty: 100, intensity: 100, mode: 'sim', theme: 'auto', autoPause: true, lang: 'auto', setup: !freshUser, ftpEst: false, stravaId: '', stravaSecret: '', view: 'data', remoteBase: '', remoteCode: '' }, oldS || {}, store.get('settings', {}));
+const S = Object.assign({ ftp: 250, weight: 75, bike: 9, cda: 0.32, crr: 0.004, difficulty: 100, intensity: 100, mode: 'sim', theme: 'auto', autoPause: true, lang: 'auto', setup: !freshUser, ftpEst: false, favs: [], stravaId: '', stravaSecret: '', view: 'data', remoteBase: '', remoteCode: '' }, oldS || {}, store.get('settings', {}));
 // set by the data folder once it exists; storage writes report here so the folder can follow
 const hook = { touch() {}, drop() {} };
 // rider settings that travel with the data folder; a change is only timestamped when one of these really changes, so a fresh browser's defaults never outrank a folder's settings
-const SYNC_KEYS = ['ftp', 'weight', 'bike', 'cda', 'crr', 'difficulty', 'intensity', 'mode', 'theme', 'lang', 'autoPause', 'view', 'setup', 'ftpEst'], settingsSig = () => JSON.stringify(SYNC_KEYS.map(k => S[k]));
+const SYNC_KEYS = ['ftp', 'weight', 'bike', 'cda', 'crr', 'difficulty', 'intensity', 'mode', 'theme', 'lang', 'autoPause', 'view', 'setup', 'ftpEst', 'favs'], settingsSig = () => JSON.stringify(SYNC_KEYS.map(k => S[k]));
 if (store.get('settingsSig', null) === null) store.set('settingsSig', settingsSig());
 const saveS = () => { store.set('settings', S); const sig = settingsSig(); if (sig !== store.get('settingsSig', null)) { store.set('settingsSig', sig); store.set('settingsAt', new Date().toISOString()); hook.touch('settings'); } };
 const fmtT = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
@@ -4541,128 +4550,211 @@ function sceneLoop(now) {
 requestAnimationFrame(sceneLoop);
 
 /* ================= media: something to watch, hear or read while riding ================= */
-// Every source here is free and carries no adverts. Nothing is requested from any of them until the rider picks one.
+// Every source here is free. None carries adverts except the world radio directory, which says so. Nothing is requested from any of them until the rider picks one.
 const getJ = async (u, ms = 15000) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
   try { const r = await fetch(u, { signal: c.signal, credentials: 'omit' }); if (!r.ok) throw 0; return await r.json(); }
   catch (e) { throw new Error(tl('That site can\'t be reached right now.', 'Ta strona jest teraz niedostępna.')); } finally { clearTimeout(t); } };
 const https = u => { const s = String(u || '').replace(/^http:/, 'https:'); try { return encodeURI(decodeURI(s)); } catch (e) { return encodeURI(s); } };
 const qWords = q => q.trim().replace(/[^\p{L}\p{N} ]+/gu, ' ').trim();
-const iaQ = q => getJ(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(q)}&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&rows=50&sort%5B%5D=downloads+desc&output=json`).then(d => d.response.docs.map(x => ({ id: x.identifier, title: String(x.title || x.identifier), sub: [].concat(x.creator || []).join(', ') })));
-const iaWith = (base, q) => iaQ(base + (!q ? '' : q[0] === '~' ? ` AND ${q.slice(1)}` : ` AND (title:(${q}) OR creator:(${q}))`));
-const iaFiles = async (id, re) => { const m = await getJ(`https://archive.org/metadata/${encodeURIComponent(id)}`);
-  return (m.files || []).filter(f => re.test(f.format || '')).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })).map(f => ({ title: f.title || f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '), url: `https://archive.org/download/${encodeURIComponent(id)}/${f.name.split('/').map(encodeURIComponent).join('/')}` })); };
+const iaQ = (q, sort = 'downloads desc', yr) => getJ(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(q)}&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=year&rows=50&sort%5B%5D=${encodeURIComponent(sort)}&output=json`).then(d => d.response.docs.map(x => ({ id: x.identifier, title: String(x.title || x.identifier), sub: [[].concat(x.creator || []).join(', '), yr && x.year].filter(Boolean).join(' · ') })));
+// the lists that keep themselves fresh: ~week is what people opened this week, ~best the same among well-reviewed items, ~new the latest arrivals
+const IA_GOOD = ' AND num_reviews:[5 TO 100000] AND avg_rating:[4 TO 5]';
+const iaWith = (base, q, yr) => q === '~week' ? iaQ(base, 'week desc', yr) : q === '~best' ? iaQ(base + IA_GOOD, 'week desc', yr) : q === '~top' ? iaQ(base + IA_GOOD, 'avg_rating desc', yr) : q === '~new' ? iaQ(base, 'publicdate desc', yr)
+  : iaQ(base + (!q ? '' : q[0] === '~' ? ` AND ${q.slice(1)}` : ` AND (title:(${q}) OR creator:(${q}))`), 'downloads desc', yr);
+const iaFiles = async (id, ...res) => { const m = await getJ(`https://archive.org/metadata/${encodeURIComponent(id)}`);
+  for (const re of res) { const fs = (m.files || []).filter(f => re.test(f.format || '')); if (fs.length) return fs.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })).map(f => ({ title: f.title || f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '), url: `https://archive.org/download/${encodeURIComponent(id)}/${f.name.split('/').map(encodeURIComponent).join('/')}` })); }
+  return []; };
 const noFile = () => new Error(tl('This one has no file that plays here.', 'Tego nie da się tutaj odtworzyć.'));
-const wikiHost = () => `https://${LANG}.wikipedia.org`, wikiSum = s => ({ id: s.titles.canonical, title: s.titles.normalized, sub: s.description || String(s.extract || '').slice(0, 110) });
+const FILMS = '(collection:Film_Noir OR collection:silent_films) AND mediatype:movies AND licenseurl:*publicdomain* AND NOT title:("birth of a nation")';
+const C3 = new Date().getFullYear() - 1987, c3Year = n => n + (n >= 37 ? 1986 : 1983);
+// stations paid for by listeners or by the public, with no advert breaks. Each one was played from this page before it was listed.
+const STATIONS = [
+  ['r357', 'Radio 357', 'Polska · muzyka i rozmowy', 'https://stream.radio357.pl/', 'pl'],
+  ['rns', 'Radio Nowy Świat', 'Polska · muzyka i rozmowy', 'https://stream.nowyswiat.online/mp3', 'pl'],
+  ['fip', 'FIP', tl('France · a bit of everything, picked by hand', 'Francja · wszystkiego po trochu, dobierane ręcznie'), 'https://icecast.radiofrance.fr/fip-midfi.mp3', 'mix'],
+  ['swissjazz', 'Radio Swiss Jazz', tl('Switzerland · jazz, soul, blues', 'Szwajcaria · jazz, soul, blues'), 'https://stream.srg-ssr.ch/m/rsj/mp3_128', 'jazz'],
+  ['swissclassic', 'Radio Swiss Classic', tl('Switzerland · classical', 'Szwajcaria · muzyka klasyczna'), 'https://stream.srg-ssr.ch/m/rsc_de/mp3_128', 'classical'],
+  ['nts1', 'NTS 1', tl('London · DJs, every kind of music', 'Londyn · didżeje, każdy rodzaj muzyki'), 'https://stream-relay-geo.ntslive.net/stream', 'mix'],
+  ['kexp', 'KEXP', tl('Seattle · indie and new music', 'Seattle · indie i nowa muzyka'), 'https://kexp-mp3-128.streamguys1.com/kexp128.mp3', 'mix'],
+  ['fipjazz', 'FIP Jazz', tl('France · jazz', 'Francja · jazz'), 'https://icecast.radiofrance.fr/fipjazz-midfi.mp3', 'jazz'],
+  ['fipgroove', 'FIP Groove', tl('France · funk, soul, hip-hop', 'Francja · funk, soul, hip-hop'), 'https://icecast.radiofrance.fr/fipgroove-midfi.mp3', 'mix'],
+  ['fipworld', 'FIP Monde', tl('France · music from around the world', 'Francja · muzyka świata'), 'https://icecast.radiofrance.fr/fipworld-midfi.mp3', 'mix'],
+  ['fmusique', 'France Musique', tl('France · classical', 'Francja · muzyka klasyczna'), 'https://icecast.radiofrance.fr/francemusique-midfi.mp3', 'classical'],
+  ['brklassik', 'BR-Klassik', tl('Germany · classical', 'Niemcy · muzyka klasyczna'), 'https://dispatcher.rndfnk.com/br/brklassik/live/mp3/mid', 'classical'],
+  ['oe1', 'Ö1', tl('Austria · classical and culture, speech in German', 'Austria · klasyka i kultura, mowa po niemiecku'), 'https://orf-live.ors-shoutcast.at/oe1-q2a', 'classical'],
+  ['klara', 'Klara', tl('Belgium · classical', 'Belgia · muzyka klasyczna'), 'https://icecast.vrtcdn.be/klara-high.mp3', 'classical'],
+  ['concertzender', 'Concertzender', tl('Netherlands · classical, jazz, new music', 'Holandia · klasyka, jazz, nowa muzyka'), 'https://streams.greenhost.nl:8006/live', 'classical'],
+  ['swisspop', 'Radio Swiss Pop', tl('Switzerland · pop', 'Szwajcaria · pop'), 'https://stream.srg-ssr.ch/m/rsp/mp3_128', 'mix'],
+  ['nts2', 'NTS 2', tl('London · DJs, every kind of music', 'Londyn · didżeje, każdy rodzaj muzyki'), 'https://stream-relay-geo.ntslive.net/stream2', 'mix'],
+  ['wfmu', 'WFMU', tl('New Jersey · freeform radio', 'New Jersey · radio bez formatu'), 'https://stream0.wfmu.org/freeform-128k', 'mix'],
+  ['dublab', 'dublab', tl('Los Angeles · DJs, every kind of music', 'Los Angeles · didżeje, każdy rodzaj muzyki'), 'https://dublab.out.airtime.pro/dublab_a', 'mix'],
+];
+const onAir = (it, url) => ({ type: 'audio', live: true, tracks: [{ title: it.title, url }] });
+// Wikipedia and Wikisource share one reader
+const wHost = (site, lg) => `https://${lg || LANG}.${site}.org`, wItem = t => ({ id: t.replace(/ /g, '_'), title: t, sub: '', lg: LANG });
+const wikiSum = s => ({ id: s.titles.canonical, title: s.titles.normalized, sub: s.description || String(s.extract || '').slice(0, 110), lg: LANG });
+const wCat = async (site, cat, n = 50) => (await getJ(`${wHost(site)}/w/api.php?action=query&list=categorymembers&cmtitle=${encodeURIComponent(cat)}&cmlimit=${n}&cmnamespace=0&cmsort=timestamp&cmdir=desc&format=json&origin=*`)).query.categorymembers.map(x => wItem(x.title));
+const wDesc = async (site, items) => { try { const d = await getJ(`${wHost(site)}/w/api.php?action=query&prop=description&titles=${encodeURIComponent(items.slice(0, 50).map(i => i.title).join('|'))}&format=json&origin=*`), m = {}; for (const p of Object.values(d.query.pages || {})) m[p.title] = p.description || ''; for (const i of items) i.sub = m[i.title] || ''; } catch (e) {} return items; };
+const wFind = async (site, q) => (await getJ(`${wHost(site)}/w/api.php?action=opensearch&search=${encodeURIComponent(q)}&limit=20&format=json&origin=*`))[1].map(wItem);
+const wOpen = site => async it => { const h = wHost(site, it.lg); let r; try { r = await fetch(`${h}/api/rest_v1/page/html/${encodeURIComponent(it.id)}`, { credentials: 'omit' }); } catch (e) {} if (!r || !r.ok) throw new Error(tl('That page can\'t be loaded right now.', 'Tej strony nie da się teraz wczytać.'));
+  return { type: 'article', node: cleanWiki(await r.text(), it.title), href: `${h}/wiki/${encodeURIComponent(it.id)}` }; };
 let wlAll = null;
 const SRC = [
+  { id: 'films', kind: 'watch', name: tl('Classic films', 'Klasyka kina'), lang: 'en', lic: tl('marked public domain at the Internet Archive', 'oznaczone jako domena publiczna w Internet Archive'), link: 'https://archive.org/details/feature_films',
+    about: tl('Whole films from the 1910s to the 1950s: film noir, Keaton, Chaplin, Fritz Lang. The list follows what people watch this week.', 'Całe filmy z lat 1910–1959: film noir, Keaton, Chaplin, Fritz Lang. Lista pokazuje to, co ludzie oglądają w tym tygodniu.'),
+    topics: [[tl('watched this week', 'oglądane w tym tygodniu'), '~week'], [tl('best rated', 'najlepiej oceniane'), '~top'], ['film noir', '~collection:Film_Noir'], [tl('silent films', 'kino nieme'), '~collection:silent_films'], [tl('newly added', 'nowo dodane'), '~new']],
+    list: q => iaWith(FILMS, q, true),
+    open: async it => { const tr = await iaFiles(it.id, /^h\.264( IA)?$/i, /^(512Kb MPEG4|MPEG4)$/i); if (!tr.length) throw noFile(); return { type: 'video', tracks: tr.length === 1 ? [{ ...tr[0], title: it.title }] : tr }; } },
   { id: 'nasa', kind: 'watch', name: 'NASA', lang: 'en', lic: tl('public domain', 'domena publiczna'), link: 'https://images.nasa.gov',
-    about: tl('Films from the NASA archive: missions, launches, the Earth from orbit.', 'Filmy z archiwum NASA: misje, starty, Ziemia z orbity.'),
-    topics: [['Apollo', 'Apollo'], [tl('Earth', 'Ziemia'), 'Earth from space'], ['Mars', 'Mars rover'], ['Webb', 'James Webb Space Telescope'], ['ISS', 'International Space Station'], ['Artemis', 'Artemis']],
-    list: async q => (await getJ(`https://images-api.nasa.gov/search?q=${encodeURIComponent(q[0] === '~' ? q.slice(1) : q)}&media_type=video&page_size=50`)).collection.items.map(i => i.data[0]).map(d => ({ id: d.nasa_id, title: d.title, sub: `${String(d.date_created || '').slice(0, 4)} · ${String(d.description || '').slice(0, 120)}` })),
+    about: tl('Films from the NASA archive: this year\'s missions first, then Apollo, Mars, the Earth from orbit.', 'Filmy z archiwum NASA: najpierw tegoroczne misje, potem Apollo, Mars, Ziemia z orbity.'),
+    topics: [[tl('new', 'nowe'), '~year'], ['Apollo', 'Apollo'], [tl('Earth', 'Ziemia'), 'Earth from space'], ['Mars', 'Mars rover'], ['Webb', 'James Webb Space Telescope'], ['ISS', 'International Space Station'], ['Artemis', 'Artemis']],
+    list: async q => { const yr = q === '~year', d = (await getJ(`https://images-api.nasa.gov/search?${yr ? 'year_start=' + new Date(Date.now() - 60 * 864e5).getFullYear() : 'q=' + encodeURIComponent(q[0] === '~' ? q.slice(1) : q)}&media_type=video&page_size=${yr ? 100 : 50}`)).collection.items.map(i => i.data[0]);
+      return (yr ? d.filter(x => !/b-?roll|conference|briefing|ceremony|soundbite|interview|resource reel/i.test(x.title) && String(x.date_created) <= new Date().toISOString()).sort((a, b) => String(b.date_created).localeCompare(String(a.date_created))) : d).map(x => ({ id: x.nasa_id, title: x.title, sub: `${String(x.date_created || '').slice(0, yr ? 10 : 4)} · ${String(x.description || '').slice(0, 120)}` })); },
     open: async it => { const fs = (await getJ(`https://images-api.nasa.gov/asset/${encodeURIComponent(it.id)}`)).collection.items.map(x => https(x.href)), f = ['~medium.mp4', '~small.mp4', '~mobile.mp4', '~orig.mp4', '.mp4'].map(s => fs.find(u => u.endsWith(s))).find(Boolean); if (!f) throw noFile(); return { type: 'video', tracks: [{ title: it.title, url: f }] }; } },
   { id: 'ccc', kind: 'watch', name: 'media.ccc.de', lang: 'en', lic: tl('free licence, mostly CC BY', 'wolna licencja, przeważnie CC BY'), link: 'https://media.ccc.de', noSearch: true,
     about: tl('Talks on technology, science and society from the Chaos Communication Congress. English audio where there is one.', 'Wykłady o technologii, nauce i społeczeństwie z Chaos Communication Congress. Po angielsku, jeśli jest taka ścieżka.'),
-    topics: [['39C3 · 2025', '~39c3'], ['38C3 · 2024', '~38c3'], ['37C3 · 2023', '~37c3'], ['36C3 · 2019', '~36c3']],
-    list: async q => (await getJ(`https://api.media.ccc.de/public/conferences/${encodeURIComponent(q.replace('~', ''))}`)).events.filter(e => e.length > 600).sort((a, b) => b.view_count - a.view_count).slice(0, 60).map(e => ({ id: e.guid, title: e.title, sub: `${Math.round(e.length / 60)} min${e.persons && e.persons.length ? ' · ' + e.persons.slice(0, 2).join(', ') : ''}`, lg: e.original_language })),
+    topics: [...[0, 1, 2, 3].map(i => [`${C3 - i}C3 · ${c3Year(C3 - i)}`, `~${C3 - i}c3`]), [tl('newest talks', 'najnowsze wykłady'), '~recent']],
+    list: async q => { const rec = q === '~recent', all = (await getJ(rec ? 'https://api.media.ccc.de/public/events/recent' : `https://api.media.ccc.de/public/conferences/${encodeURIComponent(q.replace('~', ''))}`)).events.filter(e => e.length > 600);
+      return (rec ? all : all.sort((a, b) => b.view_count - a.view_count)).slice(0, 60).map(e => ({ id: e.guid, title: e.title, sub: `${Math.round(e.length / 60)} min${e.persons && e.persons.length ? ' · ' + e.persons.slice(0, 2).join(', ') : ''}${rec && e.conference_title ? ' · ' + e.conference_title : ''}`, lg: e.original_language })); },
     open: async it => { const rs = (await getJ(`https://api.media.ccc.de/public/events/${encodeURIComponent(it.id)}`)).recordings.filter(r => r.mime_type === 'video/mp4').sort((a, b) => a.width - b.width), r = rs.find(x => x.language === 'eng') || rs.find(x => x.language === it.lg) || rs[0]; if (!r) throw noFile(); return { type: 'video', tracks: [{ title: it.title, url: https(r.recording_url) }] }; } },
   { id: 'mit', kind: 'watch', name: 'MIT OpenCourseWare', lang: 'en', lic: 'CC BY-NC-SA', link: 'https://ocw.mit.edu',
     about: tl('Whole university courses, lecture by lecture, kept at the Internet Archive.', 'Całe kursy uniwersyteckie, wykład po wykładzie, przechowywane w Internet Archive.'),
-    topics: [[tl('physics', 'fizyka'), '~title:(physics)'], [tl('mathematics', 'matematyka'), '~title:(calculus OR algebra OR mathematics OR equations)'], [tl('computing', 'informatyka'), '~title:(computer OR algorithms OR programming)'], [tl('biology', 'biologia'), '~title:(biology)'], [tl('economics', 'ekonomia'), '~title:(economics OR finance)']],
+    topics: [[tl('watched this week', 'oglądane w tym tygodniu'), '~week'], [tl('physics', 'fizyka'), '~title:(physics)'], [tl('mathematics', 'matematyka'), '~title:(calculus OR algebra OR mathematics OR equations)'], [tl('computing', 'informatyka'), '~title:(computer OR algorithms OR programming)'], [tl('biology', 'biologia'), '~title:(biology)'], [tl('economics', 'ekonomia'), '~title:(economics OR finance)']],
     list: q => iaWith('creator:"MIT OpenCourseWare" AND mediatype:movies', q),
     open: async it => { const tr = await iaFiles(it.id, /^(h\.264|MPEG4|512Kb MPEG4|h\.264 IA)$/i); if (!tr.length) throw noFile(); return { type: 'video', tracks: tr }; } },
-  { id: 'khan', kind: 'watch', name: 'Khan Academy', lang: 'en', lic: 'CC BY-NC-SA', link: 'https://archive.org/details/khanacademy',
-    about: tl('Short lessons on one idea at a time, from the early Khan Academy library at the Internet Archive.', 'Krótkie lekcje, każda o jednym zagadnieniu, z wczesnej biblioteki Khan Academy w Internet Archive.'),
-    topics: [[tl('history', 'historia'), '~title:(war OR revolution OR history OR empire)'], [tl('biology', 'biologia'), '~title:(cell OR evolution OR DNA OR heart)'], [tl('physics', 'fizyka'), '~title:(force OR energy OR velocity OR newton)'], [tl('economics', 'ekonomia'), '~title:(economics OR inflation OR market OR bank)'], [tl('chemistry', 'chemia'), '~title:(atom OR chemical OR molecule OR acid)']],
-    list: q => iaWith('collection:khanacademy AND mediatype:movies', q),
-    open: async it => { const tr = await iaFiles(it.id, /^(MPEG4|h\.264|512Kb MPEG4)$/i); if (!tr.length) throw noFile(); return { type: 'video', tracks: tr.slice(0, 1).map(t => ({ ...t, title: it.title })) }; } },
+  { id: 'radio', kind: 'listen', name: tl('Radio without adverts', 'Radio bez reklam'), lang: 'app', lic: tl('public and listener-funded stations', 'stacje publiczne i utrzymywane przez słuchaczy'), link: '',
+    about: tl('Live stations with no advert breaks: jazz, classical, DJs who pick their own records.', 'Stacje na żywo bez bloków reklamowych: jazz, klasyka, didżeje, którzy sami dobierają płyty.'),
+    topics: [[tl('all', 'wszystkie'), ''], ['jazz', '~jazz'], [tl('classical', 'klasyka'), '~classical'], [tl('a bit of everything', 'wszystkiego po trochu'), '~mix'], [tl('in Polish', 'po polsku'), '~pl']],
+    list: async q => { const g = q[0] === '~' ? q.slice(1) : '', w = g ? '' : q.toLowerCase(), l = STATIONS.filter(s => g ? s[4] === g : `${s[1]} ${s[2]}`.toLowerCase().includes(w)).map(s => ({ id: s[0], title: s[1], sub: s[2] }));
+      return PL ? l : l.sort((a, b) => /^Polska/.test(a.sub) - /^Polska/.test(b.sub)); },
+    open: async it => { const s = STATIONS.find(x => x[0] === it.id); if (!s) throw noFile(); return onAir(it, s[3]); } },
+  { id: 'soma', kind: 'listen', name: 'SomaFM', lang: 'en', lic: tl('paid for by listeners', 'utrzymywane przez słuchaczy'), link: 'https://somafm.com',
+    about: tl('Music channels put together by people, not by a formula: ambient, electronic, jazz, indie. Live, no adverts.', 'Kanały muzyczne układane przez ludzi, nie przez algorytm: ambient, elektronika, jazz, indie. Na żywo, bez reklam.'),
+    topics: [[tl('most listeners now', 'najwięcej słuchaczy teraz'), ''], ['ambient', '~ambient'], [tl('electronic', 'elektronika'), '~electronic'], ['indie', '~alternative'], [tl('eclectic', 'eklektyczne'), '~eclectic'], ['lounge', '~lounge'], [tl('world', 'muzyka świata'), '~world']],
+    list: async q => { const ch = (await getJ('https://somafm.com/channels.json')).channels, g = q[0] === '~' ? q.slice(1) : '', w = g ? '' : q.toLowerCase();
+      return ch.filter(c => g ? String(c.genre || '').includes(g) : `${c.title} ${c.description} ${c.genre}`.toLowerCase().includes(w)).sort((a, b) => b.listeners - a.listeners).map(c => ({ id: c.id, title: c.title, sub: String(c.description || ''), now: c.lastPlaying || '' })); },
+    open: async it => onAir(it, `https://ice2.somafm.com/${encodeURIComponent(it.id)}-128-mp3`) },
+  { id: 'world', kind: 'listen', name: tl('World radio', 'Radio z całego świata'), lang: 'app', ads: true, lic: tl('station list from Radio Browser, public domain', 'lista stacji z Radio Browser, domena publiczna'), link: 'https://www.radio-browser.info',
+    about: tl('Any station in the world: search by name or pick a kind of music. Many of these play adverts.', 'Dowolna stacja na świecie: szukaj po nazwie albo wybierz rodzaj muzyki. Wiele z nich nadaje reklamy.'),
+    topics: [...(PL ? [['Polska', '~countrycode=PL']] : []), [tl('most played', 'najczęściej słuchane'), '~hidebroken=true'], ['jazz', '~tag=jazz'], [tl('classical', 'klasyka'), '~tag=classical'], ['ambient', '~tag=ambient'], ['rock', '~tag=rock'], [tl('electronic', 'elektronika'), '~tag=electronic'], [tl('news', 'wiadomości'), '~tag=news']],
+    list: async q => (await getJ(`https://all.api.radio-browser.info/json/stations/search?${q[0] === '~' ? q.slice(1) : 'name=' + encodeURIComponent(q)}&limit=80&hidebroken=true&is_https=true&order=clickcount&reverse=true`)).filter(s => !s.hls && /^https:\/\//.test(s.url_resolved || ''))
+      .map(s => ({ id: s.stationuuid, title: String(s.name || '').trim().slice(0, 70) || '?', sub: [s.country, String(s.tags || '').split(',').filter(Boolean).slice(0, 3).join(', '), `${s.codec || ''} ${s.bitrate || ''}`.trim()].filter(Boolean).join(' · ').slice(0, 140), url: s.url_resolved })),
+    open: async it => { if (!/^https:\/\//.test(it.url || '')) throw noFile(); return onAir(it, it.url); } },
   { id: 'wl', kind: 'listen', name: 'Wolne Lektury', lang: 'pl', lic: tl('public domain and free licences', 'domena publiczna i wolne licencje'), link: 'https://wolnelektury.pl',
     about: tl('Polish and world literature read aloud, from the Wolne Lektury library run by a foundation.', 'Literatura polska i światowa czytana na głos, z biblioteki Wolne Lektury prowadzonej przez fundację.'),
-    topics: [['powieści', '~powieść'], ['opowiadania', '~opowiadanie'], ['nowele', '~nowela'], ['baśnie', '~baśń'], ['dramaty', '~dramat'], ['poezja', '~wiersz']],
-    list: async q => { if (!wlAll) wlAll = await getJ('https://wolnelektury.pl/api/audiobooks/?format=json', 30000); const g = q[0] === '~' ? q.slice(1) : '', w = g ? '' : q.toLowerCase();
-      return wlAll.filter(b => g ? String(b.genre || '').toLowerCase().includes(g) : `${b.title} ${b.author}`.toLowerCase().includes(w)).slice(0, 120).map(b => ({ id: b.slug, title: b.title, sub: [b.author, b.epoch].filter(Boolean).join(' · '), href: b.href })); },
+    topics: [['52 książki na rok', '~c:52-wolne-ksiazki'], ['fantastyka', '~c:fantastyka'], ['kryminał', '~c:Kryminal-sensacja'], ['przygodowe', '~c:literatura-przygodowa-2'], ['z dreszczykiem', '~c:literatura-z-dreszczykiem'], ['nobliści', '~c:biblioteczka-noblistow'], ['powieści', '~powieść'], ['opowiadania', '~opowiadanie'], ['baśnie', '~baśń'], ['poezja', '~wiersz']],
+    list: async q => { if (!wlAll) wlAll = await getJ('https://wolnelektury.pl/api/audiobooks/?format=json', 30000); let set;
+      if (q.startsWith('~c:')) { const c = await getJ(`https://wolnelektury.pl/api/collections/${encodeURIComponent(q.slice(3))}/?format=json`), want = new Set((c.books || []).map(b => b.slug || (String(b.href || b.url || '').match(/(?:books|lektura)\/([^/]+)/) || [])[1])); set = wlAll.filter(b => want.has(b.slug)); }
+      else { const g = q[0] === '~' ? q.slice(1) : '', w = g ? '' : q.toLowerCase(); set = wlAll.filter(b => g ? String(b.genre || '').toLowerCase().includes(g) : `${b.title} ${b.author}`.toLowerCase().includes(w)); }
+      return set.slice(0, 120).map(b => ({ id: b.slug, title: b.title, sub: [b.author, b.epoch].filter(Boolean).join(' · '), href: b.href })); },
     open: async it => { const b = await getJ(String(it.href).replace(/\/?$/, '/') + '?format=json'), tr = (b.media || []).filter(m => m.type === 'mp3').map(m => ({ title: String(m.name || '').replace(/^(\d+)\. .*?, .*?, /, '$1. '), url: https(m.url) })); if (!tr.length) throw noFile(); return { type: 'audio', tracks: tr }; } },
   { id: 'lv', kind: 'listen', name: 'LibriVox', lang: 'en', lic: tl('public domain', 'domena publiczna'), link: 'https://librivox.org',
-    about: tl('Classic books read aloud by volunteers: novels, philosophy, science, history.', 'Klasyka czytana na głos przez wolontariuszy: powieści, filozofia, nauka, historia.'),
-    topics: [[tl('most loved', 'najpopularniejsze'), ''], [tl('philosophy', 'filozofia'), '~subject:(philosophy)'], [tl('science', 'nauka'), '~subject:(science)'], [tl('history', 'historia'), '~subject:(history)'], [tl('adventure', 'przygoda'), '~subject:(adventure)'], [tl('short stories', 'opowiadania'), '~subject:("short stories")']],
+    about: tl('Classic books read aloud by volunteers: novels, philosophy, science, history. New recordings arrive every week.', 'Klasyka czytana na głos przez wolontariuszy: powieści, filozofia, nauka, historia. Nowe nagrania przybywają co tydzień.'),
+    topics: [[tl('loved this week', 'lubiane w tym tygodniu'), '~best'], [tl('new', 'nowe'), '~new'], [tl('all-time favourites', 'ulubione wszech czasów'), ''], [tl('philosophy', 'filozofia'), '~subject:(philosophy)'], [tl('science', 'nauka'), '~subject:(science)'], [tl('history', 'historia'), '~subject:(history)'], [tl('adventure', 'przygoda'), '~subject:(adventure)'], [tl('short stories', 'opowiadania'), '~subject:("short stories")']],
     list: q => iaWith('collection:librivoxaudio AND mediatype:audio AND language:(eng OR English)', q),
-    open: async it => { let tr = await iaFiles(it.id, /^64Kbps MP3$/i); if (!tr.length) tr = await iaFiles(it.id, /^VBR MP3$/i); if (!tr.length) throw noFile(); return { type: 'audio', tracks: tr }; } },
-  { id: 'wiki', kind: 'read', name: 'Wikipedia', lang: 'app', lic: 'CC BY-SA', link: wikiHost(),
-    about: tl('The free encyclopedia, in large type that scrolls by itself. Today\'s featured article, what people are reading, or anything you search for.', 'Wolna encyklopedia dużą czcionką, która przewija się sama. Najczęściej czytane artykuły, losowe hasła albo cokolwiek wyszukasz.'),
-    topics: PL ? [['najczęściej czytane', '~mr'], ['losowe', '~random']] : [['featured today', '~tfa'], ['most read', '~mr'], ['on this day', '~otd'], ['random', '~random']],
-    list: async q => { if (q === '~random') return (await Promise.all(Array.from({ length: 8 }, () => getJ(`${wikiHost()}/api/rest_v1/page/random/summary`).catch(() => null)))).filter(Boolean).map(wikiSum);
-      if (q[0] === '~') { const d = new Date(Date.now() - 864e5), f = await getJ(`${wikiHost()}/api/rest_v1/feed/featured/${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${String(d.getUTCDate()).padStart(2, '0')}`, 30000);
+    open: async it => { const tr = await iaFiles(it.id, /^64Kbps MP3$/i, /^VBR MP3$/i); if (!tr.length) throw noFile(); return { type: 'audio', tracks: tr }; } },
+  { id: 'wiki', kind: 'read', name: 'Wikipedia', lang: 'app', lic: 'CC BY-SA', link: wHost('wikipedia'),
+    about: tl('The free encyclopedia in large type that scrolls by itself. The lists hold only its best articles and what people read today.', 'Wolna encyklopedia dużą czcionką, która przewija się sama. Na listach są tylko najlepsze artykuły i to, co ludzie dziś czytają.'),
+    topics: PL ? [['nowe na medal', '~feat'], ['najczęściej czytane', '~mr']] : [['featured today', '~tfa'], ['newly featured', '~feat'], ['on this day', '~otd'], ['most read', '~mr']],
+    list: async q => { const h = wHost('wikipedia');
+      if (q === '~feat') return wDesc('wikipedia', await wCat('wikipedia', PL ? 'Kategoria:Artykuły na Medal' : 'Category:Featured articles'));
+      if (q[0] === '~') { const d = new Date(Date.now() - 864e5), f = await getJ(`${h}/api/rest_v1/feed/featured/${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${String(d.getUTCDate()).padStart(2, '0')}`, 30000);
         return q === '~tfa' ? (f.tfa ? [wikiSum(f.tfa)] : []) : q === '~otd' ? (f.onthisday || []).filter(e => e.pages && e.pages[0]).map(e => ({ ...wikiSum(e.pages[0]), sub: `${e.year}: ${e.text}`.slice(0, 130) })) : ((f.mostread || {}).articles || []).filter(a => a.titles && !a.titles.canonical.includes(':') && a.type === 'standard').slice(0, 40).map(wikiSum); }
-      const d = await getJ(`${wikiHost()}/w/api.php?action=opensearch&search=${encodeURIComponent(q)}&limit=20&format=json&origin=*`); return d[1].map(t => ({ id: t.replace(/ /g, '_'), title: t, sub: '' })); },
-    open: async it => { let r; try { r = await fetch(`${wikiHost()}/api/rest_v1/page/html/${encodeURIComponent(it.id)}`, { credentials: 'omit' }); } catch (e) {} if (!r || !r.ok) throw new Error(tl('That article can\'t be loaded right now.', 'Tego artykułu nie da się teraz wczytać.'));
-      return { type: 'article', node: cleanWiki(await r.text(), it.title), href: `${wikiHost()}/wiki/${encodeURIComponent(it.id)}` }; } },
+      return wFind('wikipedia', q); },
+    open: wOpen('wikipedia') },
+  { id: 'ws', kind: 'read', name: tl('Wikisource', 'Wikiźródła'), lang: 'app', lic: tl('public domain and free licences', 'domena publiczna i wolne licencje'), link: wHost('wikisource'),
+    about: tl('Whole books and stories from the free library, in the same large type. Featured texts have been proofread twice.', 'Całe książki i opowiadania z wolnej biblioteki, tą samą dużą czcionką. Lista zaczyna się od ostatnio dodanych.'),
+    topics: PL ? [['powieści', '~cat:Powieści'], ['nowele', '~cat:Nowele'], ['opowiadania', '~cat:Opowiadania'], ['baśnie', '~cat:Baśnie']] : [['featured texts', '~feat'], ['novels', '~cat:Novels'], ['short stories', '~cat:Short stories'], ['essays', '~cat:Essays']],
+    list: q => q === '~feat' ? wCat('wikisource', 'Category:Featured texts', 200) : q.startsWith('~cat:') ? wCat('wikisource', (PL ? 'Kategoria:' : 'Category:') + q.slice(5), 200).then(l => l.filter(i => !i.title.includes('/')).slice(0, 80)) : wFind('wikisource', q),
+    open: wOpen('wikisource') },
 ];
-// Wikipedia's HTML is copied node by node into fresh elements: only plain text tags, links and Wikimedia images survive, never a script, a style or a handler
+// Wiki HTML is copied node by node into fresh elements: only plain text tags, links and Wikimedia images survive, never a script, a style or a handler
 const WTAG = new Set('P H2 H3 H4 H5 UL OL LI A B I EM STRONG SPAN DIV SECTION FIGURE FIGCAPTION IMG TABLE THEAD TBODY TR TD TH CAPTION BLOCKQUOTE SUP SUB BR DL DT DD CODE PRE SMALL ABBR CITE Q'.split(' '));
-const WDROP = 'script,style,link,meta,base,noscript,iframe,object,embed,form,input,button,select,textarea,audio,video,svg,math,.mw-editsection,.navbox,.metadata,.ambox,.infobox,.sidebar,.hatnote,.noprint,.reflist,.references,.mw-references-wrap,sup.mw-ref,sup.reference,.mw-empty-elt,.navigation-not-searchable,.gallery,.sistersitebox,.portalbox,.authority-control';
+const WDROP = 'script,style,link,meta,base,noscript,iframe,object,embed,form,input,button,select,textarea,audio,video,svg,math,.mw-editsection,.navbox,.metadata,.ambox,.infobox,.sidebar,.hatnote,.noprint,.reflist,.references,.mw-references-wrap,sup.mw-ref,sup.reference,.mw-empty-elt,.navigation-not-searchable,.gallery,.sistersitebox,.portalbox,.authority-control,.ws-noexport,.pagenum,.ws-pagenum,.licenseContainer';
 function cleanWiki(text, title) {
-  const doc = new DOMParser().parseFromString(text, 'text/html'); doc.querySelectorAll(WDROP).forEach(n => n.remove());
+  const doc = new DOMParser().parseFromString(text, 'text/html'), inner = hr => hr.startsWith('./') && !hr.slice(2).split('#')[0].includes(':') && hr.length > 2 && hr[2] !== '#', page = hr => { let t = hr.slice(2).split('#')[0]; try { t = decodeURIComponent(t); } catch (e) {} return t; };
+  // a chapter of a book says which chapter follows; keep that one link before the page header is thrown away
+  const fw = doc.querySelector('.wst-header-forward-link a[href], .wst-header-forward a[href]'), nx = fw && inner(fw.getAttribute('href')) ? page(fw.getAttribute('href')) : '';
+  doc.querySelectorAll(WDROP).forEach(n => n.remove());
   const copy = (src, dst) => { for (const n of src.childNodes) {
     if (n.nodeType === 3) { dst.appendChild(document.createTextNode(n.data)); continue; } if (n.nodeType !== 1) continue;
     if (!WTAG.has(n.tagName)) { copy(n, dst); continue; }
     const el = document.createElement(n.tagName === 'SECTION' ? 'div' : n.tagName);
     if (n.tagName === 'A') { const hr = n.getAttribute('href') || '';
-      if (hr.startsWith('./') && !hr.slice(2).split('#')[0].includes(':') && hr.length > 2 && hr[2] !== '#') { let t = hr.slice(2).split('#')[0]; try { t = decodeURIComponent(t); } catch (e) {} el.dataset.wiki = t; el.href = '#'; }
+      if (inner(hr)) { el.dataset.wiki = page(hr); el.href = '#'; }
       else if (/^https?:\/\//.test(hr)) { el.href = hr; el.target = '_blank'; el.rel = 'noopener'; } else { copy(n, dst); continue; } }
     if (n.tagName === 'IMG') { const s = n.getAttribute('src') || '', u = s.startsWith('//') ? 'https:' + s : s; if (!/^https:\/\/([a-z]+\.)?wikimedia\.org\//.test(u)) continue; el.src = u; el.alt = n.getAttribute('alt') || ''; el.loading = 'lazy'; }
     if (n.tagName === 'TD' || n.tagName === 'TH') for (const a of ['colspan', 'rowspan']) { const k = parseInt(n.getAttribute(a)); if (k > 1 && k < 50) el.setAttribute(a, k); }
     copy(n, el); dst.appendChild(el); } };
-  const out = document.createElement('article'); out.className = 'mread'; const h1 = document.createElement('h1'); h1.textContent = title; out.appendChild(h1); copy(doc.body, out); return out;
+  const out = document.createElement('article'); out.className = 'mread'; const h1 = document.createElement('h1'); h1.textContent = title; out.appendChild(h1); copy(doc.body, out);
+  if (nx) { const p = document.createElement('p'), a = document.createElement('a'); p.className = 'mnext'; a.href = '#'; a.dataset.wiki = nx; a.textContent = `${tl('next:', 'dalej:')} ${nx.replace(/_/g, ' ').split('/').pop()} →`; p.appendChild(a); out.appendChild(p); }
+  return out;
 }
-const M = { kind: store.get('mkind', 'watch'), view: 'sources', src: null, q: '', items: null, play: null, tr: 0, busy: null, err: '', token: 0, size: store.get('readSize', 1.375), scroll: store.get('readScroll', 'off') };
+const M = { kind: store.get('mkind', 'watch'), view: 'sources', src: null, q: '', items: null, play: null, tr: 0, busy: null, err: '', token: 0, favList: [], size: store.get('readSize', 1.375), scroll: store.get('readScroll', 'off') };
 const mSrc = id => SRC.find(s => s.id === id);
-const mKeep = t => { const p = M.play; store.set('media', p ? { src: p.src.id, it: p.it, tr: M.tr, t: Math.floor(t || 0) } : null); };
+const mKeep = t => { const p = M.play; store.set('media', p ? { src: p.src.id, it: p.it, tr: M.tr, t: p.live ? 0 : Math.floor(t || 0) } : null); };
+// favourites live in the settings, so they travel with them: this browser, the data folder, the backup file
+const favs = () => Array.isArray(S.favs) ? S.favs : (S.favs = []), favAt = (src, it) => favs().findIndex(f => f && f.src === src.id && f.it && f.it.id === it.id), isFav = (src, it) => favAt(src, it) >= 0;
+function favToggle(src, it) { const k = favAt(src, it); if (k >= 0) favs().splice(k, 1); else { const { now, ...keep } = it; favs().unshift({ src: src.id, it: keep }); if (favs().length > 300) favs().length = 300; } saveS(); return k < 0; }
 function mLoad(at) {
   const p = M.play, v = $('#mVid'), a = $('#mAudio'); v.pause(); a.pause(); $('#mStage').hidden = true; $('#mAud').hidden = true; if (!p || p.type === 'article') { v.removeAttribute('src'); a.removeAttribute('src'); mKeep(0); return; }
   const el = p.type === 'video' ? v : a, t = p.tracks[M.tr]; (p.type === 'video' ? a : v).removeAttribute('src'); el.src = t.url;
-  if (at > 1) el.addEventListener('loadedmetadata', () => { try { el.currentTime = at; } catch (e) {} }, { once: true });
+  if (at > 1 && !p.live) el.addEventListener('loadedmetadata', () => { try { el.currentTime = at; } catch (e) {} }, { once: true });
   el.play().catch(() => {}); mKeep(at);
 }
 for (const id of ['#mVid', '#mAudio']) { const el = $(id); let last = 0;
   el.addEventListener('ended', () => { if (M.play && M.play.tracks && M.tr < M.play.tracks.length - 1) { M.tr++; mLoad(0); mRender(); } });
   el.addEventListener('timeupdate', () => { if (Math.abs(el.currentTime - last) >= 5) { last = el.currentTime; mKeep(last); } });
-  el.addEventListener('error', () => { if (el.getAttribute('src')) { M.err = tl('This file doesn\'t play in this browser. Try another one.', 'Ten plik nie odtwarza się w tej przeglądarce. Spróbuj innego.'); mRender(); } }); }
+  el.addEventListener('error', () => { if (el.getAttribute('src')) { M.err = M.play && M.play.live ? tl('This station isn\'t answering right now. Try another one.', 'Ta stacja teraz nie odpowiada. Spróbuj innej.') : tl('This file doesn\'t play in this browser. Try another one.', 'Ten plik nie odtwarza się w tej przeglądarce. Spróbuj innego.'); mRender(); } }); }
 async function mList(q) { const tk = ++M.token; M.q = q; M.items = null; M.err = ''; M.view = 'list'; mRender();
   try { const items = await M.src.list(q); if (tk !== M.token) return; M.items = items; } catch (e) { if (tk !== M.token) return; M.err = e.message; M.items = []; } mRender(); }
 async function mOpen(src, it, tr = 0, at = 0) { const tk = ++M.token; M.err = ''; M.busy = it.id; mRender();
-  try { const p = await src.open(it); if (tk !== M.token) return; M.play = { ...p, src, it }; M.src = src; M.kind = src.kind; M.tr = Math.max(0, Math.min(tr, (p.tracks || [0]).length - 1)); M.view = 'now'; M.busy = null; mLoad(at); $('#mBody').scrollTop = 0; }
+  try { const p = await src.open(it); if (tk !== M.token) return; M.play = { ...p, src, it }; M.src = src; if (M.kind !== 'favs') M.kind = src.kind; M.tr = Math.max(0, Math.min(tr, (p.tracks || [0]).length - 1)); M.view = 'now'; M.busy = null; mLoad(at); $('#mBody').scrollTop = 0; }
   catch (e) { if (tk !== M.token) return; M.busy = null; M.err = e.message; } mRender(); }
 function mRender() {
-  const bar = $('#mBar'), body = $('#mBody'), p = M.play, now = M.view === 'now' && p, kinds = [['watch', tl('watch', 'oglądaj')], ['listen', tl('listen', 'słuchaj')], ['read', tl('read', 'czytaj')]];
-  const row = (attr, title, sub, tag, on) => `<button class="mrow${on ? ' on' : ''}" ${attr}><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${tag ? `<span class="tg">${esc(tag)}</span>` : ''}</button>`;
+  const bar = $('#mBar'), body = $('#mBody'), p = M.play, now = M.view === 'now' && p, kinds = [['watch', tl('watch', 'oglądaj')], ['listen', tl('listen', 'słuchaj')], ['read', tl('read', 'czytaj')], ['favs', tl('favourites', 'ulubione')]];
+  const star = (key, on) => `<button class="mstar" data-fav="${key}" aria-pressed="${on}" aria-label="${on ? tl('Remove from favourites', 'Usuń z ulubionych') : tl('Add to favourites', 'Dodaj do ulubionych')}">${on ? '★' : '☆'}</button>`;
+  const row = (attr, title, sub, tag, on, st) => `<div class="mrow${on ? ' on' : ''}"><button class="mmain" ${attr}><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${tag ? `<span class="tg">${esc(tag)}</span>` : ''}</button>${st || ''}</div>`;
+  const nowRow = () => p ? row('data-now="1"', p.it.title, `${tl('open now', 'otwarte teraz')} · ${p.src.name}`, tl('NOW', 'TERAZ'), true) : '';
   bar.innerHTML = (now ? '' : `<div class="seg" role="group" aria-label="${tl('Kind of media', 'Rodzaj mediów')}">${kinds.map(([k, l]) => `<button data-k="${k}" class="${k === M.kind && M.view !== 'now' ? 'on' : ''}" aria-pressed="${k === M.kind && M.view !== 'now'}">${l}</button>`).join('')}</div>`)
-    + (M.view !== 'sources' ? `<button class="btn sm ghost" id="mBack">${now ? tl('back to the list', 'wróć do listy') : tl('all sources', 'wszystkie źródła')}</button><span class="ttl">${esc(now ? p.it.title : M.src.name)}</span>` : '')
+    + (M.view !== 'sources' ? `<button class="btn sm ghost" id="mBack">${!now ? tl('all sources', 'wszystkie źródła') : M.items ? tl('back to the list', 'wróć do listy') : M.kind === 'favs' ? tl('back to favourites', 'wróć do ulubionych') : tl('all sources', 'wszystkie źródła')}</button><span class="ttl">${esc(now ? p.it.title : M.src.name)}</span>${now ? star('now', isFav(p.src, p.it)) : ''}` : '')
     + (now && p.type === 'article' ? `<span class="lg">${tl('type', 'czcionka')}</span><div class="seg"><button data-rs="-1" aria-label="${tl('Smaller type', 'Mniejsza czcionka')}">A−</button><button data-rs="1" aria-label="${tl('Larger type', 'Większa czcionka')}">A+</button></div><span class="lg">${tl('scroll', 'przewijanie')}</span><div class="seg">${[['off', tl('off', 'wył.')], ['slow', tl('slow', 'wolno')], ['fast', tl('fast', 'szybko')]].map(([k, l]) => `<button data-sc="${k}" class="${M.scroll === k ? 'on' : ''}" aria-pressed="${M.scroll === k}">${l}</button>`).join('')}</div>` : '');
-  $('#mStage').hidden = !(now && p.type === 'video'); $('#mAud').hidden = !(now && p.type === 'audio'); if (now && p.type === 'audio') $('#mAudT').textContent = p.it.title;
+  $('#mStage').hidden = !(now && p.type === 'video'); $('#mAud').hidden = !(now && p.type === 'audio'); if (now && p.type === 'audio') $('#mAudT').textContent = p.it.title + (p.live ? ` · ${tl('live', 'na żywo')}` : '');
   body.style.setProperty('--rs', M.size + 'rem');
   const err = M.err ? `<p class="mnote err" role="alert">${esc(M.err)}</p>` : '';
   if (now) {
     if (p.type === 'article') { if (body.firstChild !== p.node) { body.textContent = ''; body.appendChild(p.node); } }
-    else body.innerHTML = err + (p.tracks.length > 1 ? p.tracks.map((t, i) => row(`data-tr="${i}"`, t.title, '', i === M.tr ? tl('NOW', 'TERAZ') : '', i === M.tr)).join('') : '');
-    $('#mCredit').innerHTML = `${tl('Source:', 'Źródło:')} <a href="${esc(p.href || p.src.link)}" target="_blank" rel="noopener">${esc(p.src.name)}</a> · ${esc(p.src.lic)}`;
+    else body.innerHTML = err + (p.tracks.length > 1 ? p.tracks.map((t, i) => row(`data-tr="${i}"`, t.title, '', i === M.tr ? tl('NOW', 'TERAZ') : '', i === M.tr)).join('') : p.live ? `<p class="mnote">${esc(p.it.sub || '')}</p>` : '');
+    $('#mCredit').innerHTML = `${tl('Source:', 'Źródło:')} ${p.href || p.src.link ? `<a href="${esc(p.href || p.src.link)}" target="_blank" rel="noopener">${esc(p.src.name)}</a>` : esc(p.src.name)} · ${esc(p.src.lic)}`;
   } else if (M.view === 'list') {
-    const s = M.src; body.innerHTML = `<div class="mtools">${s.topics.length ? `<div class="seg">${s.topics.map(([l, q]) => `<button data-top="${esc(q)}" class="${q === M.q ? 'on' : ''}" aria-pressed="${q === M.q}">${esc(l)}</button>`).join('')}</div>` : ''}${s.noSearch ? '' : `<form id="mFind"><input type="search" id="mQ" placeholder="${tl('search', 'szukaj')} ${esc(s.name)}" aria-label="${tl('Search', 'Szukaj')} ${esc(s.name)}" value="${M.q[0] === '~' ? '' : esc(M.q)}"><button class="btn sm" type="submit">${tl('search', 'szukaj')}</button></form>`}</div>`
-      + err + (M.items === null ? `<p class="mnote" role="status">${tl('Loading…', 'Wczytywanie…')}</p>` : !M.items.length && !M.err ? `<p class="mnote">${tl('Nothing found. Try another word.', 'Nic nie znaleziono. Spróbuj innego słowa.')}</p>` : M.items.map((it, i) => row(`data-it="${i}"${M.busy ? ' disabled' : ''}`, it.title, it.sub, M.busy === it.id ? '…' : '', p && p.it.id === it.id)).join(''));
-    $('#mCredit').innerHTML = `<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.name)}</a> · ${esc(s.lic)} · ${tl('free, no adverts', 'za darmo, bez reklam')}`;
+    const s = M.src; body.innerHTML = `<div class="mtools">${s.topics.length ? `<div class="seg">${s.topics.map(([l, q]) => `<button data-top="${esc(q)}" class="${q === M.q ? 'on' : ''}" aria-pressed="${q === M.q}">${esc(l)}</button>`).join('')}</div>` : ''}${s.noSearch ? '' : `<form id="mFind"><input type="search" id="mQ" placeholder="${tl('name or word', 'nazwa albo słowo')}" aria-label="${tl('Search', 'Szukaj')} ${esc(s.name)}" value="${M.q[0] === '~' ? '' : esc(M.q)}"><button class="btn sm" type="submit">${tl('search', 'szukaj')}</button></form>`}</div>`
+      + err + (M.items === null ? `<p class="mnote" role="status">${tl('Loading…', 'Wczytywanie…')}</p>` : !M.items.length && !M.err ? `<p class="mnote">${tl('Nothing found. Try another word.', 'Nic nie znaleziono. Spróbuj innego słowa.')}</p>` : M.items.map((it, i) => row(`data-it="${i}"${M.busy ? ' disabled' : ''}`, it.title, [it.sub, it.now && `${tl('now:', 'teraz:')} ${it.now}`].filter(Boolean).join(' · '), M.busy === it.id ? '…' : '', p && p.src === s && p.it.id === it.id, star('i' + i, isFav(s, it)))).join(''));
+    $('#mCredit').innerHTML = `${s.link ? `<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)} · ${esc(s.lic)} · ${s.ads ? tl('free, but many stations play adverts', 'za darmo, ale wiele stacji nadaje reklamy') : tl('free, no adverts', 'za darmo, bez reklam')}`;
+  } else if (M.kind === 'favs') {
+    const fl = M.favList = favs().filter(f => f && f.it && mSrc(f.src)), kt = Object.fromEntries(kinds);
+    body.innerHTML = err + nowRow() + (fl.length ? fl.map((f, i) => { const s = mSrc(f.src); return row(`data-fo="${i}"${M.busy ? ' disabled' : ''}`, f.it.title, [s.name, f.it.sub].filter(Boolean).join(' · '), M.busy === f.it.id ? '…' : kt[s.kind].toUpperCase(), false, star('f' + i, true)); }).join('')
+        + `<p class="mnote">${tl('Favourites are saved with your settings: in this browser, in the data folder and in the backup file.', 'Ulubione zapisują się razem z ustawieniami: w tej przeglądarce, w folderze danych i w pliku kopii zapasowej.')}</p>`
+      : `<p class="mnote">${tl('Nothing here yet. Press ☆ next to a film, a station, a book or an article, and it stays here.', 'Jeszcze nic tu nie ma. Naciśnij ☆ przy filmie, stacji, książce albo artykule, a zostanie tutaj.')}</p>`);
+    $('#mCredit').innerHTML = '';
   } else {
     const saved = store.get('media', null), ss = saved && mSrc(saved.src), list = SRC.filter(s => s.kind === M.kind).sort((a, b) => (a.lang === 'app' || a.lang === LANG ? 0 : 1) - (b.lang === 'app' || b.lang === LANG ? 0 : 1));
-    body.innerHTML = err + (p ? row('data-now="1"', p.it.title, `${tl('open now', 'otwarte teraz')} · ${p.src.name}`, tl('NOW', 'TERAZ'), true) : ss ? row(`data-cont="1"${M.busy ? ' disabled' : ''}`, saved.it.title, `${tl('continue where you stopped', 'kontynuuj od miejsca, w którym przerwano')} · ${ss.name}`, M.busy ? '…' : '') : '')
+    body.innerHTML = err + (p ? nowRow() : ss ? row(`data-cont="1"${M.busy ? ' disabled' : ''}`, saved.it.title, `${tl('continue where you stopped', 'kontynuuj od miejsca, w którym przerwano')} · ${ss.name}`, M.busy ? '…' : '') : '')
       + list.map(s => row(`data-src="${s.id}"`, s.name, s.about, s.lang !== 'app' && s.lang !== LANG ? s.lang.toUpperCase() : '')).join('')
-      + `<p class="mnote">${tl('Everything here is free and has no adverts. It loads from the site named on each line, and only when you pick it. cyqo sends those sites nothing about you or your ride.', 'Wszystko tutaj jest darmowe i bez reklam. Wczytuje się ze strony podanej w każdym wierszu i dopiero wtedy, gdy ją wybierzesz. cyqo nie wysyła tym stronom nic o tobie ani o twojej jeździe.')}</p>`;
+      + (M.kind === 'listen' ? `<div class="mrow"><a class="mmain" href="https://radio.garden" target="_blank" rel="noopener"><b>Radio Garden</b><small>${tl('Opens in a new tab: the site does not let other pages show it. It has adverts.', 'Otwiera się w nowej karcie: ta strona nie pozwala pokazywać się na innych. Ma reklamy.')}</small><span class="tg">↗</span></a></div>` : '')
+      + `<p class="mnote">${tl('Everything here is free, and nothing has adverts except world radio, where many stations do. Each thing loads from the site named on its line, and only when you pick it. cyqo sends those sites nothing about you or your ride.', 'Wszystko tutaj jest darmowe i bez reklam, poza radiem z całego świata, gdzie wiele stacji je nadaje. Każda rzecz wczytuje się ze strony podanej w jej wierszu i dopiero wtedy, gdy ją wybierzesz. cyqo nie wysyła tym stronom nic o tobie ani o twojej jeździe.')}</p>`;
     $('#mCredit').innerHTML = '';
   }
 }
 $('#media').addEventListener('click', e => { const b = e.target.closest('button,a'); if (!b || !$('#media').contains(b)) return; const d = b.dataset;
-  if (d.wiki) { e.preventDefault(); mOpen(mSrc('wiki'), { id: d.wiki.replace(/ /g, '_'), title: d.wiki.replace(/_/g, ' ') }); }
+  if (d.wiki) { e.preventDefault(); const cur = M.play && M.play.type === 'article' ? M.play : null; mOpen(cur ? cur.src : mSrc('wiki'), { id: d.wiki.replace(/ /g, '_'), title: d.wiki.replace(/_/g, ' '), sub: '', lg: cur ? cur.it.lg : LANG }); }
+  else if (d.fav) { const k = d.fav, f = k === 'now' ? M.play && { src: M.play.src, it: M.play.it } : k[0] === 'i' ? M.items && M.items[+k.slice(1)] && { src: M.src, it: M.items[+k.slice(1)] } : M.favList[+k.slice(1)] && { src: mSrc(M.favList[+k.slice(1)].src), it: M.favList[+k.slice(1)].it };
+    if (f) { const on = favToggle(f.src, f.it); b.setAttribute('aria-pressed', on); b.textContent = on ? '★' : '☆'; b.setAttribute('aria-label', on ? tl('Remove from favourites', 'Usuń z ulubionych') : tl('Add to favourites', 'Dodaj do ulubionych')); } }
   else if (d.k) { M.kind = d.k; store.set('mkind', d.k); M.view = 'sources'; M.err = ''; mRender(); }
   else if (b.id === 'mBack') { M.err = ''; if (M.view === 'now' && M.items) M.view = 'list'; else M.view = 'sources'; mRender(); }
   else if (d.src) { M.src = mSrc(d.src); mList(M.src.topics.length ? M.src.topics[0][1] : ''); }
   else if (d.top != null) mList(d.top);
   else if (d.it != null && M.items[+d.it]) mOpen(M.src, M.items[+d.it]);
+  else if (d.fo != null && M.favList[+d.fo]) { const f = M.favList[+d.fo]; M.items = null; mOpen(mSrc(f.src), f.it); }
   else if (d.tr != null) { M.tr = +d.tr; mLoad(0); mRender(); }
   else if (d.now) { M.view = 'now'; M.src = M.play.src; mRender(); }
   else if (d.cont) { const s = store.get('media', null), src = s && mSrc(s.src); if (src) { M.items = null; mOpen(src, s.it, s.tr || 0, s.t || 0); } }

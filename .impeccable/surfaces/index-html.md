@@ -109,3 +109,19 @@ First-run setup and data clarity (2026-12-02). Owner's words are quoted in PRODU
 - With an estimated FTP the cue line reads "suggested first ride" and names the FTP test, with the reason and the two ways out (ride something else, type the FTP).
 - Saved status uses existing parts: the notice (green lamp when every ride has a second copy, amber with a "keep a second copy" key when one does not), a lamp line under the notes of a ride summary, and a ruled four-row list with lamps in Settings.
 - New keys: "get my rides back" in the Strava section and in the empty Rides state.
+
+Ride views (2026-12-02). Owner's words are quoted in PRODUCT.md.
+
+- Scenic is a drone view on the same black glass: the camera sits 6.5 m behind and 3 m above the rider, the road is drawn in perspective from the route's bends and gradients, and its edge lines carry the gradient colour ramp. Speed reads from the centre dashes, marker posts every 20 m and trees. Signs keep their old meaning: km posts, climb boards in the gradient colour, a dotted banner at each top, a chequered one at the finish. The ghost rides ahead or behind as a grey rider.
+- Game elements stay small and on the glass: a green pill counting time on target (with the best streak), and for 8 seconds after a top, the climb time against the plan.
+- Media is the third position of the view bank. The readout becomes a quarter-width column (power and target, the four secondary figures, the cue, three key stats); the rest is a face panel with a bank for watch, listen and read, ruled rows for sources and items, a black stage for video, and a reader in large type with size and scroll banks. On phones the readout is a strip across the top.
+- The panel states on every screen where the content comes from and under which licence.
+
+Media: radio, favourites, fresher lists (2026-12-02). Owner's words are quoted in PRODUCT.md.
+
+- The kind bank has a fourth position, favourites. A row is now a row with two keys: the main key opens the item, a square ☆ key at the right edge keeps it. ★ in ink means kept, ☆ in the muted tone means not. Un-starring in the favourites list leaves the row in place until the list is drawn again, so a slip can be undone.
+- The first topic of every source is the one that changes by itself; fixed subjects follow it.
+- A live station shows "live" after its name and has no resume position.
+- World radio is the only source that can carry adverts. Its line, its list footer and the note under the sources all say so.
+- Radio Garden is a plain link row marked ↗ in the listen tab, because the site does not allow embedding.
+- On phones the kind bank is hidden once a source is open, to leave room for the list.

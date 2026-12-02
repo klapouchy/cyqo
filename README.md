@@ -13,7 +13,7 @@ An indoor training app for smart trainers (built for Garmin Tacx) that runs enti
 
 - Rides GPX routes on your trainer over Bluetooth (FTMS, with Tacx FE-C fallback): **Sim** mode sends the road's gradient, **ERG** mode holds target watts.
 - Builds a pacing plan from your FTP: targets for every climb, a flat target, and a ghost to race.
-- Live dashboard plus an optional **Scenic** view of the road ahead.
+- Three views while riding, switched with **V**: the **dashboard**; **scenic**, where a drone follows the rider down the road, with the route's own bends and gradients, a counter for how long you have held the target, and the result of each climb as you top it; and **media**, with the numbers in a quarter of the screen and something to watch, hear or read in the rest.
 - **Phone remote**: press *Phone*, scan the QR code, control the ride from the handlebars.
 - Pause, auto-pause, save for later and resume; every ride saves itself as you go.
 - **Rides** lists every ride. Delete one from its row, or press *select rides* to tick several and delete them together.
@@ -39,7 +39,7 @@ The tracks in [`routes/`](routes/) (also embedded in `index.html`) are derived f
 
 ## Your data
 
-Everything (routes, rides, settings, Strava keys) stays in your browser's storage. Nothing is sent to a server.
+Everything (routes, rides, settings, Strava keys) stays in your browser's storage. Nothing is sent to a server. The one exception you choose yourself: the media view loads films, audio and articles from the sites listed under [Media while riding](#media-while-riding).
 
 Browser storage is tied to one browser on one computer, and clearing site data removes it. **Settings → Your data** gives two ways to keep a copy outside the browser:
 
@@ -53,7 +53,7 @@ cyqo-data/
   rides.md         your ride log as a Markdown table, newest first
   rides/<id>.json  one file per ride, with its recording
   routes/<id>.json one file per imported route
-  settings.json    FTP, weight, bike and drag figures, mode, difficulty, intensity, theme
+  settings.json    FTP, weight, bike and drag figures, mode, difficulty, intensity, theme, media favourites
   deleted.json     ids of rides and routes you removed
 ```
 
@@ -72,6 +72,34 @@ When Strava is connected, **get my rides back** (Settings → Strava, or the emp
 ### Backup file
 
 `download backup` saves everything in one file and `restore from backup` reads it in another browser.
+
+## Media while riding
+
+The media view offers these sources. All are free and none needs an account. None carries adverts except world radio, which says so on screen. Each was checked to load and play from the app.
+
+| | Source | What | Language | Licence |
+|---|---|---|---|---|
+| watch | Classic films, from the [Internet Archive](https://archive.org/details/feature_films) | film noir and silent films, 1910s to 1950s | English or silent | marked public domain by the archive |
+| watch | [NASA Image and Video Library](https://images.nasa.gov) | this year's films first, then Apollo, Mars, the Earth from orbit | English | public domain |
+| watch | [media.ccc.de](https://media.ccc.de) | talks on technology, science and society | English audio where there is one | mostly CC BY |
+| watch | [MIT OpenCourseWare](https://ocw.mit.edu), from the Internet Archive | whole university courses | English | CC BY-NC-SA |
+| listen | Radio without adverts | 19 live stations: public and listener-funded (FIP, Radio Swiss Jazz and Classic, NTS, KEXP, BR-Klassik, Radio 357, Radio Nowy Świat and others) | various | live broadcast |
+| listen | [SomaFM](https://somafm.com) | about 50 music channels put together by people, paid for by listeners | English | live broadcast |
+| listen | World radio, from [Radio Browser](https://www.radio-browser.info) | any station in the world, by name, country or kind of music. **Many of these play adverts.** | any | station list is public domain |
+| listen | [Wolne Lektury](https://wolnelektury.pl) | literature read aloud, by the library's own collections | Polish | public domain and free licences |
+| listen | [LibriVox](https://librivox.org), from the Internet Archive | classic books read aloud | English | public domain |
+| read | [Wikipedia](https://www.wikipedia.org) | featured articles and what people read today; large type that scrolls by itself | app language | CC BY-SA |
+| read | [Wikisource](https://wikisource.org) | whole books and stories, chapter by chapter | app language | public domain and free licences |
+
+**The lists update themselves.** Nothing in them is typed into cyqo except the 19 radio stations. Films, courses and audiobooks open on what people watched or heard this week; NASA on this year's films; SomaFM on the channels with most listeners right now; Wikipedia on today's featured article and the newest featured ones; Wikisource on the most recently featured texts. "New" and "newly added" lists are there too.
+
+**Favourites.** Press ☆ next to a film, a station, a book or an article and it is kept under **favourites**. Favourites are saved with your settings, so they are also in the data folder and in the backup file.
+
+**Radio Garden.** It cannot be shown inside cyqo: the site refuses to load inside another page and its station list is closed to other sites. The listen tab has a link that opens it in a new tab.
+
+Nothing is requested from any of these sites until you pick one, and cyqo sends them nothing about you or your ride; they do see your network address, as with any web page. Audio keeps playing when you switch to another view, and the app remembers where you stopped. Wikipedia and Wikisource pages are copied into the reader as plain text, links and Wikimedia images only.
+
+Left out on purpose: YouTube and most podcast feeds (adverts), TED (sponsor messages), the general film shelves of the Internet Archive (too many uploads that are not public domain), and sites that do not allow loading from another page (Radio Garden, LibriVox's own catalogue, Project Gutenberg, Standard Ebooks, Wolne Lektury book texts).
 
 ## Languages
 
