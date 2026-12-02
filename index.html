@@ -260,7 +260,6 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--face)}
 .mbar .seg button{min-height:44px}
 .mbar .btn{min-height:44px}
 .mbar .ttl{flex:1 1 140px;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mbar .lg{margin-left:var(--s2)}
 .mbody{flex:1 1 0;min-height:0;overflow:auto;display:flex;flex-direction:column}
 .mcredit{margin:0;padding:var(--s2) var(--s4);border-top:1px solid var(--line);font-size:.8125rem;color:var(--mute)}
 .mcredit:empty{display:none}.mcredit a{color:inherit}
@@ -270,7 +269,7 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--face)}
 .mstar[aria-pressed="true"]{color:var(--ink)}
 .mstar:hover{color:var(--ink)}
 .mbar .mstar{width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r1)}
-.mread .mnext{margin-top:2em;font-weight:500}
+.mframe{flex:1 1 auto;width:100%;min-height:0;border:0;background:var(--g-bg)}
 .mrow:hover,.mrow.on{background:var(--face2)}
 .mrow b{font-weight:500;font-size:1.0625rem;overflow-wrap:anywhere}
 .mrow small{grid-column:1;color:var(--mute);font-size:.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -287,14 +286,10 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--face)}
 .maud{padding:var(--s4);border-bottom:1px solid var(--line);flex:none}
 .maud audio{width:100%;display:block}
 .maud b{display:block;font-size:1.25rem;font-weight:500;margin-bottom:var(--s3)}
-.mread{padding:var(--s5) var(--s6) 40vh;font-size:var(--rs,1.375rem);line-height:1.55;max-width:38em;overflow-wrap:break-word}
-.mread h1{font-size:1.5em;line-height:1.15;margin:0 0 .6em}.mread h2,.mread h3,.mread h4,.mread h5{font-size:1.1em;margin:1.4em 0 .4em;font-weight:500}
-.mread p,.mread ul,.mread ol,.mread dl,.mread blockquote{margin:0 0 .9em}.mread img{max-width:100%;height:auto}.mread figure{margin:1em 0}.mread figcaption{font-size:.7em;color:var(--mute)}
-.mread table{font-size:.7em;display:block;overflow-x:auto;width:auto;margin:0 0 1em}.mread th,.mread td{white-space:normal;text-align:left}.mread a{color:inherit;text-underline-offset:.15em}
 @media (max-width:900px){
   #dash.split{grid-template-columns:minmax(0,1fr);grid-template-areas:"tele" "media" "ctl"}
   #dash.split .readout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"pow sec" "cue cue";grid-template-rows:150px auto}
-  #dash.split .stats,#dash.split .tune,#dash.split #tTgtNote,#dash.split .r-sec dt .k,#dash.split .r-sec dt .chip,.mbar .lg{display:none}
+  #dash.split .stats,#dash.split .tune,#dash.split #tTgtNote,#dash.split .r-sec dt .k,#dash.split .r-sec dt .chip{display:none}
   #dash.split .num{font-size:min(44cqh,23cqw)}
   #dash.split .r-sec dt{font-size:.6875rem;letter-spacing:0}
   #dash.split .r-sec>div{padding:var(--s2) var(--s3)}
@@ -304,7 +299,6 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--face)}
   #dash.split .media{min-height:60vh}
   body.riding #dash.split .media{min-height:0}
   .mbar:has(#mBack)>.seg[role="group"]{display:none}
-  .mread{padding:var(--s4) var(--s4) 40vh}
 }
 .ridehead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s2) var(--s4)}
 .fascia.selbar{position:sticky;bottom:var(--s2);z-index:4;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s4)}
@@ -4561,7 +4555,7 @@ function sceneLoop(now) {
 }
 requestAnimationFrame(sceneLoop);
 
-/* ================= media: something to watch, hear or read while riding ================= */
+/* ================= media: something to watch or hear while riding ================= */
 // Every source here is free. None carries adverts except the world radio directory, which says so. Nothing is requested from any of them until the rider picks one.
 const getJ = async (u, ms = 15000) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
   try { const r = await fetch(u, { signal: c.signal, credentials: 'omit' }); if (!r.ok) throw 0; return await r.json(); }
@@ -4602,15 +4596,6 @@ const STATIONS = [
   ['dublab', 'dublab', tl('Los Angeles · DJs, every kind of music', 'Los Angeles · didżeje, każdy rodzaj muzyki'), 'https://dublab.out.airtime.pro/dublab_a', 'mix'],
 ];
 const onAir = (it, url) => ({ type: 'audio', live: true, tracks: [{ title: it.title, url }] });
-// Wikipedia and Wikisource share one reader
-const wHost = (site, lg) => `https://${lg || LANG}.${site}.org`, wItem = t => ({ id: t.replace(/ /g, '_'), title: t, sub: '', lg: LANG });
-const wikiSum = s => ({ id: s.titles.canonical, title: s.titles.normalized, sub: s.description || String(s.extract || '').slice(0, 110), lg: LANG });
-const wCat = async (site, cat, n = 50) => (await getJ(`${wHost(site)}/w/api.php?action=query&list=categorymembers&cmtitle=${encodeURIComponent(cat)}&cmlimit=${n}&cmnamespace=0&cmsort=timestamp&cmdir=desc&format=json&origin=*`)).query.categorymembers.map(x => wItem(x.title));
-const wDesc = async (site, items) => { try { const d = await getJ(`${wHost(site)}/w/api.php?action=query&prop=description&titles=${encodeURIComponent(items.slice(0, 50).map(i => i.title).join('|'))}&format=json&origin=*`), m = {}; for (const p of Object.values(d.query.pages || {})) m[p.title] = p.description || ''; for (const i of items) i.sub = m[i.title] || ''; } catch (e) {} return items; };
-const wFind = async (site, q) => (await getJ(`${wHost(site)}/w/api.php?action=opensearch&search=${encodeURIComponent(q)}&limit=20&format=json&origin=*`))[1].map(wItem);
-const wOpen = site => async it => { const h = wHost(site, it.lg); let r; try { r = await fetch(`${h}/api/rest_v1/page/html/${encodeURIComponent(it.id)}`, { credentials: 'omit' }); } catch (e) {} if (!r || !r.ok) throw new Error(tl('That page can\'t be loaded right now.', 'Tej strony nie da się teraz wczytać.'));
-  return { type: 'article', node: cleanWiki(await r.text(), it.title), href: `${h}/wiki/${encodeURIComponent(it.id)}` }; };
-let wlAll = null;
 const SRC = [
   { id: 'films', kind: 'watch', name: tl('Classic films', 'Klasyka kina'), lang: 'en', lic: tl('marked public domain at the Internet Archive', 'oznaczone jako domena publiczna w Internet Archive'), link: 'https://archive.org/details/feature_films',
     about: tl('Whole films from the 1910s to the 1950s: film noir, Keaton, Chaplin, Fritz Lang. The list follows what people watch this week.', 'Całe filmy z lat 1910–1959: film noir, Keaton, Chaplin, Fritz Lang. Lista pokazuje to, co ludzie oglądają w tym tygodniu.'),
@@ -4652,64 +4637,20 @@ const SRC = [
     list: async q => (await getJ(`https://all.api.radio-browser.info/json/stations/search?${q[0] === '~' ? q.slice(1) : 'name=' + encodeURIComponent(q)}&limit=80&hidebroken=true&is_https=true&order=clickcount&reverse=true`)).filter(s => !s.hls && /^https:\/\//.test(s.url_resolved || ''))
       .map(s => ({ id: s.stationuuid, title: String(s.name || '').trim().slice(0, 70) || '?', sub: [s.country, String(s.tags || '').split(',').filter(Boolean).slice(0, 3).join(', '), `${s.codec || ''} ${s.bitrate || ''}`.trim()].filter(Boolean).join(' · ').slice(0, 140), url: s.url_resolved })),
     open: async it => { if (!/^https:\/\//.test(it.url || '')) throw noFile(); return onAir(it, it.url); } },
-  { id: 'wl', kind: 'listen', name: 'Wolne Lektury', lang: 'pl', lic: tl('public domain and free licences', 'domena publiczna i wolne licencje'), link: 'https://wolnelektury.pl',
-    about: tl('Polish and world literature read aloud, from the Wolne Lektury library run by a foundation.', 'Literatura polska i światowa czytana na głos, z biblioteki Wolne Lektury prowadzonej przez fundację.'),
-    topics: [['52 książki na rok', '~c:52-wolne-ksiazki'], ['fantastyka', '~c:fantastyka'], ['kryminał', '~c:Kryminal-sensacja'], ['przygodowe', '~c:literatura-przygodowa-2'], ['z dreszczykiem', '~c:literatura-z-dreszczykiem'], ['nobliści', '~c:biblioteczka-noblistow'], ['powieści', '~powieść'], ['opowiadania', '~opowiadanie'], ['baśnie', '~baśń'], ['poezja', '~wiersz']],
-    list: async q => { if (!wlAll) wlAll = await getJ('https://wolnelektury.pl/api/audiobooks/?format=json', 30000); let set;
-      if (q.startsWith('~c:')) { const c = await getJ(`https://wolnelektury.pl/api/collections/${encodeURIComponent(q.slice(3))}/?format=json`), want = new Set((c.books || []).map(b => b.slug || (String(b.href || b.url || '').match(/(?:books|lektura)\/([^/]+)/) || [])[1])); set = wlAll.filter(b => want.has(b.slug)); }
-      else { const g = q[0] === '~' ? q.slice(1) : '', w = g ? '' : q.toLowerCase(); set = wlAll.filter(b => g ? String(b.genre || '').toLowerCase().includes(g) : `${b.title} ${b.author}`.toLowerCase().includes(w)); }
-      return set.slice(0, 120).map(b => ({ id: b.slug, title: b.title, sub: [b.author, b.epoch].filter(Boolean).join(' · '), href: b.href })); },
-    open: async it => { const b = await getJ(String(it.href).replace(/\/?$/, '/') + '?format=json'), tr = (b.media || []).filter(m => m.type === 'mp3').map(m => ({ title: String(m.name || '').replace(/^(\d+)\. .*?, .*?, /, '$1. '), url: https(m.url) })); if (!tr.length) throw noFile(); return { type: 'audio', tracks: tr }; } },
-  { id: 'lv', kind: 'listen', name: 'LibriVox', lang: 'en', lic: tl('public domain', 'domena publiczna'), link: 'https://librivox.org',
-    about: tl('Classic books read aloud by volunteers: novels, philosophy, science, history. New recordings arrive every week.', 'Klasyka czytana na głos przez wolontariuszy: powieści, filozofia, nauka, historia. Nowe nagrania przybywają co tydzień.'),
-    topics: [[tl('loved this week', 'lubiane w tym tygodniu'), '~best'], [tl('new', 'nowe'), '~new'], [tl('all-time favourites', 'ulubione wszech czasów'), ''], [tl('philosophy', 'filozofia'), '~subject:(philosophy)'], [tl('science', 'nauka'), '~subject:(science)'], [tl('history', 'historia'), '~subject:(history)'], [tl('adventure', 'przygoda'), '~subject:(adventure)'], [tl('short stories', 'opowiadania'), '~subject:("short stories")']],
-    list: q => iaWith('collection:librivoxaudio AND mediatype:audio AND language:(eng OR English)', q),
-    open: async it => { const tr = await iaFiles(it.id, /^64Kbps MP3$/i, /^VBR MP3$/i); if (!tr.length) throw noFile(); return { type: 'audio', tracks: tr }; } },
-  { id: 'wiki', kind: 'read', name: 'Wikipedia', lang: 'app', lic: 'CC BY-SA', link: wHost('wikipedia'),
-    about: tl('The free encyclopedia in large type that scrolls by itself. The lists hold only its best articles and what people read today.', 'Wolna encyklopedia dużą czcionką, która przewija się sama. Na listach są tylko najlepsze artykuły i to, co ludzie dziś czytają.'),
-    topics: PL ? [['nowe na medal', '~feat'], ['najczęściej czytane', '~mr']] : [['featured today', '~tfa'], ['newly featured', '~feat'], ['on this day', '~otd'], ['most read', '~mr']],
-    list: async q => { const h = wHost('wikipedia');
-      if (q === '~feat') return wDesc('wikipedia', await wCat('wikipedia', PL ? 'Kategoria:Artykuły na Medal' : 'Category:Featured articles'));
-      if (q[0] === '~') { const d = new Date(Date.now() - 864e5), f = await getJ(`${h}/api/rest_v1/feed/featured/${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${String(d.getUTCDate()).padStart(2, '0')}`, 30000);
-        return q === '~tfa' ? (f.tfa ? [wikiSum(f.tfa)] : []) : q === '~otd' ? (f.onthisday || []).filter(e => e.pages && e.pages[0]).map(e => ({ ...wikiSum(e.pages[0]), sub: `${e.year}: ${e.text}`.slice(0, 130) })) : ((f.mostread || {}).articles || []).filter(a => a.titles && !a.titles.canonical.includes(':') && a.type === 'standard').slice(0, 40).map(wikiSum); }
-      return wFind('wikipedia', q); },
-    open: wOpen('wikipedia') },
-  { id: 'ws', kind: 'read', name: tl('Wikisource', 'Wikiźródła'), lang: 'app', lic: tl('public domain and free licences', 'domena publiczna i wolne licencje'), link: wHost('wikisource'),
-    about: tl('Whole books and stories from the free library, in the same large type. Featured texts have been proofread twice.', 'Całe książki i opowiadania z wolnej biblioteki, tą samą dużą czcionką. Lista zaczyna się od ostatnio dodanych.'),
-    topics: PL ? [['powieści', '~cat:Powieści'], ['nowele', '~cat:Nowele'], ['opowiadania', '~cat:Opowiadania'], ['baśnie', '~cat:Baśnie']] : [['featured texts', '~feat'], ['novels', '~cat:Novels'], ['short stories', '~cat:Short stories'], ['essays', '~cat:Essays']],
-    list: q => q === '~feat' ? wCat('wikisource', 'Category:Featured texts', 200) : q.startsWith('~cat:') ? wCat('wikisource', (PL ? 'Kategoria:' : 'Category:') + q.slice(5), 200).then(l => l.filter(i => !i.title.includes('/')).slice(0, 80)) : wFind('wikisource', q),
-    open: wOpen('wikisource') },
+  { id: 'globe', kind: 'listen', name: tl('Radio globe', 'Globus radiowy'), lang: 'app', ads: true, frame: true, lic: tl('the Radiocast site, shown inside cyqo', 'strona Radiocast, pokazana w cyqo'), link: 'https://radiocast.co',
+    about: tl('Turn the globe and tune in to any dot on it. This is the Radiocast site inside cyqo: it counts its visits, and stations may play adverts.', 'Obróć globus i włącz dowolny punkt. To strona Radiocast wewnątrz cyqo: liczy swoje odwiedziny, a stacje mogą nadawać reklamy.'),
+    topics: [], noSearch: true, list: async () => [],
+    // the page gets no way to move this tab somewhere else: scripts and its own storage, nothing more
+    open: async () => { const f = document.createElement('iframe'); f.className = 'mframe'; f.src = 'https://radiocast.co/'; f.title = 'Radiocast'; f.allow = 'autoplay'; f.referrerPolicy = 'no-referrer'; f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-forms'); return { type: 'frame', node: f, href: 'https://radiocast.co' }; } },
 ];
-// Wiki HTML is copied node by node into fresh elements: only plain text tags, links and Wikimedia images survive, never a script, a style or a handler
-const WTAG = new Set('P H2 H3 H4 H5 UL OL LI A B I EM STRONG SPAN DIV SECTION FIGURE FIGCAPTION IMG TABLE THEAD TBODY TR TD TH CAPTION BLOCKQUOTE SUP SUB BR DL DT DD CODE PRE SMALL ABBR CITE Q'.split(' '));
-const WDROP = 'script,style,link,meta,base,noscript,iframe,object,embed,form,input,button,select,textarea,audio,video,svg,math,.mw-editsection,.navbox,.metadata,.ambox,.infobox,.sidebar,.hatnote,.noprint,.reflist,.references,.mw-references-wrap,sup.mw-ref,sup.reference,.mw-empty-elt,.navigation-not-searchable,.gallery,.sistersitebox,.portalbox,.authority-control,.ws-noexport,.pagenum,.ws-pagenum,.licenseContainer';
-function cleanWiki(text, title) {
-  const doc = new DOMParser().parseFromString(text, 'text/html'), inner = hr => hr.startsWith('./') && !hr.slice(2).split('#')[0].includes(':') && hr.length > 2 && hr[2] !== '#', page = hr => { let t = hr.slice(2).split('#')[0]; try { t = decodeURIComponent(t); } catch (e) {} return t; };
-  // a chapter of a book says which chapter follows; keep that one link before the page header is thrown away
-  const fw = doc.querySelector('.wst-header-forward-link a[href], .wst-header-forward a[href]'), nx = fw && inner(fw.getAttribute('href')) ? page(fw.getAttribute('href')) : '';
-  doc.querySelectorAll(WDROP).forEach(n => n.remove());
-  const copy = (src, dst) => { for (const n of src.childNodes) {
-    if (n.nodeType === 3) { dst.appendChild(document.createTextNode(n.data)); continue; } if (n.nodeType !== 1) continue;
-    if (!WTAG.has(n.tagName)) { copy(n, dst); continue; }
-    const el = document.createElement(n.tagName === 'SECTION' ? 'div' : n.tagName);
-    if (n.tagName === 'A') { const hr = n.getAttribute('href') || '';
-      if (inner(hr)) { el.dataset.wiki = page(hr); el.href = '#'; }
-      else if (/^https?:\/\//.test(hr)) { el.href = hr; el.target = '_blank'; el.rel = 'noopener'; } else { copy(n, dst); continue; } }
-    if (n.tagName === 'IMG') { const s = n.getAttribute('src') || '', u = s.startsWith('//') ? 'https:' + s : s; if (!/^https:\/\/([a-z]+\.)?wikimedia\.org\//.test(u)) continue; el.src = u; el.alt = n.getAttribute('alt') || ''; el.loading = 'lazy'; }
-    if (n.tagName === 'TD' || n.tagName === 'TH') for (const a of ['colspan', 'rowspan']) { const k = parseInt(n.getAttribute(a)); if (k > 1 && k < 50) el.setAttribute(a, k); }
-    copy(n, el); dst.appendChild(el); } };
-  const out = document.createElement('article'); out.className = 'mread'; const h1 = document.createElement('h1'); h1.textContent = title; out.appendChild(h1); copy(doc.body, out);
-  if (nx) { const p = document.createElement('p'), a = document.createElement('a'); p.className = 'mnext'; a.href = '#'; a.dataset.wiki = nx; a.textContent = `${tl('next:', 'dalej:')} ${nx.replace(/_/g, ' ').split('/').pop()} →`; p.appendChild(a); out.appendChild(p); }
-  return out;
-}
-const M = { kind: store.get('mkind', 'watch'), view: 'sources', src: null, q: '', items: null, play: null, tr: 0, busy: null, err: '', token: 0, favList: [], size: store.get('readSize', 1.375), scroll: store.get('readScroll', 'off') };
+const M = { kind: ['watch', 'listen', 'favs'].find(k => k === store.get('mkind', 'watch')) || 'watch', view: 'sources', src: null, q: '', items: null, play: null, tr: 0, busy: null, err: '', token: 0, favList: [] };
 const mSrc = id => SRC.find(s => s.id === id);
 const mKeep = t => { const p = M.play; store.set('media', p ? { src: p.src.id, it: p.it, tr: M.tr, t: p.live ? 0 : Math.floor(t || 0) } : null); };
 // favourites live in the settings, so they travel with them: this browser, the data folder, the backup file
 const favs = () => Array.isArray(S.favs) ? S.favs : (S.favs = []), favAt = (src, it) => favs().findIndex(f => f && f.src === src.id && f.it && f.it.id === it.id), isFav = (src, it) => favAt(src, it) >= 0;
 function favToggle(src, it) { const k = favAt(src, it); if (k >= 0) favs().splice(k, 1); else { const { now, ...keep } = it; favs().unshift({ src: src.id, it: keep }); if (favs().length > 300) favs().length = 300; } saveS(); return k < 0; }
 function mLoad(at) {
-  const p = M.play, v = $('#mVid'), a = $('#mAudio'); v.pause(); a.pause(); $('#mStage').hidden = true; $('#mAud').hidden = true; if (!p || p.type === 'article') { v.removeAttribute('src'); a.removeAttribute('src'); mKeep(0); return; }
+  const p = M.play, v = $('#mVid'), a = $('#mAudio'); v.pause(); a.pause(); $('#mStage').hidden = true; $('#mAud').hidden = true; if (!p || p.type === 'frame') { v.removeAttribute('src'); a.removeAttribute('src'); mKeep(0); return; }
   const el = p.type === 'video' ? v : a, t = p.tracks[M.tr]; (p.type === 'video' ? a : v).removeAttribute('src'); el.src = t.url;
   if (at > 1 && !p.live) el.addEventListener('loadedmetadata', () => { try { el.currentTime = at; } catch (e) {} }, { once: true });
   el.play().catch(() => {}); mKeep(at);
@@ -4724,18 +4665,16 @@ async function mOpen(src, it, tr = 0, at = 0) { const tk = ++M.token; M.err = ''
   try { const p = await src.open(it); if (tk !== M.token) return; M.play = { ...p, src, it }; M.src = src; if (M.kind !== 'favs') M.kind = src.kind; M.tr = Math.max(0, Math.min(tr, (p.tracks || [0]).length - 1)); M.view = 'now'; M.busy = null; mLoad(at); $('#mBody').scrollTop = 0; }
   catch (e) { if (tk !== M.token) return; M.busy = null; M.err = e.message; } mRender(); }
 function mRender() {
-  const bar = $('#mBar'), body = $('#mBody'), p = M.play, now = M.view === 'now' && p, kinds = [['watch', tl('watch', 'oglądaj')], ['listen', tl('listen', 'słuchaj')], ['read', tl('read', 'czytaj')], ['favs', tl('favourites', 'ulubione')]];
+  const bar = $('#mBar'), body = $('#mBody'), p = M.play, now = M.view === 'now' && p, kinds = [['watch', tl('watch', 'oglądaj')], ['listen', tl('listen', 'słuchaj')], ['favs', tl('favourites', 'ulubione')]];
   const star = (key, on) => `<button class="mstar" data-fav="${key}" aria-pressed="${on}" aria-label="${on ? tl('Remove from favourites', 'Usuń z ulubionych') : tl('Add to favourites', 'Dodaj do ulubionych')}">${on ? '★' : '☆'}</button>`;
   const row = (attr, title, sub, tag, on, st) => `<div class="mrow${on ? ' on' : ''}"><button class="mmain" ${attr}><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${tag ? `<span class="tg">${esc(tag)}</span>` : ''}</button>${st || ''}</div>`;
   const nowRow = () => p ? row('data-now="1"', p.it.title, `${tl('open now', 'otwarte teraz')} · ${p.src.name}`, tl('NOW', 'TERAZ'), true) : '';
   bar.innerHTML = (now ? '' : `<div class="seg" role="group" aria-label="${tl('Kind of media', 'Rodzaj mediów')}">${kinds.map(([k, l]) => `<button data-k="${k}" class="${k === M.kind && M.view !== 'now' ? 'on' : ''}" aria-pressed="${k === M.kind && M.view !== 'now'}">${l}</button>`).join('')}</div>`)
-    + (M.view !== 'sources' ? `<button class="btn sm ghost" id="mBack">${!now ? tl('all sources', 'wszystkie źródła') : M.items ? tl('back to the list', 'wróć do listy') : M.kind === 'favs' ? tl('back to favourites', 'wróć do ulubionych') : tl('all sources', 'wszystkie źródła')}</button><span class="ttl">${esc(now ? p.it.title : M.src.name)}</span>${now ? star('now', isFav(p.src, p.it)) : ''}` : '')
-    + (now && p.type === 'article' ? `<span class="lg">${tl('type', 'czcionka')}</span><div class="seg"><button data-rs="-1" aria-label="${tl('Smaller type', 'Mniejsza czcionka')}">A−</button><button data-rs="1" aria-label="${tl('Larger type', 'Większa czcionka')}">A+</button></div><span class="lg">${tl('scroll', 'przewijanie')}</span><div class="seg">${[['off', tl('off', 'wył.')], ['slow', tl('slow', 'wolno')], ['fast', tl('fast', 'szybko')]].map(([k, l]) => `<button data-sc="${k}" class="${M.scroll === k ? 'on' : ''}" aria-pressed="${M.scroll === k}">${l}</button>`).join('')}</div>` : '');
+    + (M.view !== 'sources' ? `<button class="btn sm ghost" id="mBack">${!now ? tl('all sources', 'wszystkie źródła') : M.items ? tl('back to the list', 'wróć do listy') : M.kind === 'favs' ? tl('back to favourites', 'wróć do ulubionych') : tl('all sources', 'wszystkie źródła')}</button><span class="ttl">${esc(now ? p.it.title : M.src.name)}</span>${now ? star('now', isFav(p.src, p.it)) : ''}` : '');
   $('#mStage').hidden = !(now && p.type === 'video'); $('#mAud').hidden = !(now && p.type === 'audio'); if (now && p.type === 'audio') $('#mAudT').textContent = p.it.title + (p.live ? ` · ${tl('live', 'na żywo')}` : '');
-  body.style.setProperty('--rs', M.size + 'rem');
   const err = M.err ? `<p class="mnote err" role="alert">${esc(M.err)}</p>` : '';
   if (now) {
-    if (p.type === 'article') { if (body.firstChild !== p.node) { body.textContent = ''; body.appendChild(p.node); } }
+    if (p.type === 'frame') { if (body.firstChild !== p.node) { body.textContent = ''; body.appendChild(p.node); } }
     else body.innerHTML = err + (p.tracks.length > 1 ? p.tracks.map((t, i) => row(`data-tr="${i}"`, t.title, '', i === M.tr ? tl('NOW', 'TERAZ') : '', i === M.tr)).join('') : p.live ? `<p class="mnote">${esc(p.it.sub || '')}</p>` : '');
     $('#mCredit').innerHTML = `${tl('Source:', 'Źródło:')} ${p.href || p.src.link ? `<a href="${esc(p.href || p.src.link)}" target="_blank" rel="noopener">${esc(p.src.name)}</a>` : esc(p.src.name)} · ${esc(p.src.lic)}`;
   } else if (M.view === 'list') {
@@ -4746,37 +4685,29 @@ function mRender() {
     const fl = M.favList = favs().filter(f => f && f.it && mSrc(f.src)), kt = Object.fromEntries(kinds);
     body.innerHTML = err + nowRow() + (fl.length ? fl.map((f, i) => { const s = mSrc(f.src); return row(`data-fo="${i}"${M.busy ? ' disabled' : ''}`, f.it.title, [s.name, f.it.sub].filter(Boolean).join(' · '), M.busy === f.it.id ? '…' : kt[s.kind].toUpperCase(), false, star('f' + i, true)); }).join('')
         + `<p class="mnote">${tl('Favourites are saved with your settings: in this browser, in the data folder and in the backup file.', 'Ulubione zapisują się razem z ustawieniami: w tej przeglądarce, w folderze danych i w pliku kopii zapasowej.')}</p>`
-      : `<p class="mnote">${tl('Nothing here yet. Press ☆ next to a film, a station, a book or an article, and it stays here.', 'Jeszcze nic tu nie ma. Naciśnij ☆ przy filmie, stacji, książce albo artykule, a zostanie tutaj.')}</p>`);
+      : `<p class="mnote">${tl('Nothing here yet. Press ☆ next to a film, a talk or a station, and it stays here.', 'Jeszcze nic tu nie ma. Naciśnij ☆ przy filmie, wykładzie albo stacji, a zostanie tutaj.')}</p>`);
     $('#mCredit').innerHTML = '';
   } else {
     const saved = store.get('media', null), ss = saved && mSrc(saved.src), list = SRC.filter(s => s.kind === M.kind).sort((a, b) => (a.lang === 'app' || a.lang === LANG ? 0 : 1) - (b.lang === 'app' || b.lang === LANG ? 0 : 1));
     body.innerHTML = err + (p ? nowRow() : ss ? row(`data-cont="1"${M.busy ? ' disabled' : ''}`, saved.it.title, `${tl('continue where you stopped', 'kontynuuj od miejsca, w którym przerwano')} · ${ss.name}`, M.busy ? '…' : '') : '')
       + list.map(s => row(`data-src="${s.id}"`, s.name, s.about, s.lang !== 'app' && s.lang !== LANG ? s.lang.toUpperCase() : '')).join('')
-      + (M.kind === 'listen' ? `<div class="mrow"><a class="mmain" href="https://radio.garden" target="_blank" rel="noopener"><b>Radio Garden</b><small>${tl('Opens in a new tab: the site does not let other pages show it. It has adverts.', 'Otwiera się w nowej karcie: ta strona nie pozwala pokazywać się na innych. Ma reklamy.')}</small><span class="tg">↗</span></a></div>` : '')
-      + `<p class="mnote">${tl('Everything here is free, and nothing has adverts except world radio, where many stations do. Each thing loads from the site named on its line, and only when you pick it. cyqo sends those sites nothing about you or your ride.', 'Wszystko tutaj jest darmowe i bez reklam, poza radiem z całego świata, gdzie wiele stacji je nadaje. Każda rzecz wczytuje się ze strony podanej w jej wierszu i dopiero wtedy, gdy ją wybierzesz. cyqo nie wysyła tym stronom nic o tobie ani o twojej jeździe.')}</p>`;
+      + `<p class="mnote">${tl('Everything here is free, and nothing has adverts except world radio and the radio globe, where many stations do. Each thing loads from the site named on its line, and only when you pick it. cyqo sends those sites nothing about you or your ride.', 'Wszystko tutaj jest darmowe i bez reklam, poza radiem z całego świata i globusem radiowym, gdzie wiele stacji je nadaje. Każda rzecz wczytuje się ze strony podanej w jej wierszu i dopiero wtedy, gdy ją wybierzesz. cyqo nie wysyła tym stronom nic o tobie ani o twojej jeździe.')}</p>`;
     $('#mCredit').innerHTML = '';
   }
 }
 $('#media').addEventListener('click', e => { const b = e.target.closest('button,a'); if (!b || !$('#media').contains(b)) return; const d = b.dataset;
-  if (d.wiki) { e.preventDefault(); const cur = M.play && M.play.type === 'article' ? M.play : null; mOpen(cur ? cur.src : mSrc('wiki'), { id: d.wiki.replace(/ /g, '_'), title: d.wiki.replace(/_/g, ' '), sub: '', lg: cur ? cur.it.lg : LANG }); }
-  else if (d.fav) { const k = d.fav, f = k === 'now' ? M.play && { src: M.play.src, it: M.play.it } : k[0] === 'i' ? M.items && M.items[+k.slice(1)] && { src: M.src, it: M.items[+k.slice(1)] } : M.favList[+k.slice(1)] && { src: mSrc(M.favList[+k.slice(1)].src), it: M.favList[+k.slice(1)].it };
+  if (d.fav) { const k = d.fav, f = k === 'now' ? M.play && { src: M.play.src, it: M.play.it } : k[0] === 'i' ? M.items && M.items[+k.slice(1)] && { src: M.src, it: M.items[+k.slice(1)] } : M.favList[+k.slice(1)] && { src: mSrc(M.favList[+k.slice(1)].src), it: M.favList[+k.slice(1)].it };
     if (f) { const on = favToggle(f.src, f.it); b.setAttribute('aria-pressed', on); b.textContent = on ? '★' : '☆'; b.setAttribute('aria-label', on ? tl('Remove from favourites', 'Usuń z ulubionych') : tl('Add to favourites', 'Dodaj do ulubionych')); } }
   else if (d.k) { M.kind = d.k; store.set('mkind', d.k); M.view = 'sources'; M.err = ''; mRender(); }
   else if (b.id === 'mBack') { M.err = ''; if (M.view === 'now' && M.items) M.view = 'list'; else M.view = 'sources'; mRender(); }
-  else if (d.src) { M.src = mSrc(d.src); mList(M.src.topics.length ? M.src.topics[0][1] : ''); }
+  else if (d.src) { M.src = mSrc(d.src); if (M.src.frame) { M.items = null; mOpen(M.src, { id: M.src.id, title: M.src.name, sub: '' }); } else mList(M.src.topics.length ? M.src.topics[0][1] : ''); }
   else if (d.top != null) mList(d.top);
   else if (d.it != null && M.items[+d.it]) mOpen(M.src, M.items[+d.it]);
   else if (d.fo != null && M.favList[+d.fo]) { const f = M.favList[+d.fo]; M.items = null; mOpen(mSrc(f.src), f.it); }
   else if (d.tr != null) { M.tr = +d.tr; mLoad(0); mRender(); }
   else if (d.now) { M.view = 'now'; M.src = M.play.src; mRender(); }
-  else if (d.cont) { const s = store.get('media', null), src = s && mSrc(s.src); if (src) { M.items = null; mOpen(src, s.it, s.tr || 0, s.t || 0); } }
-  else if (d.rs) { M.size = clamp(Math.round((M.size + d.rs * 0.125) * 1000) / 1000, 1, 2.5); store.set('readSize', M.size); mRender(); }
-  else if (d.sc) { M.scroll = d.sc; store.set('readScroll', d.sc); mRender(); } });
+  else if (d.cont) { const s = store.get('media', null), src = s && mSrc(s.src); if (src) { M.items = null; mOpen(src, s.it, s.tr || 0, s.t || 0); } } });
 $('#media').addEventListener('submit', e => { if (e.target.id !== 'mFind') return; e.preventDefault(); const q = qWords($('#mQ').value); if (q) mList(q); });
-// the reader moves by itself, so both hands can stay on the bars
-{ let last = 0, acc = 0; const step = now => { requestAnimationFrame(step); const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    if (M.scroll === 'off' || M.view !== 'now' || !M.play || M.play.type !== 'article' || S.view !== 'split' || document.hidden || !$('#v-ride').classList.contains('on')) { acc = 0; return; }
-    acc += dt * M.size * (M.scroll === 'fast' ? 26 : 13); if (acc >= 1) { const n = Math.floor(acc); acc -= n; $('#mBody').scrollTop += n; } }; requestAnimationFrame(step); }
 
 /* ================= phone remote: computer side ================= */
 const remote = { on: false, peer: null, conns: new Set(), bc: null, code: null, bcSeen: 0, netErr: false };
