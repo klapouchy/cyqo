@@ -11,6 +11,7 @@ An indoor training app for smart trainers (built for Garmin Tacx) that runs enti
 - Live dashboard plus an optional **Scenic** view of the road ahead.
 - **Phone remote**: press *Phone*, scan the QR code, control the ride from the handlebars.
 - Pause, auto-pause, save for later and resume; every ride saves itself as you go.
+- **Rides** lists every ride. Delete one from its row, or press *select rides* to tick several and delete them together.
 - Post rides to Strava as Virtual Rides, or download `.tcx`. Import routes from Strava, Komoot, Ride with GPS or any `.gpx`.
 - New built-in routes are added to an existing library automatically, once per library version.
 - Optional **data folder** (Chrome or Edge on a computer): rides, imported routes and settings are also written to a folder on your disk as plain files, so they survive a browser crash and can move between computers. See [Your data](#your-data).

@@ -220,6 +220,17 @@ td.l,th.l{text-align:left;white-space:normal}
 tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--face)}
 .scroll{overflow-x:auto;position:relative}
 .rtab{position:relative}
+.rtab .nm{font-weight:500}
+.ridehead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+.fascia.selbar{position:sticky;bottom:var(--s2);z-index:4;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s4)}
+.selbar .seln{margin-right:auto;font-weight:500;font-variant-numeric:tabular-nums}
+.rtab th.pick,.rtab td.pick{width:44px;padding:0}
+.rtab.sel th:nth-child(2),.rtab.sel td:nth-child(2){text-align:left}
+.pick label{display:flex;align-items:center;justify-content:center;width:44px;min-height:44px;cursor:pointer}
+.pick input{width:20px;height:20px;margin:0;accent-color:var(--ink);cursor:pointer}
+.rtab.sel tbody tr{cursor:pointer;user-select:none;-webkit-user-select:none}
+.rtab.sel tbody tr:hover,.rtab.sel tbody tr.on{background:var(--face)}
+.rtab.sel tbody tr.fix{cursor:default;background:none}
 .chip{display:inline-block;width:9px;height:9px;border-radius:1px;margin-right:8px;flex:none}
 .tag{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--mute);white-space:nowrap}
 .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lampOff)}
@@ -462,6 +473,8 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
   .stats>div{padding-inline:var(--s3)}
   .stats dd{font-size:1.0625rem}
   .rtab thead{display:none}.rtab tr{display:grid;grid-template-columns:1fr 1fr;padding:var(--s3) 0;border-bottom:1px solid var(--line)}.rtab td{border:0;padding:2px 4px;text-align:left;white-space:normal}.rtab td.full{grid-column:1/-1}.acts{justify-content:flex-start;margin-top:var(--s2)}
+  .rtab.sel tr{grid-template-columns:44px 1fr 1fr}.rtab.sel td.pick{grid-column:1;grid-row:1/span 5;padding:0}.rtab.sel td.full{grid-column:2/-1}
+  .selbar .seln{flex:1 1 60%;margin:0;white-space:nowrap}.selbar .btn{flex:1 1 auto;order:1;min-height:48px;font-size:.9375rem}.selbar #selOff{flex:none;order:0}
 }
 @media (max-width:1100px){
   .logrow{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
@@ -619,9 +632,16 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
 </section>
 
 <section class="view" id="v-rides">
-  <h1>Your rides</h1>
+  <div class="ridehead"><h1>Your rides</h1><button class="btn sm ghost" id="selOn" hidden>select rides</button></div>
   <p class="muted measure">Every ride saves itself as you go. Paused rides wait here until you resume them. Your fastest finished ride on each route or segment becomes the ghost you race next time.</p>
   <div id="ridesBody"></div>
+  <div class="fascia selbar" id="selBar" hidden>
+    <span class="seln" id="selN" role="status"></span>
+    <button class="btn ghost" id="selAll">select all</button>
+    <button class="btn ghost" id="selDemo" hidden></button>
+    <button class="btn danger" id="selDel" disabled>delete rides</button>
+    <button class="btn" id="selOff">done</button>
+  </div>
 </section>
 
 <section class="view" id="v-detail"><div id="detailBody"></div></section>
@@ -4024,24 +4044,59 @@ function renderResume() {
 function askDelete(id, then) {
   ask('Delete this ride?', '<p class="muted">This removes it from this app only (not from Strava).</p>', [['delete', 'danger', () => { rides = rides.filter(x => x.id !== id); idb.del('rides', id); idb.del('tracks', id); renderRides(); renderRoutes(); then && then(); }], ['cancel']]);
 }
+// select mode: tick several rides, then one delete
+let selMode = false, selLast = null; const sel = new Set(), selectable = h => !(R.id === h.id && R.running && !R.finished);
+function setSel(on) { selMode = on; sel.clear(); selLast = null; renderRides(); const k = $(on ? '#selAll' : '#selOn'); if (!k.hidden) k.focus(); }
+function paintSel() {
+  const can = rides.filter(selectable), n = sel.size, demos = can.filter(h => h.demo);
+  $('#ridesBody').querySelectorAll('[data-pick]').forEach(cb => { const on = sel.has(cb.dataset.pick); cb.checked = on; cb.closest('tr').classList.toggle('on', on); });
+  $('#selN').textContent = `${n} of ${can.length} selected`;
+  $('#selAll').textContent = n && n === can.length ? 'select none' : 'select all';
+  $('#selDemo').hidden = !demos.length || demos.length === can.length; $('#selDemo').textContent = `select ${demos.length} demo ride${demos.length === 1 ? '' : 's'}`;
+  $('#selDel').disabled = !n; $('#selDel').textContent = n ? `delete ${n} ride${n === 1 ? '' : 's'}` : 'delete rides';
+}
+function askDeleteMany(ids) {
+  const gone = new Set(ids), hs = rides.filter(h => gone.has(h.id)), n = hs.length; if (!n) return;
+  const best = {}; for (const h of rides) if (h.status === 'done' && !h.demo && (!best[h.key] || h.time < best[h.key].time)) best[h.key] = h;
+  const pb = hs.filter(h => best[h.key] === h).length, open = hs.filter(h => h.status === 'paused').length, what = `${n} ride${n === 1 ? '' : 's'}`, them = n === 1 ? 'it' : 'them';
+  ask(`Delete ${what}?`, `<p class="muted">${fmtT(hs.reduce((a, h) => a + (h.time || 0), 0))} of riding over ${km(hs.reduce((a, h) => a + (h.dist || 0), 0))} km. This removes ${them} from this app${folder.state === 'on' ? ' and from your data folder' : ''}, not from Strava, and can't be undone.</p>`
+    + (pb ? `<p class="muted">${pb === 1 ? (n === 1 ? 'It is' : 'One is') : pb + ' are'} your best time on ${pb === 1 ? 'its route' : 'their routes'}, so the ghost there changes.</p>` : '')
+    + (open ? `<p class="muted">${open === 1 ? (n === 1 ? 'It is' : 'One is') : open + ' are'} unfinished and can't be resumed afterwards.</p>` : ''),
+    [[`delete ${what}`, 'danger', () => { rides = rides.filter(x => !gone.has(x.id)); for (const id of gone) { idb.del('rides', id); idb.del('tracks', id); } selMode = false; sel.clear(); renderRides(); renderRoutes(); toast(`Deleted ${what}`); }], ['cancel']]);
+}
 function renderRides() {
   const el = $('#ridesBody'); renderResume();
+  for (const id of [...sel]) if (!rides.some(h => h.id === id && selectable(h))) sel.delete(id);
+  if (!rides.length) selMode = false;
+  $('#selOn').hidden = selMode || rides.length < 2; $('#selBar').hidden = !selMode;
   if (!rides.length) { el.innerHTML = '<div class="empty">No rides yet. They save themselves as you ride.</div>'; return; }
   const best = {}; for (const h of rides) if (h.status === 'done' && !h.demo && (!best[h.key] || h.time < best[h.key].time)) best[h.key] = h;
   const pbs = new Set(Object.values(best).map(h => h.id));
   const sorted = rides.slice().sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
-  el.innerHTML = `<table class="rtab"><thead><tr><th>date</th><th class="l">route</th><th>status</th><th>distance</th><th>time</th><th>avg W</th><th>NP</th><th>avg HR</th><th><span class="vh">actions</span></th></tr></thead><tbody>
+  el.innerHTML = `<table class="rtab${selMode ? ' sel' : ''}"><thead><tr>${selMode ? '<th class="pick"><span class="vh">select</span></th>' : ''}<th>date</th><th class="l">route</th><th>status</th><th>distance</th><th>time</th><th>avg W</th><th>NP</th><th>avg HR</th>${selMode ? '' : '<th><span class="vh">actions</span></th>'}</tr></thead><tbody>
   ${sorted.map(h => { const live = R.id === h.id && R.running && !R.finished;
-    return `<tr><td>${dstr(h.startTime || h.updated)}</td><td class="l full"><button class="lnk" data-a="open" data-id="${esc(h.id)}">${esc(h.name)}</button>${pbs.has(h.id) ? '<span class="pb">PB</span>' : ''}${h.demo ? '<span class="pb">DEMO</span>' : ''}<br><span class="muted small">${h.whole ? 'full route' : `km ${km(h.a)}–${km(h.b)}`}</span></td>
+    return `<tr class="${selMode && live ? 'fix' : selMode && sel.has(h.id) ? 'on' : ''}">${selMode ? `<td class="pick">${live ? '' : `<label><input type="checkbox" data-pick="${esc(h.id)}"${sel.has(h.id) ? ' checked' : ''} aria-label="Select ${esc(h.name)}, ${dstr(h.startTime || h.updated)}"></label>`}</td>` : ''}<td>${dstr(h.startTime || h.updated)}</td><td class="l full">${selMode ? `<span class="nm">${esc(h.name)}</span>` : `<button class="lnk" data-a="open" data-id="${esc(h.id)}">${esc(h.name)}</button>`}${pbs.has(h.id) ? '<span class="pb">PB</span>' : ''}${h.demo ? '<span class="pb">DEMO</span>' : ''}<br><span class="muted small">${h.whole ? 'full route' : `km ${km(h.a)}–${km(h.b)}`}</span></td>
     <td>${live ? '<span class="tag live">on the bike</span>' : h.status === 'paused' ? '<span class="tag">paused</span>' : h.status === 'stopped' ? '<span class="tag">ended early</span>' : '<span class="tag ok">finished</span>'}</td>
     <td>${km(h.dist)} km</td><td>${fmtT(h.time)}</td><td>${Math.round(h.avgP || 0)} W</td><td>${Math.round(h.np || 0)} W</td><td>${h.avgHr ? Math.round(h.avgHr) : '—'}</td>
-    <td class="full"><div class="acts">${h.status === 'paused' && !live ? `<button class="btn sm" data-a="resume" data-id="${esc(h.id)}">resume</button>` : ''}
+    ${selMode ? '' : `<td class="full"><div class="acts">${h.status === 'paused' && !live ? `<button class="btn sm" data-a="resume" data-id="${esc(h.id)}">resume</button>` : ''}
       ${h.status !== 'paused' && h.n !== 0 && !h.demo ? `<button class="btn sm" data-a="strava" data-id="${esc(h.id)}">${h.stravaId ? 'view on Strava' : 'post to Strava'}</button>` : ''}
       ${h.status !== 'paused' && h.n !== 0 ? `<button class="btn sm ghost" data-a="tcx" data-id="${esc(h.id)}" aria-label="Download .tcx">.tcx</button>` : ''}
-      ${live ? '' : `<button class="btn sm ghost danger" data-a="del" data-id="${esc(h.id)}" aria-label="Delete ride">delete</button>`}</div></td></tr>`; }).join('')}</tbody></table>`;
+      ${live ? '' : `<button class="btn sm ghost danger" data-a="del" data-id="${esc(h.id)}" aria-label="Delete ride">delete</button>`}</div></td>`}</tr>`; }).join('')}</tbody></table>`;
+  if (selMode) { const ids = sorted.filter(selectable).map(h => h.id);
+    const pick = (id, on, range) => { const a = ids.indexOf(selLast), b = ids.indexOf(id); if (range && a >= 0 && b >= 0 && a !== b) for (let i = Math.min(a, b); i <= Math.max(a, b); i++) on ? sel.add(ids[i]) : sel.delete(ids[i]); else on ? sel.add(id) : sel.delete(id); selLast = id; paintSel(); };
+    el.querySelectorAll('[data-pick]').forEach(cb => { const id = cb.dataset.pick;
+      cb.onclick = e => { e.stopPropagation(); pick(id, cb.checked, e.shiftKey); };
+      cb.closest('tr').onclick = e => { if (!e.target.closest('label')) pick(id, !sel.has(id), e.shiftKey); }; });
+    paintSel(); }
   el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const id = b.dataset.id, a = b.dataset.a;
     if (a === 'open') openDetail(id); else if (a === 'resume') resumeRide(id); else if (a === 'strava') postStrava(id); else if (a === 'tcx') downloadTCX(id); else askDelete(id); });
 }
+
+$('#selOn').onclick = () => setSel(true); $('#selOff').onclick = () => setSel(false);
+$('#selAll').onclick = () => { const can = rides.filter(selectable); if (sel.size === can.length) sel.clear(); else can.forEach(h => sel.add(h.id)); paintSel(); };
+$('#selDemo').onclick = () => { rides.filter(h => h.demo && selectable(h)).forEach(h => sel.add(h.id)); paintSel(); };
+$('#selDel').onclick = () => askDeleteMany([...sel]);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && selMode && $('#v-rides').classList.contains('on') && !$('#dlg').open) setSel(false); });
 
 /* ================= finish screen and ride detail ================= */
 let detailId = null, detailFresh = false, drawTrace = () => {};
@@ -4122,6 +4177,7 @@ function show(v) {
   const nv = v === 'detail' ? 'rides' : v === 'route' ? 'routes' : v, was = $('.view.on');
   $$('nav button').forEach(b => { const on = b.dataset.view === nv; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  if (v !== 'rides' && selMode) { selMode = false; sel.clear(); }
   if (was && was.id !== 'v-' + v) window.scrollTo(0, 0);
   document.title = v === 'routes' ? 'cyqo' : `cyqo · ${v === 'detail' ? 'ride' : v}`;
   syncChrome();
