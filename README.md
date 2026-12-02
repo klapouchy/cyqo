@@ -6,6 +6,11 @@ An indoor training app for smart trainers (built for Garmin Tacx) that runs enti
 
 ## What it does
 
+- **First open:** asks your weight and whether you know your FTP. If you don't, it estimates one from how much you ride and suggests the 20-minute FTP test as your first ride. The test result replaces the estimate. Settings can change both numbers at any time.
+- **Your data, said plainly:** the Rides tab and every ride summary say where rides are saved (this browser, your data folder, Strava), and warn when a ride exists only in the browser. Rides you posted to Strava can be loaded back with *get my rides back*.
+
+- In **English and Polish**. The app picks the language from your browser; change it in **Settings → App → language**.
+
 - Rides GPX routes on your trainer over Bluetooth (FTMS, with Tacx FE-C fallback): **Sim** mode sends the road's gradient, **ERG** mode holds target watts.
 - Builds a pacing plan from your FTP: targets for every climb, a flat target, and a ghost to race.
 - Live dashboard plus an optional **Scenic** view of the road ahead.
@@ -60,9 +65,25 @@ cyqo-data/
 
 Safari, Firefox and phone browsers have no folder access; use the backup file there.
 
+### Rides back from Strava
+
+When Strava is connected, **get my rides back** (Settings → Strava, or the empty Rides tab) loads every ride that cyqo posted and that is missing here: its numbers and its second-by-second recording. It matches each ride to its route by the name it was posted under. It loads up to 40 rides at a time because Strava limits requests; press again 15 minutes later for more. Rides never posted to Strava, imported routes and settings are not on Strava: the data folder or the backup file covers those.
+
 ### Backup file
 
 `download backup` saves everything in one file and `restore from backup` reads it in another browser.
+
+## Languages
+
+English and Polish. On first open the app takes the first English or Polish entry in the browser's language list, and falls back to English. The choice in Settings is stored with the other settings.
+
+In `index.html` every piece of text carries both languages side by side:
+
+- Text in the markup is English, with Polish in a `data-pl` attribute (`data-pl-t` for the first text node of an element that has children, `data-pl-<attribute>` for attributes such as `aria-label`).
+- Text built in JavaScript is written as `tl('English', 'Polski')`. `plur(n, …)` picks the plural form.
+- Built-in routes and workouts keep their English name as their identity. Their Polish name (`pn`) and both descriptions (`d`, `pd`) are looked up by that name, so a library made in one language shows correctly in the other.
+
+Polish copy is informal, avoids gendered verb forms, and keeps the decimal point as a dot.
 
 ## Licence and credits
 

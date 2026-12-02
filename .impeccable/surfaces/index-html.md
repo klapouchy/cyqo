@@ -95,3 +95,17 @@ Rides, select mode (2026-12-01). Owner's request: "add ability o delete rides"; 
 - A fascia docked to the bottom of the view carries the count, "select all" or "select none", "select N demo rides" when there are demo rides, the red-text delete key that states its count, and "done". Escape or leaving the tab ends the mode.
 - One confirm for the lot. It states the riding time and distance being removed, and says so when a selected ride is a best time, is unfinished, or will also be removed from the data folder.
 - No new tokens. The bar reuses the fascia and the sticky dock of the ride controls; the checkbox is native with ink accent.
+
+Languages (2026-12-02). Owner's request: "add translations into english and polish - simplify the language - automatically guess language".
+
+- Every string exists in English and Polish; the language is guessed from the browser and can be set in Settings, App, language (the page reloads).
+- English copy was simplified: short sentences, one idea each, plain verbs ("Can't connect", "Rides save by themselves"). Headings changed with it: "Rider" is "You and your bike", "Your pacing guide" is "Your power targets", "How the trainer is controlled" is "How cyqo controls the trainer".
+- Polish is informal, with no gendered verb forms. Terms are fixed: jazda, trasa, podjazd, moc, cel, tętno, kadencja, nachylenie, trenażer, rekord, duch, obciążenie.
+- Layout changes made for Polish: on phones the section selector uses 14px type and tighter padding so "ustawienia" fits; the ride stat "climbed" is "w górę"; the heart-rate axis reads "200/min".
+
+First-run setup and data clarity (2026-12-02). Owner's words are quoted in PRODUCT.md.
+
+- Setup is a fascia at the top of Home, shown only to a browser with no saved settings: heading, one sentence, weight field, a yes/no bank for "do you know your FTP?", then either an FTP field or a four-position bank for riding volume, a status sentence with the estimate, the yellow save key and a "skip for now" link. The riding log stays hidden until setup is done.
+- With an estimated FTP the cue line reads "suggested first ride" and names the FTP test, with the reason and the two ways out (ride something else, type the FTP).
+- Saved status uses existing parts: the notice (green lamp when every ride has a second copy, amber with a "keep a second copy" key when one does not), a lamp line under the notes of a ride summary, and a ruled four-row list with lamps in Settings.
+- New keys: "get my rides back" in the Strava section and in the empty Rides state.
