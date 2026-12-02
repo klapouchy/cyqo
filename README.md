@@ -9,12 +9,13 @@ An indoor training app for smart trainers (built for Garmin Tacx) that runs enti
 - **First open:** asks your weight and whether you know your FTP. If you don't, it estimates one from how much you ride and suggests the 20-minute FTP test as your first ride. The test result replaces the estimate. Settings can change both numbers at any time.
 - **Your data, said plainly:** the Rides tab and every ride summary say where rides are saved (this browser, your data folder, Strava), and warn when a ride exists only in the browser. Rides you posted to Strava can be loaded back with *get my rides back*.
 
-- In **English and Polish**. The app picks the language from your browser; change it in **Settings → App → language**.
+- In **English and Polish**. The app picks the language from your browser; change it in **Settings → Preferences → Language**.
 
 - Rides GPX routes on your trainer over Bluetooth (FTMS, with Tacx FE-C fallback): **Sim** mode sends the road's gradient, **ERG** mode holds target watts.
 - Builds a pacing plan from your FTP: targets for every climb, a flat target, and a ghost to race.
-- Three views while riding, switched with **V**: the **dashboard**; **scenic**, where a drone follows the rider down the road, with the route's own bends and gradients, a counter for how long you have held the target, and the result of each climb as you top it; and **media**, with the numbers in a quarter of the screen and something to watch, hear or read in the rest.
-- **Phone remote**: press *Phone*, scan the QR code, control the ride from the handlebars.
+- **Shadow rider:** once you have finished a route, your fastest ride on it rides along as a grey shadow. The scenic view tags it with its distance, and a corner readout says how far ahead or behind it is and what its time was. Switch it off in Settings → Preferences; the comparison then goes back to the plan.
+- Three views while riding, switched with **V**: the **dashboard**; **scenic**, where a drone follows the rider down the road, with the route's own bends and gradients, a counter for how long you have held the target, and the result of each climb as you top it; and **media**, with the numbers in a quarter of the screen and something to watch or hear in the rest.
+- **Phone remote**: press *Phone*, scan the QR code, control the ride from the handlebars. It also carries the media keys: play and pause, previous and next, volume, and your favourites to start with one press.
 - Pause, auto-pause, save for later and resume; every ride saves itself as you go.
 - **Rides** lists every ride. Delete one from its row, or press *select rides* to tick several and delete them together.
 - Post rides to Strava as Virtual Rides, or download `.tcx`. Import routes from Strava, Komoot, Ride with GPS or any `.gpx`.
@@ -39,7 +40,7 @@ The tracks in [`routes/`](routes/) (also embedded in `index.html`) are derived f
 
 ## Your data
 
-Everything (routes, rides, settings, Strava keys) stays in your browser's storage. Nothing is sent to a server. The one exception you choose yourself: the media view loads films, audio and articles from the sites listed under [Media while riding](#media-while-riding).
+Everything (routes, rides, settings, Strava keys) stays in your browser's storage. Nothing is sent to a server. The one exception you choose yourself: the media view loads films and audio from the sites listed under [Media while riding](#media-while-riding).
 
 Browser storage is tied to one browser on one computer, and clearing site data removes it. **Settings → Your data** gives two ways to keep a copy outside the browser:
 
@@ -75,31 +76,30 @@ When Strava is connected, **get my rides back** (Settings → Strava, or the emp
 
 ## Media while riding
 
-The media view offers these sources. All are free and none needs an account. None carries adverts except world radio, which says so on screen. Each was checked to load and play from the app.
+The media view has three tabs: watch, listen, favourites. Everything is free and needs no account. Each source was checked to load and play from the app.
 
-| | Source | What | Language | Licence |
+| | Source | What | Language | Plays in |
 |---|---|---|---|---|
-| watch | Classic films, from the [Internet Archive](https://archive.org/details/feature_films) | film noir and silent films, 1910s to 1950s | English or silent | marked public domain by the archive |
-| watch | [NASA Image and Video Library](https://images.nasa.gov) | this year's films first, then Apollo, Mars, the Earth from orbit | English | public domain |
-| watch | [media.ccc.de](https://media.ccc.de) | talks on technology, science and society | English audio where there is one | mostly CC BY |
-| watch | [MIT OpenCourseWare](https://ocw.mit.edu), from the Internet Archive | whole university courses | English | CC BY-NC-SA |
-| listen | Radio without adverts | 19 live stations: public and listener-funded (FIP, Radio Swiss Jazz and Classic, NTS, KEXP, BR-Klassik, Radio 357, Radio Nowy Świat and others) | various | live broadcast |
-| listen | [SomaFM](https://somafm.com) | about 50 music channels put together by people, paid for by listeners | English | live broadcast |
-| listen | World radio, from [Radio Browser](https://www.radio-browser.info) | any station in the world, by name, country or kind of music. **Many of these play adverts.** | any | station list is public domain |
-| listen | [Wolne Lektury](https://wolnelektury.pl) | literature read aloud, by the library's own collections | Polish | public domain and free licences |
-| listen | [LibriVox](https://librivox.org), from the Internet Archive | classic books read aloud | English | public domain |
-| read | [Wikipedia](https://www.wikipedia.org) | featured articles and what people read today; large type that scrolls by itself | app language | CC BY-SA |
-| read | [Wikisource](https://wikisource.org) | whole books and stories, chapter by chapter | app language | public domain and free licences |
+| watch | [ARTE](https://www.arte.tv) | documentaries of 25 to 90 minutes: the world today, science, history, nature and travel, society, culture | English or Polish, as the app | ARTE's player |
+| watch | [ARTE Concert](https://www.arte.tv/en/arte-concert/) | whole concerts of one to two hours: pop, jazz, classical, electronic, metal, hip-hop, opera | English or Polish | ARTE's player |
+| watch | [Vimeo Staff Picks](https://vimeo.com/channels/staffpicks) | short films picked by the Vimeo staff, most 5 to 15 minutes; a documentary shelf | mostly English | Vimeo's player |
+| watch | Classic films, from the [Internet Archive](https://archive.org/details/feature_films) | film noir and silent films of the 1910s to 1950s, and a shelf of documentaries ("Man with a Movie Camera", "The Internet's Own Boy") | English or silent | cyqo |
+| watch | [NASA Image and Video Library](https://images.nasa.gov) | this year's films, NASA's documentaries, Apollo, Mars, the Earth from orbit | English | cyqo |
+| watch | [media.ccc.de](https://media.ccc.de) | talks on technology, science and society | English audio where there is one | cyqo |
+| listen | Radio without adverts | 20 live stations, public and listener-funded: FIP, BBC World Service, Radio Swiss Jazz and Classic, NTS, KEXP, BR-Klassik, Radio 357, Radio Nowy Świat and others | various | cyqo |
+| listen | [NTS Infinite Mixtapes](https://www.nts.live/infinite-mixtapes) | 16 endless streams by mood: Poolside, Slow Focus, 4 To The Floor, jazz, classical | music | cyqo |
+| listen | [SomaFM](https://somafm.com) | about 50 music channels put together by people, paid for by listeners | English | cyqo |
+| listen | Radio globe: the [Radiocast](https://radiocast.co) site | a globe to turn, with a dot for every station. **Its stations may play adverts, and the site counts its own visits.** | any | Radiocast's page |
 
-**The lists update themselves.** Nothing in them is typed into cyqo except the 19 radio stations. Films, courses and audiobooks open on what people watched or heard this week; NASA on this year's films; SomaFM on the channels with most listeners right now; Wikipedia on today's featured article and the newest featured ones; Wikisource on the most recently featured texts. "New" and "newly added" lists are there too.
+**"Plays in".** Where it says cyqo, the film or stream runs in cyqo's own player: the phone remote can pause it and change the volume, and cyqo remembers where you stopped. ARTE, Vimeo and Radiocast are shown in their own player inside a frame, because that is the only way those sites allow. cyqo lists and stars their films, but their play, pause and volume are in the frame, and they count their own visits. The frame is not allowed to move the cyqo tab elsewhere. ARTE films stay online for some weeks or months and a few are limited to certain countries.
 
-**Favourites.** Press ☆ next to a film, a station, a book or an article and it is kept under **favourites**. Favourites are saved with your settings, so they are also in the data folder and in the backup file.
+**The lists update themselves.** Nothing in them is typed into cyqo except the 20 radio stations. ARTE and Vimeo show their current shelves; films open on what people watched this week; NASA on this year's films; NTS and SomaFM on what is on air now.
 
-**Radio Garden.** It cannot be shown inside cyqo: the site refuses to load inside another page and its station list is closed to other sites. The listen tab has a link that opens it in a new tab.
+**Favourites.** Press ☆ next to a film, a concert or a station and it is kept under **favourites**. Favourites are saved with your settings, so they are also in the data folder and in the backup file, and the phone remote can start one with a single press.
 
-Nothing is requested from any of these sites until you pick one, and cyqo sends them nothing about you or your ride; they do see your network address, as with any web page. Audio keeps playing when you switch to another view, and the app remembers where you stopped. Wikipedia and Wikisource pages are copied into the reader as plain text, links and Wikimedia images only.
+Nothing is requested from any of these sites until you pick one, and cyqo sends them nothing about you or your ride; they do see your network address, as with any web page. Audio keeps playing when you switch to another view.
 
-Left out on purpose: YouTube and most podcast feeds (adverts), TED (sponsor messages), the general film shelves of the Internet Archive (too many uploads that are not public domain), and sites that do not allow loading from another page (Radio Garden, LibriVox's own catalogue, Project Gutenberg, Standard Ebooks, Wolne Lektury book texts).
+Left out on purpose: YouTube and most podcast feeds (adverts), TED (sponsor messages), BBC podcasts (adverts added outside the UK), the general film shelves of the Internet Archive (too many uploads that are not public domain), and sites that do not allow loading from another page (Radio Garden, Library of Congress, National Film Board of Canada, 35mm.online, Ninateka, Project Gutenberg). Offered at first and taken out at the owner's request: audiobooks (LibriVox, Wolne Lektury), a reader for Wikipedia and Wikisource, MIT OpenCourseWare lectures and a plain list of world radio stations.
 
 ## Languages
 

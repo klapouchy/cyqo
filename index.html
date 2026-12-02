@@ -487,6 +487,15 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
 .rm-big{min-height:72px;font-size:1.375rem;width:100%}
 .rm-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}.rm-row .btn{min-height:56px}
 .rm-adj{display:grid;grid-template-columns:76px 1fr 76px;gap:var(--s2);align-items:center;text-align:center}
+.rm-media{display:grid;gap:var(--s2);border-top:1px solid var(--ink);padding-top:var(--s3);margin-top:var(--s2)}
+.rm-media[hidden],.rm-mrow[hidden],.rm-adj[hidden]{display:none}
+.rm-mt b{display:block;font-weight:500;font-size:1.125rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rm-mrow{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:var(--s2)}
+.rm-mrow .btn,.rm-media .rm-adj .btn{min-height:56px}
+.rm-favs{display:grid;gap:var(--s2)}
+.rm-favs .btn{display:grid;justify-content:stretch;justify-items:start;gap:2px;min-height:56px;padding-block:var(--s2);text-align:left}
+.rm-favs .btn b{font-weight:500}.rm-favs .btn small{color:var(--mute);font-size:.8125rem}
+.rm-favs .btn.on{background:var(--face2)}
 .rm-adj span{display:block;font-size:.8125rem;color:var(--mute)}.rm-adj b{font-size:2.25rem;font-weight:500;line-height:1}
 .rm .seg{display:grid;grid-template-columns:1fr 1fr}.rm .seg button{min-height:52px}
 
@@ -4641,6 +4650,7 @@ const STATIONS = [
   ['r357', 'Radio 357', 'Polska · muzyka i rozmowy', 'https://stream.radio357.pl/', 'pl'],
   ['rns', 'Radio Nowy Świat', 'Polska · muzyka i rozmowy', 'https://stream.nowyswiat.online/mp3', 'pl'],
   ['fip', 'FIP', tl('France · a bit of everything, picked by hand', 'Francja · wszystkiego po trochu, dobierane ręcznie'), 'https://icecast.radiofrance.fr/fip-midfi.mp3', 'mix'],
+  ['bbcws', 'BBC World Service', tl('London · news, talk and radio documentaries in English', 'Londyn · wiadomości, rozmowy i reportaże po angielsku'), 'https://stream.live.vc.bbcmedia.co.uk/bbc_world_service', 'talk'],
   ['swissjazz', 'Radio Swiss Jazz', tl('Switzerland · jazz, soul, blues', 'Szwajcaria · jazz, soul, blues'), 'https://stream.srg-ssr.ch/m/rsj/mp3_128', 'jazz'],
   ['swissclassic', 'Radio Swiss Classic', tl('Switzerland · classical', 'Szwajcaria · muzyka klasyczna'), 'https://stream.srg-ssr.ch/m/rsc_de/mp3_128', 'classical'],
   ['nts1', 'NTS 1', tl('London · DJs, every kind of music', 'Londyn · didżeje, każdy rodzaj muzyki'), 'https://stream-relay-geo.ntslive.net/stream', 'mix'],
@@ -4659,15 +4669,36 @@ const STATIONS = [
   ['dublab', 'dublab', tl('Los Angeles · DJs, every kind of music', 'Los Angeles · didżeje, każdy rodzaj muzyki'), 'https://dublab.out.airtime.pro/dublab_a', 'mix'],
 ];
 const onAir = (it, url) => ({ type: 'audio', live: true, tracks: [{ title: it.title, url }] });
+const frameNode = (url, title) => { const f = document.createElement('iframe'); f.className = 'mframe'; f.src = url; f.title = title; f.allow = 'autoplay; fullscreen; encrypted-media'; f.setAttribute('allowfullscreen', ''); f.referrerPolicy = 'no-referrer'; f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-forms allow-presentation'); return f; };
+// ARTE lists its shelves page by page; a page is a subject (documentaries, science, jazz). Whole programmes of ten minutes or more are kept, collections are skipped.
+const arteList = async q => { const d = await getJ(`https://api.arte.tv/api/emac/v4/${LANG}/web/pages/${encodeURIComponent(q.replace('~', ''))}/`, 20000), seen = new Set(), out = [];
+  for (const z of d.zones || []) for (const x of (z.content && z.content.data) || []) { if (!x.kind || x.kind.code !== 'SHOW' || !(x.duration >= 600) || !x.programId || seen.has(x.programId)) continue; seen.add(x.programId);
+    out.push({ id: x.programId, title: [x.title, x.subtitle].filter(Boolean).join(' – '), sub: `${Math.round(x.duration / 60)} min · ${String(x.shortDescription || x.teaserText || z.title || '').replace(/\s+/g, ' ').slice(0, 110)}`, lg: LANG }); }
+  return out; };
+const arteOpen = async it => { const lg = /^[a-z]{2}$/.test(it.lg || '') ? it.lg : LANG; if (!/^[\w-]+$/.test(it.id)) throw noFile(); return { type: 'frame', node: frameNode(`https://www.arte.tv/embeds/${lg}/${it.id}?autoplay=true`, it.title), href: `https://www.arte.tv/${lg}/videos/${it.id}/` }; };
+const DOCS = 'mediatype:movies AND subject:(documentary) AND (licenseurl:*publicdomain* OR licenseurl:*creativecommons*) AND num_reviews:[5 TO 100000] AND avg_rating:[4 TO 5] AND year:[1900 TO 2015] AND NOT title:(fuhrer)';
 const SRC = [
+  { id: 'arte', kind: 'watch', name: 'ARTE', lang: 'app', lic: tl('public broadcaster, shown in its own player', 'nadawca publiczny, we własnym odtwarzaczu'), link: `https://www.arte.tv/${LANG}/`, noSearch: true,
+    about: tl('Documentaries of 25 to 90 minutes: the world today, science, history, nature. No adverts.', 'Filmy dokumentalne od 25 do 90 minut: współczesny świat, nauka, historia, przyroda. Bez reklam.'),
+    topics: [[tl('documentaries now', 'dokumenty teraz'), '~DOR'], [tl('science', 'nauka'), '~SCI'], [tl('history', 'historia'), '~HIS'], [tl('nature and travel', 'przyroda i podróże'), '~DEC'], [tl('society', 'społeczeństwo'), '~ACT'], [tl('culture', 'kultura'), '~CPO']],
+    list: arteList, open: arteOpen },
+  { id: 'artec', kind: 'watch', name: 'ARTE Concert', lang: 'app', lic: tl('public broadcaster, shown in its own player', 'nadawca publiczny, we własnym odtwarzaczu'), link: `https://www.arte.tv/${LANG}/arte-concert/`, noSearch: true,
+    about: tl('Whole concerts of one to two hours: pop, jazz, classical, electronic, opera. No adverts.', 'Całe koncerty, od godziny do dwóch: pop, jazz, klasyka, elektronika, opera. Bez reklam.'),
+    topics: [[tl('on now', 'teraz'), '~ARTE_CONCERT'], ['pop & rock', '~MUA'], ['jazz', '~JAZ'], [tl('classical', 'klasyka'), '~CLA'], [tl('electronic', 'elektronika'), '~MUE'], ['metal', '~MET'], ['hip-hop', '~HIP'], ['opera', '~OPE'], [tl('world', 'muzyka świata'), '~MUD']],
+    list: arteList, open: arteOpen },
+  { id: 'vimeo', kind: 'watch', name: 'Vimeo Staff Picks', lang: 'en', lic: tl('shown in the Vimeo player', 'w odtwarzaczu Vimeo'), link: 'https://vimeo.com/channels/staffpicks', noSearch: true,
+    about: tl('Short films picked by the Vimeo staff: documentary, animation, drama. Most run 5 to 15 minutes. No adverts.', 'Krótkie filmy wybrane przez redakcję Vimeo: dokument, animacja, fabuła. Większość trwa od 5 do 15 minut. Bez reklam.'),
+    topics: [[tl('newest picks', 'najnowsze wybory'), '~staffpicks'], [tl('documentary', 'dokument'), '~documentaryfilm']],
+    list: async q => (await Promise.all([1, 2, 3].map(p => getJ(`https://vimeo.com/api/v2/channel/${encodeURIComponent(q.replace('~', ''))}/videos.json?page=${p}`).catch(() => [])))).flat().filter(v => v && v.id && v.embed_privacy !== 'nowhere').map(v => ({ id: String(v.id), title: String(v.title || ''), sub: `${Math.max(1, Math.round((v.duration || 0) / 60))} min · ${v.user_name || ''}` })),
+    open: async it => { if (!/^\d+$/.test(it.id)) throw noFile(); return { type: 'frame', node: frameNode(`https://player.vimeo.com/video/${it.id}?autoplay=1&dnt=1`, it.title), href: `https://vimeo.com/${it.id}` }; } },
   { id: 'films', kind: 'watch', name: tl('Classic films', 'Klasyka kina'), lang: 'en', lic: tl('marked public domain at the Internet Archive', 'oznaczone jako domena publiczna w Internet Archive'), link: 'https://archive.org/details/feature_films',
     about: tl('Whole films from the 1910s to the 1950s: film noir, Keaton, Chaplin, Fritz Lang. The list follows what people watch this week.', 'Całe filmy z lat 1910–1959: film noir, Keaton, Chaplin, Fritz Lang. Lista pokazuje to, co ludzie oglądają w tym tygodniu.'),
-    topics: [[tl('watched this week', 'oglądane w tym tygodniu'), '~week'], [tl('best rated', 'najlepiej oceniane'), '~top'], ['film noir', '~collection:Film_Noir'], [tl('silent films', 'kino nieme'), '~collection:silent_films'], [tl('newly added', 'nowo dodane'), '~new']],
-    list: q => iaWith(FILMS, q, true),
+    topics: [[tl('watched this week', 'oglądane w tym tygodniu'), '~week'], [tl('documentaries', 'dokumenty'), '~docs'], [tl('best rated', 'najlepiej oceniane'), '~top'], ['film noir', '~collection:Film_Noir'], [tl('silent films', 'kino nieme'), '~collection:silent_films'], [tl('newly added', 'nowo dodane'), '~new']],
+    list: q => q === '~docs' ? iaQ(DOCS, 'week desc', true) : iaWith(FILMS, q, true),
     open: async it => { const tr = await iaFiles(it.id, /^h\.264( IA)?$/i, /^(512Kb MPEG4|MPEG4)$/i); if (!tr.length) throw noFile(); return { type: 'video', tracks: tr.length === 1 ? [{ ...tr[0], title: it.title }] : tr }; } },
   { id: 'nasa', kind: 'watch', name: 'NASA', lang: 'en', lic: tl('public domain', 'domena publiczna'), link: 'https://images.nasa.gov',
     about: tl('Films from the NASA archive: this year\'s missions first, then Apollo, Mars, the Earth from orbit.', 'Filmy z archiwum NASA: najpierw tegoroczne misje, potem Apollo, Mars, Ziemia z orbity.'),
-    topics: [[tl('new', 'nowe'), '~year'], ['Apollo', 'Apollo'], [tl('Earth', 'Ziemia'), 'Earth from space'], ['Mars', 'Mars rover'], ['Webb', 'James Webb Space Telescope'], ['ISS', 'International Space Station'], ['Artemis', 'Artemis']],
+    topics: [[tl('new', 'nowe'), '~year'], [tl('documentaries', 'dokumenty'), 'documentary'], ['Apollo', 'Apollo'], [tl('Earth', 'Ziemia'), 'Earth from space'], ['Mars', 'Mars rover'], ['Webb', 'James Webb Space Telescope'], ['ISS', 'International Space Station'], ['Artemis', 'Artemis']],
     list: async q => { const yr = q === '~year', d = (await getJ(`https://images-api.nasa.gov/search?${yr ? 'year_start=' + new Date(Date.now() - 60 * 864e5).getFullYear() : 'q=' + encodeURIComponent(q[0] === '~' ? q.slice(1) : q)}&media_type=video&page_size=${yr ? 100 : 50}`)).collection.items.map(i => i.data[0]);
       return (yr ? d.filter(x => !/b-?roll|conference|briefing|ceremony|soundbite|interview|resource reel/i.test(x.title) && String(x.date_created) <= new Date().toISOString()).sort((a, b) => String(b.date_created).localeCompare(String(a.date_created))) : d).map(x => ({ id: x.nasa_id, title: x.title, sub: `${String(x.date_created || '').slice(0, yr ? 10 : 4)} · ${String(x.description || '').slice(0, 120)}` })); },
     open: async it => { const fs = (await getJ(`https://images-api.nasa.gov/asset/${encodeURIComponent(it.id)}`)).collection.items.map(x => https(x.href)), f = ['~medium.mp4', '~small.mp4', '~mobile.mp4', '~orig.mp4', '.mp4'].map(s => fs.find(u => u.endsWith(s))).find(Boolean); if (!f) throw noFile(); return { type: 'video', tracks: [{ title: it.title, url: f }] }; } },
@@ -4677,34 +4708,27 @@ const SRC = [
     list: async q => { const rec = q === '~recent', all = (await getJ(rec ? 'https://api.media.ccc.de/public/events/recent' : `https://api.media.ccc.de/public/conferences/${encodeURIComponent(q.replace('~', ''))}`)).events.filter(e => e.length > 600);
       return (rec ? all : all.sort((a, b) => b.view_count - a.view_count)).slice(0, 60).map(e => ({ id: e.guid, title: e.title, sub: `${Math.round(e.length / 60)} min${e.persons && e.persons.length ? ' · ' + e.persons.slice(0, 2).join(', ') : ''}${rec && e.conference_title ? ' · ' + e.conference_title : ''}`, lg: e.original_language })); },
     open: async it => { const rs = (await getJ(`https://api.media.ccc.de/public/events/${encodeURIComponent(it.id)}`)).recordings.filter(r => r.mime_type === 'video/mp4').sort((a, b) => a.width - b.width), r = rs.find(x => x.language === 'eng') || rs.find(x => x.language === it.lg) || rs[0]; if (!r) throw noFile(); return { type: 'video', tracks: [{ title: it.title, url: https(r.recording_url) }] }; } },
-  { id: 'mit', kind: 'watch', name: 'MIT OpenCourseWare', lang: 'en', lic: 'CC BY-NC-SA', link: 'https://ocw.mit.edu',
-    about: tl('Whole university courses, lecture by lecture, kept at the Internet Archive.', 'Całe kursy uniwersyteckie, wykład po wykładzie, przechowywane w Internet Archive.'),
-    topics: [[tl('watched this week', 'oglądane w tym tygodniu'), '~week'], [tl('physics', 'fizyka'), '~title:(physics)'], [tl('mathematics', 'matematyka'), '~title:(calculus OR algebra OR mathematics OR equations)'], [tl('computing', 'informatyka'), '~title:(computer OR algorithms OR programming)'], [tl('biology', 'biologia'), '~title:(biology)'], [tl('economics', 'ekonomia'), '~title:(economics OR finance)']],
-    list: q => iaWith('creator:"MIT OpenCourseWare" AND mediatype:movies', q),
-    open: async it => { const tr = await iaFiles(it.id, /^(h\.264|MPEG4|512Kb MPEG4|h\.264 IA)$/i); if (!tr.length) throw noFile(); return { type: 'video', tracks: tr }; } },
   { id: 'radio', kind: 'listen', name: tl('Radio without adverts', 'Radio bez reklam'), lang: 'app', lic: tl('public and listener-funded stations', 'stacje publiczne i utrzymywane przez słuchaczy'), link: '',
     about: tl('Live stations with no advert breaks: jazz, classical, DJs who pick their own records.', 'Stacje na żywo bez bloków reklamowych: jazz, klasyka, didżeje, którzy sami dobierają płyty.'),
     topics: [[tl('all', 'wszystkie'), ''], ['jazz', '~jazz'], [tl('classical', 'klasyka'), '~classical'], [tl('a bit of everything', 'wszystkiego po trochu'), '~mix'], [tl('in Polish', 'po polsku'), '~pl']],
     list: async q => { const g = q[0] === '~' ? q.slice(1) : '', w = g ? '' : q.toLowerCase(), l = STATIONS.filter(s => g ? s[4] === g : `${s[1]} ${s[2]}`.toLowerCase().includes(w)).map(s => ({ id: s[0], title: s[1], sub: s[2] }));
       return PL ? l : l.sort((a, b) => /^Polska/.test(a.sub) - /^Polska/.test(b.sub)); },
     open: async it => { const s = STATIONS.find(x => x[0] === it.id); if (!s) throw noFile(); return onAir(it, s[3]); } },
+  { id: 'nts', kind: 'listen', name: 'NTS Infinite Mixtapes', lang: 'en', lic: tl('NTS Radio, paid for by listeners', 'NTS Radio, utrzymywane przez słuchaczy'), link: 'https://www.nts.live/infinite-mixtapes', noSearch: true,
+    about: tl('Endless music by mood, picked by NTS: Poolside, Slow Focus, 4 To The Floor, jazz, classical. No talk, no adverts.', 'Muzyka bez końca według nastroju, dobierana przez NTS: Poolside, Slow Focus, 4 To The Floor, jazz, klasyka. Bez gadania, bez reklam.'),
+    topics: [], list: async () => ((await getJ('https://www.nts.live/api/v2/mixtapes')).results || []).filter(m => /^https:\/\/stream-mixtape-geo\.ntslive\.net\//.test(m.audio_stream_endpoint || '')).map(m => ({ id: String(m.mixtape_alias || m.audio_stream_endpoint.split('/').pop()), title: String(m.title || ''), sub: String(m.subtitle || ''), url: m.audio_stream_endpoint })),
+    open: async it => { if (!/^https:\/\/stream-mixtape-geo\.ntslive\.net\//.test(it.url || '')) throw noFile(); return onAir(it, it.url); } },
   { id: 'soma', kind: 'listen', name: 'SomaFM', lang: 'en', lic: tl('paid for by listeners', 'utrzymywane przez słuchaczy'), link: 'https://somafm.com',
     about: tl('Music channels put together by people, not by a formula: ambient, electronic, jazz, indie. Live, no adverts.', 'Kanały muzyczne układane przez ludzi, nie przez algorytm: ambient, elektronika, jazz, indie. Na żywo, bez reklam.'),
     topics: [[tl('most listeners now', 'najwięcej słuchaczy teraz'), ''], ['ambient', '~ambient'], [tl('electronic', 'elektronika'), '~electronic'], ['indie', '~alternative'], [tl('eclectic', 'eklektyczne'), '~eclectic'], ['lounge', '~lounge'], [tl('world', 'muzyka świata'), '~world']],
     list: async q => { const ch = (await getJ('https://somafm.com/channels.json')).channels, g = q[0] === '~' ? q.slice(1) : '', w = g ? '' : q.toLowerCase();
       return ch.filter(c => g ? String(c.genre || '').includes(g) : `${c.title} ${c.description} ${c.genre}`.toLowerCase().includes(w)).sort((a, b) => b.listeners - a.listeners).map(c => ({ id: c.id, title: c.title, sub: String(c.description || ''), now: c.lastPlaying || '' })); },
     open: async it => onAir(it, `https://ice2.somafm.com/${encodeURIComponent(it.id)}-128-mp3`) },
-  { id: 'world', kind: 'listen', name: tl('World radio', 'Radio z całego świata'), lang: 'app', ads: true, lic: tl('station list from Radio Browser, public domain', 'lista stacji z Radio Browser, domena publiczna'), link: 'https://www.radio-browser.info',
-    about: tl('Any station in the world: search by name or pick a kind of music. Many of these play adverts.', 'Dowolna stacja na świecie: szukaj po nazwie albo wybierz rodzaj muzyki. Wiele z nich nadaje reklamy.'),
-    topics: [...(PL ? [['Polska', '~countrycode=PL']] : []), [tl('most played', 'najczęściej słuchane'), '~hidebroken=true'], ['jazz', '~tag=jazz'], [tl('classical', 'klasyka'), '~tag=classical'], ['ambient', '~tag=ambient'], ['rock', '~tag=rock'], [tl('electronic', 'elektronika'), '~tag=electronic'], [tl('news', 'wiadomości'), '~tag=news']],
-    list: async q => (await getJ(`https://all.api.radio-browser.info/json/stations/search?${q[0] === '~' ? q.slice(1) : 'name=' + encodeURIComponent(q)}&limit=80&hidebroken=true&is_https=true&order=clickcount&reverse=true`)).filter(s => !s.hls && /^https:\/\//.test(s.url_resolved || ''))
-      .map(s => ({ id: s.stationuuid, title: String(s.name || '').trim().slice(0, 70) || '?', sub: [s.country, String(s.tags || '').split(',').filter(Boolean).slice(0, 3).join(', '), `${s.codec || ''} ${s.bitrate || ''}`.trim()].filter(Boolean).join(' · ').slice(0, 140), url: s.url_resolved })),
-    open: async it => { if (!/^https:\/\//.test(it.url || '')) throw noFile(); return onAir(it, it.url); } },
   { id: 'globe', kind: 'listen', name: tl('Radio globe', 'Globus radiowy'), lang: 'app', ads: true, frame: true, lic: tl('the Radiocast site, shown inside cyqo', 'strona Radiocast, pokazana w cyqo'), link: 'https://radiocast.co',
     about: tl('Turn the globe and tune in to any dot on it. This is the Radiocast site inside cyqo: it counts its visits, and stations may play adverts.', 'Obróć globus i włącz dowolny punkt. To strona Radiocast wewnątrz cyqo: liczy swoje odwiedziny, a stacje mogą nadawać reklamy.'),
     topics: [], noSearch: true, list: async () => [],
     // the page gets no way to move this tab somewhere else: scripts and its own storage, nothing more
-    open: async () => { const f = document.createElement('iframe'); f.className = 'mframe'; f.src = 'https://radiocast.co/'; f.title = 'Radiocast'; f.allow = 'autoplay'; f.referrerPolicy = 'no-referrer'; f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-forms'); return { type: 'frame', node: f, href: 'https://radiocast.co' }; } },
+    open: async () => ({ type: 'frame', node: frameNode('https://radiocast.co/', 'Radiocast'), href: 'https://radiocast.co' }) },
 ];
 const M = { kind: ['watch', 'listen', 'favs'].find(k => k === store.get('mkind', 'watch')) || 'watch', view: 'sources', src: null, q: '', items: null, play: null, tr: 0, busy: null, err: '', token: 0, favList: [] };
 const mSrc = id => SRC.find(s => s.id === id);
@@ -4718,7 +4742,7 @@ function mLoad(at) {
   if (at > 1 && !p.live) el.addEventListener('loadedmetadata', () => { try { el.currentTime = at; } catch (e) {} }, { once: true });
   el.play().catch(() => {}); mKeep(at);
 }
-for (const id of ['#mVid', '#mAudio']) { const el = $(id); let last = 0;
+for (const id of ['#mVid', '#mAudio']) { const el = $(id); let last = 0; for (const ev of ['play', 'pause', 'volumechange']) el.addEventListener(ev, () => broadcastStatus());
   el.addEventListener('ended', () => { if (M.play && M.play.tracks && M.tr < M.play.tracks.length - 1) { M.tr++; mLoad(0); mRender(); } });
   el.addEventListener('timeupdate', () => { if (Math.abs(el.currentTime - last) >= 5) { last = el.currentTime; mKeep(last); } });
   el.addEventListener('error', () => { if (el.getAttribute('src')) { M.err = M.play && M.play.live ? tl('This station isn\'t answering right now. Try another one.', 'Ta stacja teraz nie odpowiada. Spróbuj innej.') : tl('This file doesn\'t play in this browser. Try another one.', 'Ten plik nie odtwarza się w tej przeglądarce. Spróbuj innego.'); mRender(); } }); }
@@ -4753,8 +4777,7 @@ function mRender() {
   } else {
     const saved = store.get('media', null), ss = saved && mSrc(saved.src), list = SRC.filter(s => s.kind === M.kind).sort((a, b) => (a.lang === 'app' || a.lang === LANG ? 0 : 1) - (b.lang === 'app' || b.lang === LANG ? 0 : 1));
     body.innerHTML = err + (p ? nowRow() : ss ? row(`data-cont="1"${M.busy ? ' disabled' : ''}`, saved.it.title, `${tl('continue where you stopped', 'kontynuuj od miejsca, w którym przerwano')} · ${ss.name}`, M.busy ? '…' : '') : '')
-      + list.map(s => row(`data-src="${s.id}"`, s.name, s.about, s.lang !== 'app' && s.lang !== LANG ? s.lang.toUpperCase() : '')).join('')
-      + `<p class="mnote">${tl('Everything here is free, and nothing has adverts except world radio and the radio globe, where many stations do. Each thing loads from the site named on its line, and only when you pick it. cyqo sends those sites nothing about you or your ride.', 'Wszystko tutaj jest darmowe i bez reklam, poza radiem z całego świata i globusem radiowym, gdzie wiele stacji je nadaje. Każda rzecz wczytuje się ze strony podanej w jej wierszu i dopiero wtedy, gdy ją wybierzesz. cyqo nie wysyła tym stronom nic o tobie ani o twojej jeździe.')}</p>`;
+      + list.map(s => row(`data-src="${s.id}"`, s.name, s.about, s.lang !== 'app' && s.lang !== LANG ? s.lang.toUpperCase() : '')).join('');
     $('#mCredit').innerHTML = '';
   }
 }
@@ -4806,8 +4829,19 @@ function onRemoteMsg(m, reply) {
   if (m.t === 'hello') { reply({ t: 'hi' }); reply(remoteStatus()); return; }
   if (m.t === 'cmd') remoteCmd(m);
 }
+// what the phone needs to show its media keys: the thing that is open, whether it plays, and the favourites it can start
+function mediaStatus() { const p = M.play, fl = favs().filter(f => f && f.it && mSrc(f.src)).slice(0, 8).map(f => ({ k: f.src + '|' + f.it.id, title: f.it.title, sub: mSrc(f.src).name }));
+  if (!p) return { favs: fl }; const el = p.type === 'video' ? $('#mVid') : p.type === 'audio' ? $('#mAudio') : null;
+  return { favs: fl, cur: p.src.id + '|' + p.it.id, title: p.it.title, src: p.src.name, type: p.type, live: !!p.live, playing: el ? !el.paused : null, n: (p.tracks || []).length, tr: M.tr, vol: el ? Math.round((el.muted ? 0 : el.volume) * 100) : null }; }
+function remoteMedia(m) { const c = m.c, p = M.play, el = p && (p.type === 'video' ? $('#mVid') : p.type === 'audio' ? $('#mAudio') : null);
+  if (c === 'mplay') { if (el) { if (el.paused) el.play().catch(() => {}); else el.pause(); } }
+  else if (c === 'mskip') { const k = M.tr + (m.v < 0 ? -1 : 1); if (p && p.tracks && k >= 0 && k < p.tracks.length) { M.tr = k; mLoad(0); mRender(); } }
+  else if (c === 'mvol') { for (const e of [$('#mVid'), $('#mAudio')]) { e.muted = false; e.volume = clamp(Math.round((e.volume + (m.v < 0 ? -0.1 : 0.1)) * 10) / 10, 0, 1); } }
+  else if (c === 'mfav') { const f = favs().find(x => x && x.it && x.src + '|' + x.it.id === m.v), s = f && mSrc(f.src);
+    if (s) { M.items = null; mOpen(s, f.it).then(() => { if (M.play && M.play.type !== 'audio' && S.view !== 'split') { S.view = 'split'; saveS(); syncView(); } broadcastStatus(); }); } }
+  broadcastStatus(); }
 function remoteCmd(m) {
-  const c = m.c;
+  const c = m.c; if (/^m(play|skip|vol|fav)$/.test(c)) return remoteMedia(m);
   if (c === 'go') { if (!R.route) return; if (R.finished) prepareRide(R.route, R.a, R.b); go(); }
   else if (c === 'pause') pause(false);
   else if (c === 'later') { if (R.running && !R.finished) saveForLater(); }
@@ -4820,7 +4854,7 @@ function remoteCmd(m) {
 }
 function remoteStatus() {
   const now = performance.now(), fresh = now - live.lastData < 3000, avg3 = p3.length ? p3.reduce((a, b) => a + b, 0) / p3.length : 0;
-  const base = { t: 'st', mode: S.mode, sl: S.mode === 'sim' ? S.difficulty : S.intensity, view: S.view, trainer: trainer.connected, hr: live.hr || null, cad: fresh && live.cad ? Math.round(live.cad) : null, pow: fresh ? Math.round(avg3) : null };
+  const base = { t: 'st', mode: S.mode, sl: S.mode === 'sim' ? S.difficulty : S.intensity, view: S.view, trainer: trainer.connected, hr: live.hr || null, cad: fresh && live.cad ? Math.round(live.cad) : null, pow: fresh ? Math.round(avg3) : null, media: mediaStatus() };
   if (!R.route) return { ...base, state: 'none' };
   const p = pos(), gi = R.t > 0 ? ghostInfo() : null;
   return { ...base, state: R.finished ? 'finished' : !R.running ? 'ready' : R.paused ? (R.auto ? 'auto' : 'paused') : 'riding', name: lname(R.route.name),
@@ -5022,6 +5056,13 @@ document.body.innerHTML = `<div class="rm">
   <div class="seg" id="rmMode"><button data-m="sim">${tl('sim · gradient', 'sim · nachylenie')}</button><button data-m="erg">${tl('ERG · watts', 'ERG · waty')}</button></div>
   <div class="rm-row"><button class="btn" id="rmLater">${tl('save for later', 'dokończ później')}</button><button class="btn danger" id="rmFin">${tl('finish', 'zakończ')}</button></div>
   <button class="btn ghost" id="rmView">${tl('switch the view on the big screen', 'zmień widok na dużym ekranie')}</button>
+  <div class="rm-media" id="rmMedia" hidden>
+    <div class="rm-mt"><span class="lg" id="rmMSrc"></span><b id="rmMTitle"></b></div>
+    <p class="muted small" id="rmMNote" hidden>${tl('This one has its own controls on the big screen.', 'To ma własne sterowanie na dużym ekranie.')}</p>
+    <div class="rm-mrow" id="rmMKeys"><button class="btn" id="rmPrev">${tl('previous', 'poprzedni')}</button><button class="btn" id="rmPlay">${tl('play', 'odtwarzaj')}</button><button class="btn" id="rmNext">${tl('next', 'następny')}</button></div>
+    <div class="rm-adj" id="rmMVol"><button class="btn" id="rmVolDn" aria-label="${tl('Quieter', 'Ciszej')}">−</button><div><span>${tl('volume', 'głośność')}</span><b id="rmVol">—</b></div><button class="btn" id="rmVolUp" aria-label="${tl('Louder', 'Głośniej')}">+</button></div>
+  </div>
+  <div class="rm-media" id="rmFavs" hidden><span class="lg">${tl('your favourites', 'twoje ulubione')}</span><div class="rm-favs" id="rmFavList"></div></div>
 </div>`;
 let send = null, kind = '', lastMsg = 0, st = null, finArm = 0;
 const setConn = (cls, txt) => { const p = $('#rmConn'); p.className = 'dev ' + cls; p.querySelector('span').textContent = txt; };
@@ -5042,7 +5083,18 @@ function onMsg(s) {
   const active = ['riding', 'paused', 'auto'].includes(s.state); $('#rmLater').disabled = !active; $('#rmFin').disabled = !active;
   document.querySelectorAll('#rmMode button').forEach(b => b.classList.toggle('on', b.dataset.m === s.mode));
   $('#rmSlL').textContent = s.mode === 'sim' ? tl('trainer difficulty', 'trudność trenażera') : tl('intensity', 'intensywność'); $('#rmSl').textContent = s.sl + '%';
+  // media on the big screen: what is open, its keys, and the favourites that can be started from here
+  const md = s.media || {}, open = !!md.title, own = md.type === 'video' || md.type === 'audio';
+  $('#rmMedia').hidden = !open;
+  if (open) { $('#rmMSrc').textContent = md.src + (md.live ? ' · ' + tl('live', 'na żywo') : md.n > 1 ? ` · ${md.tr + 1} / ${md.n}` : ''); $('#rmMTitle').textContent = md.title;
+    $('#rmMNote').hidden = own; $('#rmMKeys').hidden = !own; $('#rmMVol').hidden = !own;
+    $('#rmPlay').textContent = md.playing ? tl('pause', 'pauza') : tl('play', 'odtwarzaj');
+    $('#rmPrev').disabled = !(md.n > 1 && md.tr > 0); $('#rmNext').disabled = !(md.n > 1 && md.tr < md.n - 1); $('#rmVol').textContent = md.vol == null ? '—' : md.vol + '%'; }
+  const fl = md.favs || [], sig = JSON.stringify(fl) + '|' + (md.cur || ''); $('#rmFavs').hidden = !fl.length;
+  if (sig !== favSig) { favSig = sig; const box = $('#rmFavList'); box.textContent = '';
+    for (const f of fl) { const b = document.createElement('button'), t = document.createElement('b'), u = document.createElement('small'); b.className = 'btn' + (f.k === md.cur ? ' on' : ''); t.textContent = f.title; u.textContent = f.sub; b.append(t, u); b.onclick = () => cmd('mfav', f.k); box.appendChild(b); } }
 }
+let favSig = '';
 const cmd = (c, v) => { if (!send) return; send({ t: 'cmd', c, v }); try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} };
 let wl = null; document.addEventListener('click', async () => { try { if (!wl && 'wakeLock' in navigator) wl = await navigator.wakeLock.request('screen'); } catch (e) {} });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wl = null; });
@@ -5053,6 +5105,7 @@ document.querySelectorAll('#rmMode button').forEach(b => b.onclick = () => cmd('
 $('#rmMinus').onclick = () => cmd('adj', st && st.mode === 'erg' ? -2 : -5);
 $('#rmPlus').onclick = () => cmd('adj', st && st.mode === 'erg' ? 2 : 5);
 $('#rmView').onclick = () => cmd('view');
+$('#rmPlay').onclick = () => cmd('mplay'); $('#rmPrev').onclick = () => cmd('mskip', -1); $('#rmNext').onclick = () => cmd('mskip', 1); $('#rmVolDn').onclick = () => cmd('mvol', -1); $('#rmVolUp').onclick = () => cmd('mvol', 1);
 if (code) {
   let bc = null; try { bc = new BroadcastChannel('dot-remote-' + code.toLowerCase()); bc.onmessage = e => { if (!send) { send = m => bc.postMessage(m); kind = 'bc'; } onMsg(e.data); }; bc.postMessage({ t: 'hello' }); } catch (e) {}
   let peer = null;
