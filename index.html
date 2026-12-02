@@ -237,6 +237,66 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--face)}
 .copies li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);padding:var(--s2) 0;border-bottom:1px solid var(--line);font-size:.9375rem}
 .copies .st{font-size:.9375rem;color:var(--ink)}
 .copies .v{color:var(--mute);text-align:right}
+/* media view: the numbers in a quarter-width column, something to watch, hear or read in the rest */
+.media{display:none;min-width:0;min-height:0;flex-direction:column;background:var(--face);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+#dash.split{grid-template-columns:minmax(250px,1fr) minmax(0,3fr);grid-template-areas:"tele media" "ctl ctl"}
+#dash.split .readout{grid-area:tele;grid-template-columns:minmax(0,1fr);grid-template-areas:"pow" "sec" "cue" "stats";align-content:start}
+#dash.split .scopes{display:none}
+#dash.split .media{display:flex;grid-area:media;min-height:min(70vh,640px)}
+#dash.split .controls{grid-area:ctl}
+#dash.split .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+#dash.split .stats>div:not(.key){display:none}
+#dash.split .stats>div{padding-inline:var(--s3)}
+#dash.split .cue{font-size:1.0625rem;line-height:1.3;padding:var(--s3) var(--s4)}
+#dash.split .r-pow{padding-inline:var(--s4)}
+#dash.split #tGradeSent{display:none}
+body.ride-fit #dash.split{grid-template-rows:minmax(0,1fr) auto}
+body.ride-fit #dash.split .readout{grid-template-rows:minmax(0,1.5fr) minmax(0,1.15fr) auto auto;align-content:stretch}
+body.ride-fit #dash.split .media{min-height:0}
+body.ride-fit #dash.split .cue{font-size:clamp(1rem,2vh,1.5rem)}
+.mbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s2) var(--s3);border-bottom:1px solid var(--line)}
+.mbar .seg button{min-height:44px}
+.mbar .btn{min-height:44px}
+.mbar .ttl{flex:1 1 140px;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbar .lg{margin-left:var(--s2)}
+.mbody{flex:1 1 0;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.mcredit{margin:0;padding:var(--s2) var(--s4);border-top:1px solid var(--line);font-size:.8125rem;color:var(--mute)}
+.mcredit:empty{display:none}.mcredit a{color:inherit}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--s4);align-items:baseline;width:100%;padding:var(--s3) var(--s4);border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--ink);min-height:56px;flex:none}
+.mrow:hover,.mrow.on{background:var(--face2)}
+.mrow b{font-weight:500;font-size:1.0625rem;overflow-wrap:anywhere}
+.mrow small{grid-column:1;color:var(--mute);font-size:.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .tg{grid-row:1/span 2;grid-column:2;align-self:center;font-size:.6875rem;font-weight:700;letter-spacing:.04em;color:var(--mute);border:1px solid currentColor;border-radius:var(--r1);padding:0 5px;line-height:1.5}
+.mrow:disabled{opacity:.6}
+.mtools{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;padding:var(--s3) var(--s4);border-bottom:1px solid var(--line);flex:none}
+.mtools form{display:flex;gap:var(--s2);flex:1 1 220px;min-width:0}.mtools input{flex:1;min-width:0}
+.mtools .seg{flex-wrap:wrap}
+.mnote{margin:0;padding:var(--s4);color:var(--mute);max-width:62ch;flex:none}
+.mnote.err{color:var(--stop)}
+.mstage{background:var(--g-bg);flex:1 1 60%;min-height:160px;display:flex}
+.mstage[hidden],.maud[hidden]{display:none}
+.mstage video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.maud{padding:var(--s4);border-bottom:1px solid var(--line);flex:none}
+.maud audio{width:100%;display:block}
+.maud b{display:block;font-size:1.25rem;font-weight:500;margin-bottom:var(--s3)}
+.mread{padding:var(--s5) var(--s6) 40vh;font-size:var(--rs,1.375rem);line-height:1.55;max-width:38em;overflow-wrap:break-word}
+.mread h1{font-size:1.5em;line-height:1.15;margin:0 0 .6em}.mread h2,.mread h3,.mread h4,.mread h5{font-size:1.1em;margin:1.4em 0 .4em;font-weight:500}
+.mread p,.mread ul,.mread ol,.mread dl,.mread blockquote{margin:0 0 .9em}.mread img{max-width:100%;height:auto}.mread figure{margin:1em 0}.mread figcaption{font-size:.7em;color:var(--mute)}
+.mread table{font-size:.7em;display:block;overflow-x:auto;width:auto;margin:0 0 1em}.mread th,.mread td{white-space:normal;text-align:left}.mread a{color:inherit;text-underline-offset:.15em}
+@media (max-width:900px){
+  #dash.split{grid-template-columns:minmax(0,1fr);grid-template-areas:"tele" "media" "ctl"}
+  #dash.split .readout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"pow sec" "cue cue";grid-template-rows:150px auto}
+  #dash.split .stats,#dash.split .tune,#dash.split #tTgtNote,#dash.split .r-sec dt .k,#dash.split .r-sec dt .chip,.mbar .lg{display:none}
+  #dash.split .num{font-size:min(44cqh,23cqw)}
+  #dash.split .r-sec dt{font-size:.6875rem;letter-spacing:0}
+  #dash.split .r-sec>div{padding:var(--s2) var(--s3)}
+  #dash.split .r-pow,#dash.split .r-sec{height:150px}
+  body.riding #dash.split{grid-template-rows:auto minmax(0,1fr) auto}
+  body.riding #dash.split .readout{grid-template-rows:150px auto}
+  #dash.split .media{min-height:52vh}
+  body.riding #dash.split .media{min-height:0}
+  .mread{padding:var(--s4) var(--s4) 40vh}
+}
 .ridehead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s2) var(--s4)}
 .fascia.selbar{position:sticky;bottom:var(--s2);z-index:4;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s4)}
 .selbar .seln{margin-right:auto;font-weight:500;font-variant-numeric:tabular-nums}
@@ -645,9 +705,16 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
         <div><dt data-pl="energia">energy</dt><dd id="sKj">0 kJ</dd></div>
       </dl>
     </div>
+    <section class="media" id="media" aria-label="Media">
+      <div class="mbar" id="mBar"></div>
+      <div class="mstage" id="mStage" hidden><video id="mVid" controls playsinline preload="metadata"></video></div>
+      <div class="maud" id="mAud" hidden><b id="mAudT"></b><audio id="mAudio" controls preload="metadata"></audio></div>
+      <div class="mbody" id="mBody"></div>
+      <p class="mcredit" id="mCredit"></p>
+    </section>
     <div class="fascia controls closed" id="controls">
       <span class="keys" id="ctlBtns"></span>
-      <div class="grp opt"><span class="lg" data-pl="widok">view</span><div class="seg" id="viewSeg" title="Switch view (V)" data-pl-title="Zmień widok (V)"><button data-v="data" data-pl="panel">dashboard</button><button data-v="scenic" data-pl="krajobraz">scenic</button></div></div>
+      <div class="grp opt"><span class="lg" data-pl="widok">view</span><div class="seg" id="viewSeg" title="Switch view (V)" data-pl-title="Zmień widok (V)"><button data-v="data" data-pl="panel">dashboard</button><button data-v="scenic" data-pl="krajobraz">scenic</button><button data-v="split">media</button></div></div>
       <div class="grp opt"><span class="lg" data-pl="tryb trenażera">trainer mode</span><div class="seg" id="modeSeg"><button data-m="sim" data-pl="sim · nachylenie">sim · gradient</button><button data-m="erg" data-pl="ERG · waty">ERG · watts</button></div></div>
       <div class="grp opt"><span class="lg" id="slLabel" data-pl="trudność trenażera">trainer difficulty</span><div class="step"><button id="stDn" aria-label="Less" data-pl-aria-label="Mniej">−</button><b id="slVal"></b><button id="stUp" aria-label="More" data-pl-aria-label="Więcej">+</button></div></div>
       <span class="spacer"></span>
@@ -731,7 +798,7 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
         <p data-pl="<b>Tryb Sim</b> co sekundę wysyła do trenażera nachylenie drogi, więc czuć ją jak prawdziwą. To ty decydujesz, jak mocno jechać, a cel na ekranie pokazuje, ile trzymać. <b>Trudność trenażera</b> zmienia, jak stromo czuć podjazd (100% = prawdziwe nachylenie). Prędkość i dystans zawsze liczą się z prawdziwego nachylenia.">In <b>Sim mode</b> the trainer gets the gradient of the road every second, so it feels like the real road. You choose how hard to ride, and the target on screen shows what to hold. <b>Trainer difficulty</b> changes how steep the trainer feels (100% = the real gradient). Speed and distance always use the real gradient.</p>
         <p data-pl="W <b>trybie ERG</b> trenażer sam trzyma moc z planu, na każdym przełożeniu. <b>Intensywność</b> podnosi albo obniża cały plan.">In <b>ERG mode</b> the trainer holds the plan's target watts for you, in any gear. <b>Intensity</b> raises or lowers the whole plan.</p>
         <p data-pl="cyqo łączy się z trenażerami Tacx przez standardowy Bluetooth (FTMS). Starsze modele używają Tacx FE-C przez Bluetooth. Najpierw zamknij Zwift, Tacx Training i aplikacje Garmin: trenażer słucha tylko jednej aplikacji naraz.">cyqo talks to Tacx trainers over standard Bluetooth (FTMS). Older trainers use Tacx FE-C over Bluetooth. Close Zwift, Tacx Training and Garmin apps first: a trainer listens to one app at a time.</p>
-        <p data-pl="<b>Klawisze podczas jazdy:</b> spacja to start i pauza. Strzałki w górę i w dół zmieniają trudność albo intensywność. V przełącza panel i krajobraz. F włącza pełny ekran.">The <b>keys while riding:</b> Space starts and pauses. The up and down arrows change difficulty or intensity. V switches between dashboard and scenic. F goes full screen.</p>
+        <p data-pl="<b>Klawisze podczas jazdy:</b> spacja to start i pauza. Strzałki w górę i w dół zmieniają trudność albo intensywność. V zmienia widok: panel, krajobraz, media. F włącza pełny ekran.">The <b>keys while riding:</b> Space starts and pauses. The up and down arrows change difficulty or intensity. V switches the view: dashboard, scenic, media. F goes full screen.</p>
       </div>
     </section>
   </div>
@@ -4295,10 +4362,10 @@ function adjust(dir, fine) {
 $('#stDn').onclick = () => adjust(-1); $('#stUp').onclick = () => adjust(1);
 $$('#modeSeg button').forEach(b => b.onclick = () => { S.mode = b.dataset.m; saveS(); syncMode(); if (R.route) R.ergCmd = null; sendControl(true); render(true); });
 document.addEventListener('keydown', e => {
-  if (!$('#v-ride').classList.contains('on') || (e.target.matches && e.target.matches('input:not([type=checkbox]):not([type=range]),select,textarea')) || $('#dlg').open || !R.route) return;
+  if (!$('#v-ride').classList.contains('on') || (e.target.matches && e.target.matches('input:not([type=checkbox]):not([type=range]),select,textarea')) || (e.target.closest && e.target.closest('#media')) || $('#dlg').open || !R.route) return;
   if (e.code === 'Space') { e.preventDefault(); if (R.finished) return; if (!R.running || R.paused) go(); else pause(false); }
   else if (e.key === 'f') $('#bFull').click();
-  else if (e.key === 'v') { S.view = S.view === 'scenic' ? 'data' : 'scenic'; saveS(); syncView(); }
+  else if (e.key === 'v') nextView();
   else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); adjust(e.key === 'ArrowUp' ? 1 : -1, true); }
 });
 function show(v) {
@@ -4334,107 +4401,121 @@ $('#s-lang').value = S.lang; $('#s-lang').onchange = e => { if (R.id && !R.finis
 $('#s-autoPause').checked = S.autoPause; $('#s-autoPause').onchange = e => { S.autoPause = e.target.checked; saveS(); };
 
 /* ================= scenic view ================= */
-const scene = { k: 0, crank: 0, last: 0, drawn: 0 };
+const scene = { crank: 0, last: 0, drawn: 0, on: 0, best: 0, cl: null, done: null, th: null, e0: null, roll: 0, rt: null, t0: 0 };
+const nextView = () => { S.view = { data: 'scenic', scenic: 'split', split: 'data' }[S.view] || 'data'; saveS(); syncView(); };
 const hsh = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 function syncView() {
   $$('#viewSeg button').forEach(b => press(b, b.dataset.v === S.view));
-  $('#dash').classList.toggle('scenic', S.view === 'scenic');
+  $('#dash').classList.toggle('scenic', S.view === 'scenic'); $('#dash').classList.toggle('split', S.view === 'split');
+  if (S.view === 'split') mRender();
   requestAnimationFrame(() => render(true));
 }
 $$('#viewSeg button').forEach(b => b.onclick = () => { S.view = b.dataset.v; saveS(); syncView(); });
 function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-function cyclist(c, x, y, ang, s, T, crank, alpha, ghost) {
-  c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); c.globalAlpha = alpha; c.lineCap = 'round'; c.lineJoin = 'round';
-  const ink = ghost ? T.mute : T.ink, jer = ghost ? T.mute : T.you;
-  const leg = (ph, a) => { const P = [-2 + 6.5 * Math.cos(ph), -11 + 6.5 * Math.sin(ph)], H = [-7, -29], dx = P[0] - H[0], dy = P[1] - H[1], d = Math.min(27.5, Math.hypot(dx, dy)), h = Math.sqrt(Math.max(0, 14 * 14 - (d / 2) ** 2));
-    const mx = H[0] + dx / 2, my = H[1] + dy / 2, nx = -dy / Math.hypot(dx, dy), ny = dx / Math.hypot(dx, dy), sg = nx > 0 ? 1 : -1, K = [mx + nx * h * sg, my + ny * h * sg];
-    c.globalAlpha = alpha * a; c.strokeStyle = ink; c.lineWidth = 3.6; c.beginPath(); c.moveTo(H[0], H[1]); c.lineTo(K[0], K[1]); c.lineTo(P[0], P[1]); c.stroke(); c.globalAlpha = alpha; };
-  leg(crank + Math.PI, 0.55);
-  c.strokeStyle = ink; c.lineWidth = 2.2;
-  for (const wx of [-17, 17]) { c.beginPath(); c.arc(wx, -11, 10.5, 0, 7); c.stroke(); }
-  c.lineWidth = 2.6; c.strokeStyle = jer; c.beginPath(); c.moveTo(-17, -11); c.lineTo(-2, -11); c.lineTo(-7, -27); c.lineTo(13, -28); c.lineTo(17, -11); c.moveTo(-2, -11); c.lineTo(13, -28); c.moveTo(-7, -27); c.lineTo(-17, -11); c.stroke();
-  c.strokeStyle = ink; c.lineWidth = 2; c.beginPath(); c.moveTo(-10, -29); c.lineTo(-4, -29); c.moveTo(13, -28); c.lineTo(16, -31); c.lineTo(19, -28); c.stroke();
-  c.strokeStyle = jer; c.lineWidth = 6; c.beginPath(); c.moveTo(-7, -30); c.lineTo(8, -41); c.stroke();
-  c.strokeStyle = ink; c.lineWidth = 3; c.beginPath(); c.moveTo(8, -40); c.lineTo(17, -30); c.stroke();
-  c.fillStyle = jer; c.beginPath(); c.arc(12, -46, 5.2, Math.PI * 0.95, Math.PI * 2.15); c.fill(); c.fillStyle = ink; c.beginPath(); c.arc(13, -44.5, 3.4, 0, 7); c.fill();
-  leg(crank, 1);
+// which way the road points at every route sample, unwrapped so a loop never jumps by a full turn
+function headings(r) {
+  if (r._hd) return r._hd; const n = r.n, hd = new Float32Array(n); let prev = 0, off = 0;
+  for (let i = 0; i < n; i++) { const a = Math.max(0, i - 2), b = Math.min(n - 1, i + 2), dy = r.lat[b] - r.lat[a], dx = (r.lon[b] - r.lon[a]) * Math.cos(r.lat[i] * Math.PI / 180);
+    let t = (dx || dy ? Math.atan2(dx, dy) : prev - off) + off; while (t - prev > Math.PI) { t -= 2 * Math.PI; off -= 2 * Math.PI; } while (t - prev < -Math.PI) { t += 2 * Math.PI; off += 2 * Math.PI; } hd[i] = prev = t; }
+  return r._hd = hd;
+}
+// a rider seen from behind; m is pixels per metre at the rider's distance
+function riderBack(c, X, Y, m, crank, lean, T, ghost) {
+  c.save(); c.translate(X, Y); c.globalAlpha = ghost ? 0.5 : 1; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(0, 0, 0.42 * m, 0.08 * m, 0, 0, 7); c.fill();
+  c.rotate(lean); const dark = ghost ? T.mute : '#0b0c0c', jer = ghost ? T.mute : T.you, lite = ghost ? T.mute : '#e9ebe9', lw = k => Math.max(1.5, k * m);
+  c.strokeStyle = lite; c.lineWidth = lw(0.05); c.beginPath(); c.moveTo(0, -0.02 * m); c.lineTo(0, -0.68 * m); c.stroke();
+  for (const sd of [-1, 1]) { const ph = crank + (sd > 0 ? 0 : Math.PI), fy = -(0.3 + 0.17 * Math.sin(ph)) * m, ky = -(0.64 + 0.1 * Math.sin(ph)) * m;
+    c.strokeStyle = lite; c.lineWidth = lw(0.09); c.beginPath(); c.moveTo(sd * 0.17 * m, ky); c.lineTo(sd * 0.13 * m, fy); c.stroke();
+    c.strokeStyle = dark; c.lineWidth = lw(0.13); c.beginPath(); c.moveTo(sd * 0.1 * m, -0.94 * m); c.lineTo(sd * 0.17 * m, ky); c.stroke();
+    c.lineWidth = lw(0.1); c.beginPath(); c.moveTo(sd * 0.13 * m, fy); c.lineTo(sd * 0.13 * m, fy + 0.05 * m); c.stroke(); }
+  c.fillStyle = jer; c.beginPath(); c.moveTo(-0.17 * m, -0.9 * m); c.lineTo(0.17 * m, -0.9 * m); c.lineTo(0.23 * m, -1.36 * m); c.lineTo(-0.23 * m, -1.36 * m); c.closePath(); c.fill();
+  c.strokeStyle = jer; c.lineWidth = lw(0.09); for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * 0.21 * m, -1.32 * m); c.lineTo(sd * 0.26 * m, -1.06 * m); c.stroke(); }
+  c.fillStyle = lite; c.beginPath(); c.ellipse(0, -1.5 * m, 0.11 * m, 0.13 * m, 0, 0, 7); c.fill();
   c.restore();
 }
+// the scenic view: a drone follows the rider, 6.5 m behind and 3 m up. The road is drawn in perspective from the route's own bends and gradients,
+// so speed shows in the centre dashes, the marker posts and the trees going past.
 function drawScene(now) {
   const cv = $('#cScene'); if (!cv || !R.route) return; const [c, w, h] = fit(cv); if (w < 60 || h < 60) return;
-  const dark = true, T = css(), r = R.route, riding = R.running && !R.paused && !R.finished;
+  const T = css(), r = R.route, hd = headings(r), riding = R.running && !R.paused && !R.finished, still = calm.matches;
   const dt = scene.last ? Math.min(0.1, (now - scene.last) / 1000) : 0; scene.last = now;
-  const rel = clamp(R.dist + (riding ? R.v * Math.min(0.3, (now - (R.tickAt || now)) / 1000) : 0), 0, R.len), ax = R.a + rel;
-  const xr = Math.round(w * 0.24), D = 3500, L = 1100, span = w - xr + 30, norm = 1 - Math.exp(-D / L), s0 = span / (L * norm);
-  const X = d => d < 0 ? xr + d * s0 : xr + span * (1 - Math.exp(-d / L)) / norm, SC = d => d < 0 ? 1 : Math.exp(-d / L);
-  const E = d => { const x = ax + d; return x <= 0 ? r.ele[0] : x >= r.total ? r.ele[r.n - 1] : at(r, x).ele; };
-  const pts = [], N = Math.ceil(w / 4);
-  for (let i = 0; i <= N; i++) { const px = i / N * (w + 20), d = px < xr ? (px - xr) / s0 : -L * Math.log(Math.max(1e-6, 1 - (px - xr) * norm / span)); pts.push({ d, x: px, e: E(d) }); }
-  const er = E(0); let up = 1, down = 1; for (const p of pts) { up = Math.max(up, p.e - er); down = Math.max(down, er - p.e); }
-  const yr = h * 0.66, kT = Math.min(4 * s0, (yr - h * 0.2) / up, (h * 0.94 - yr) / down);
-  scene.k = scene.k ? scene.k + (kT - scene.k) * Math.min(1, dt * 2) : kT;
-  const k = scene.k, Y = e => yr - (e - er) * k;
-  // sky
-  const sky = c.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, T.panel); sky.addColorStop(1, '#15181a'); c.fillStyle = sky; c.fillRect(0, 0, w, h);
-  // parallax mountains
-  const ridge = (base, amp, f, off, col, snow) => { c.beginPath(); c.moveTo(0, h);
-    for (let px = 0; px <= w + 8; px += 8) { const u = px + off; c.lineTo(px, base - amp * (0.55 + 0.3 * Math.sin(u * f) + 0.15 * Math.sin(u * f * 2.7 + 1.3) + 0.1 * Math.sin(u * f * 6.1 + 2))); }
-    c.lineTo(w, h); c.closePath(); c.fillStyle = col; c.fill(); };
-  ridge(h * 0.5, h * 0.3, 0.006, ax * 0.012, '#1c1f21');
-  ridge(h * 0.6, h * 0.22, 0.011, ax * 0.04, '#23272a');
-  // trees behind road
-  const tStep = 40, i0 = Math.floor((ax - xr / s0) / tStep), i1 = Math.ceil((ax + D) / tStep);
-  for (let i = i0; i <= i1; i++) { if (hsh(i + 7) < 0.5) continue; const d = i * tStep + hsh(i) * 25 - ax, sc = SC(d); if (sc < 0.06) continue;
-    const x = X(d), y = Y(E(d)) - 3 * sc, th = (26 + 26 * hsh(i + 3)) * sc;
-    c.fillStyle = '#2a2e30'; c.fillRect(x - 1.5 * sc, y - th * 0.3, 3 * sc, th * 0.3);
-    c.fillStyle = hsh(i + 1) < .5 ? '#2f3437' : '#373d40';
-    c.beginPath(); c.moveTo(x, y - th); c.lineTo(x + th * 0.32, y - th * 0.25); c.lineTo(x - th * 0.32, y - th * 0.25); c.closePath(); c.fill(); }
-  // ground
-  c.beginPath(); c.moveTo(pts[0].x, Y(pts[0].e)); for (const p of pts) c.lineTo(p.x, Y(p.e)); c.lineTo(w + 20, h); c.lineTo(0, h); c.closePath();
-  const gg = c.createLinearGradient(0, yr - 60, 0, h); gg.addColorStop(0, '#1b1e1f'); gg.addColorStop(1, '#111314'); c.fillStyle = gg; c.fill();
-  // road with gradient stripe
-  c.lineCap = 'butt';
-  for (const pass of [0, 1]) for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], sc = SC((a.d + b.d) / 2), lw = Math.max(1.5, 11 * sc), past = ax + b.d > R.b + 1 || ax + a.d < R.a - 1;
-    c.globalAlpha = past ? 0.45 : 1; c.beginPath();
-    if (pass === 0) { const g = (b.e - a.e) / Math.max(0.1, b.d - a.d) * 100; c.strokeStyle = gcol(g); c.lineWidth = Math.max(1.5, 4 * sc + 1); c.moveTo(a.x - .5, Y(a.e) + lw * 0.5 + 1); c.lineTo(b.x + .5, Y(b.e) + lw * 0.5 + 1); }
-    else { c.strokeStyle = '#484d50'; c.lineWidth = lw; c.moveTo(a.x - .5, Y(a.e)); c.lineTo(b.x + .5, Y(b.e)); }
-    c.stroke(); }
-  c.globalAlpha = 1; c.lineCap = 'round';
-  // foreground grass streaming past (speed feel)
-  c.strokeStyle = 'rgba(241,243,241,.11)'; c.lineWidth = 2;
-  for (let j = Math.floor(ax / 6) - 2, n = 0; n < 400; j++, n++) { const fx = (j * 6 + hsh(j) * 5 - ax) * s0 * 1.6 + xr; if (fx > w + 10) break; if (fx < -10 || hsh(j + 2) < 0.55) continue;
-    const fy = yr + 30 + hsh(j + 5) * (h - yr - 36), gh = 6 + 10 * hsh(j + 8); c.beginPath(); c.moveTo(fx, fy); c.lineTo(fx - 2, fy - gh); c.moveTo(fx + 3, fy); c.lineTo(fx + 5, fy - gh * .8); c.stroke(); }
-  c.setLineDash([10, 12]); c.lineDashOffset = ax * s0; c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1.4; c.beginPath();
-  let started = false; for (const p of pts) { if (p.d > 400) break; started ? c.lineTo(p.x, Y(p.e)) : c.moveTo(p.x, Y(p.e)); started = true; } c.stroke(); c.setLineDash([]);
-  // roadside signs
-  const post = (d, label, col, big) => { const sc = SC(d); if (sc < 0.12 || d < -xr / s0) return; const x = X(d), y = Y(E(d)), hh = (big ? 46 : 30) * sc;
-    c.fillStyle = '#d5d8d5'; c.fillRect(x - 1.5 * sc, y - hh, 3 * sc, hh);
-    if (!label) return; c.font = `500 ${Math.max(9, Math.round((big ? 14 : 12) * sc + 3))}px ${FONT}`; const tw = c.measureText(label).width + 12 * Math.max(sc, .5), th = Math.max(14, (big ? 24 : 19) * sc);
-    c.fillStyle = col || '#fff'; rrect(c, x - tw / 2, y - hh - th, tw, th, 2); c.fill(); c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 1; c.stroke();
-    c.fillStyle = col && col !== '#fff' ? '#111' : '#111'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, x, y - hh - th / 2 + 1); c.textBaseline = 'alphabetic'; };
-  const inWin = x => x >= ax - xr / s0 && x <= ax + D;
-  for (let kmN = Math.ceil((ax - xr / s0) / 1000); kmN * 1000 <= ax + D; kmN++) { const x = kmN * 1000; if (x <= 0 || x >= r.total || x > R.b) continue;
-    const inClimb = r.climbs.some(cl => x > r.dist[cl.a] + 150 && x < r.dist[cl.b] - 150); if (!inClimb) post(x - ax, `km ${kmN}`, '#fff'); }
+  if (scene.rt !== r.id || R.t < scene.t0 - 1) { scene.on = scene.best = 0; scene.cl = scene.done = null; scene.th = scene.e0 = scene.x = null; scene.roll = scene.lean = scene.v = 0; } scene.rt = r.id; scene.t0 = R.t;
+  const want = clamp(R.dist + (riding ? R.v * clamp((now - (R.tickAt || now)) / 1000, 0, 0.5) : 0), 0, R.len);
+  scene.v = riding ? scene.v + (R.v - scene.v) * Math.min(1, dt * 4) : 0;
+  if (scene.x == null || !riding || Math.abs(want - scene.x) > 25) scene.x = want; else scene.x = clamp(Math.max(scene.x, scene.x + scene.v * dt + (want - scene.x - scene.v * dt) * Math.min(1, dt * 2.5)), 0, R.len);
+  const ax = R.a + scene.x, v = scene.v;
+  const nL = r.n - 1, lerp = (a, s) => { const q = clamp(s / 10, 0, nL - 0.0001), i = Math.floor(q); return a[i] + (a[i + 1] - a[i]) * (q - i); }, E = s => lerp(r.ele, s), H = s => lerp(hd, s), G = s => r.grade[clamp(Math.round(s / 10), 0, nL)];
+  const BACK = 6.5, UP = 3, VE = 1.8, W = 3.2, f = h * 0.82, hz = h * 0.3, ZN = 1.5, ZF = 1600, N = 84, RT = Math.pow(ZF / ZN, 1 / (N - 1)), LRT = Math.log(RT);
+  const thT = H(ax + 12), e0T = E(ax) * VE;
+  scene.th = scene.th == null || Math.abs(thT - scene.th) > 2 ? thT : scene.th + (thT - scene.th) * Math.min(1, dt * 2.2);
+  scene.e0 = scene.e0 == null || Math.abs(e0T - scene.e0) > 30 ? e0T : scene.e0 + (e0T - scene.e0) * Math.min(1, dt * 3);
+  const camS = ax - BACK, camY = scene.e0 + UP + (still ? 0 : Math.sin(now / 1700) * 0.1);
+  const zs = new Array(N), xs = new Array(N), ys = new Array(N); let xi = 0, zp = 0;
+  for (let k = 0; k < N; k++) { const z = ZN * Math.pow(RT, k); xi += Math.sin(clamp(H(camS + (z + zp) / 2) - scene.th, -1.3, 1.3)) * (z - zp); zp = z; zs[k] = z; xs[k] = xi; ys[k] = E(camS + z) * VE - camY; }
+  const at2 = z => { const q = z <= ZN ? 0 : Math.min(N - 1.001, Math.log(z / ZN) / LRT), i = Math.floor(q), t = q - i; return [xs[i] + (xs[i + 1] - xs[i]) * t, ys[i] + (ys[i + 1] - ys[i]) * t]; };
+  const camX = at2(BACK)[0] + (still ? 0 : Math.sin(now / 2300) * 0.3);
+  const P = (z, lx = 0, up = 0) => { const q = at2(z), sc = f / Math.max(0.4, z); return [w / 2 + (q[0] + lx - camX) * sc, hz - (q[1] + up) * sc, sc]; };
+  const kap = (H(ax + 14) - H(ax - 6)) / 20, sp8 = Math.min(1, v / 6), leanT = clamp(kap * 45, -0.3, 0.3) * sp8; scene.lean = (scene.lean || 0) + (leanT - (scene.lean || 0)) * Math.min(1, dt * 4); const lean = scene.lean;
+  scene.roll = (scene.roll || 0) + ((still ? 0 : clamp(kap * 9, -0.05, 0.05) * sp8) - (scene.roll || 0)) * Math.min(1, dt * 2);
+  // sky and far ridges; the ridges slide as the road turns
+  const sky = c.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, T.panel); sky.addColorStop(0.32, '#262b2f'); c.fillStyle = sky; c.fillRect(0, 0, w, h);
+  c.save(); c.translate(w / 2, hz); c.rotate(-scene.roll); c.scale(1.07, 1.07); c.translate(-w / 2, -hz);
+  const ridge = (base, amp, fq, off, col) => { c.beginPath(); c.moveTo(-w, h * 2);
+    for (let px = -w * 0.1; px <= w * 1.1 + 8; px += 8) { const u = px + off; c.lineTo(px, base - amp * (0.55 + 0.3 * Math.sin(u * fq) + 0.15 * Math.sin(u * fq * 2.7 + 1.3) + 0.1 * Math.sin(u * fq * 6.1 + 2))); }
+    c.lineTo(w * 2, h * 2); c.closePath(); c.fillStyle = col; c.fill(); };
+  const yFar = clamp(hz - ys[N - 1] * f / ZF, h * 0.12, h * 0.6);
+  ridge(yFar + h * 0.02, h * 0.2, 0.006, scene.th * 300, '#1e2225'); ridge(yFar + h * 0.04, h * 0.12, 0.011, scene.th * 520, '#191c1e');
+  // things standing by the road, nearest last
+  const sp = [], sign = (z, side, label, col, big) => sp.push({ z, fn: () => { const [X, Y, sc] = P(z, side * (W + 1.5)), ph = (big ? 2.7 : 2.1) * sc; if (sc < 1.2) return;
+    c.fillStyle = '#c9ccc9'; c.fillRect(X - Math.max(1, 0.05 * sc), Y - ph, Math.max(2, 0.1 * sc), ph);
+    const fs = Math.round(clamp((big ? 0.5 : 0.42) * sc, 0, big ? 30 : 24)); if (fs < 8) { c.fillStyle = col || '#fff'; c.fillRect(X - 0.5 * sc, Y - ph - 0.5 * sc, sc, 0.5 * sc); return; }
+    c.font = `500 ${fs}px ${FONT}`; const tw = c.measureText(label).width + fs, th = fs * 1.6; c.fillStyle = col || '#fff'; rrect(c, X - tw / 2, Y - ph - th, tw, th, 2); c.fill();
+    c.fillStyle = '#111'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, X, Y - ph - th / 2 + 1); c.textBaseline = 'alphabetic'; } });
+  const arch = (z, kind, label) => sp.push({ z, fn: () => { const [XL, YL, sc] = P(z, -(W + 0.5)), [XR, YR] = P(z, W + 0.5); if (sc < 0.8) return; const ph = 4.6 * sc, bh = 0.95 * sc, pw = Math.max(2, 0.14 * sc);
+    c.fillStyle = kind === 'finish' ? '#111' : '#c9ccc9'; c.fillRect(XL - pw / 2, YL - ph, pw, ph); c.fillRect(XR - pw / 2, YR - ph, pw, ph);
+    const bx = XL, by = Math.min(YL, YR) - ph, bw = XR - XL; c.fillStyle = '#fff'; c.fillRect(bx, by, bw, bh);
+    if (kind === 'finish') { const q = bh / 2, nq = Math.max(1, Math.round(bw / q)); for (let j = 0; j < nq; j++) for (let m2 = 0; m2 < 2; m2++) { if ((j + m2) % 2) continue; c.fillStyle = '#111'; c.fillRect(bx + j * bw / nq, by + m2 * q, bw / nq + 0.5, q); } }
+    else { c.fillStyle = '#e0242b'; const nd = 11; for (let j = 0; j < nd; j++) for (let m2 = 0; m2 < 2; m2++) { c.beginPath(); c.arc(bx + (j + 0.5 + m2 * 0.5) * bw / (nd + 0.5), by + (m2 ? 0.7 : 0.3) * bh, Math.max(1, 0.12 * sc), 0, 7); c.fill(); } }
+    const fs = Math.round(clamp(0.55 * sc, 0, 26)); if (fs >= 9) { c.font = `500 ${fs}px ${FONT}`; c.fillStyle = T.ink; c.textAlign = 'center'; c.fillText(label, (XL + XR) / 2, by - fs * 0.4); } } });
+  for (let j = Math.floor((camS + 3) / 13); j * 13 < camS + 800; j++) for (const sd of [-1, 1]) { if (hsh(j * 2 + sd + 5) < 0.42) continue; const z = j * 13 + hsh(j + sd * 7) * 9 - camS; if (z < 2.5) continue;
+    const lx = sd * (W + 2.5 + hsh(j * 3 + sd) * 34), tall = 5 + 6 * hsh(j + sd * 3), lite = hsh(j + sd) < 0.5;
+    sp.push({ z, fn: () => { const [X, Y, sc] = P(z, lx), th = tall * sc; if (th < 3) return; c.fillStyle = '#232729'; c.fillRect(X - 0.12 * sc, Y - th * 0.28, 0.24 * sc, th * 0.28);
+      c.fillStyle = lite ? '#343b3f' : '#2b3134'; c.beginPath(); c.moveTo(X, Y - th); c.lineTo(X + th * 0.3, Y - th * 0.22); c.lineTo(X - th * 0.3, Y - th * 0.22); c.closePath(); c.fill(); } }); }
+  for (let j = Math.ceil((camS + 2) / 20); j * 20 < camS + 320; j++) for (const sd of [-1, 1]) { const z = j * 20 - camS; sp.push({ z, fn: () => { const [X, Y, sc] = P(z, sd * (W + 0.7)), ph = 1 * sc, pw = Math.max(1.5, 0.11 * sc); if (ph < 2) return;
+    c.fillStyle = '#c9ccc9'; c.fillRect(X - pw / 2, Y - ph, pw, ph); c.fillStyle = sd > 0 ? '#e85f43' : '#fff'; c.fillRect(X - pw / 2, Y - ph * 0.86, pw, ph * 0.2); } }); }
+  const seen = x => x > camS + 2 && x < camS + 900;
+  for (let kmN = Math.ceil((camS + 2) / 1000); kmN * 1000 < camS + 900; kmN++) { const x = kmN * 1000; if (x <= 0 || x >= r.total || x > R.b) continue;
+    if (!r.climbs.some(cl => x > r.dist[cl.a] + 150 && x < r.dist[cl.b] - 150)) sign(x - camS, 1, `km ${kmN}`, '#fff'); }
   for (const cl of r.climbs) { const xa = r.dist[cl.a], xb = r.dist[cl.b]; if (xb < R.a || xa > R.b) continue;
-    if (inWin(xa)) post(xa - ax, `${tl('Climb', 'Podjazd')} ${cl.no} · ${km(cl.len)} km · ${cl.avg.toFixed(1)}%`, gcol(cl.avg), true);
-    for (let x = xa + 1000; x < xb - 200; x += 1000) if (inWin(x)) { const nx = Math.min(xb, x + 1000), g = (at(r, nx).ele - at(r, x).ele) / (nx - x) * 100; post(x - ax, `${tl('Top', 'Szczyt')} ${km(xb - x)} km · ${g.toFixed(1)}%`, gcol(g)); }
-    if (inWin(xb)) { const d = xb - ax, sc = SC(d); if (sc > 0.1) { const x = X(d), y = Y(E(d)), bw = 70 * sc, hh = 52 * sc;
-      c.fillStyle = '#d5d8d5'; c.fillRect(x - bw / 2, y - hh, 3 * sc, hh); c.fillRect(x + bw / 2 - 3 * sc, y - hh, 3 * sc, hh);
-      c.fillStyle = '#fff'; c.fillRect(x - bw / 2, y - hh, bw, 15 * sc); c.fillStyle = '#e0242b'; for (let j = 0; j < 9; j++) for (let q = 0; q < 2; q++) { c.beginPath(); c.arc(x - bw / 2 + (j + 0.5 + q * 0.5) * bw / 9.5, y - hh + (q ? 10.5 : 4.5) * sc, 1.8 * sc, 0, 7); c.fill(); }
-      if (sc > 0.3) { c.font = `500 ${Math.round(11 * sc + 3)}px ${FONT}`; c.fillStyle = '#111'; c.textAlign = 'center'; c.fillText(`${tl('top', 'szczyt')} ${cl.no}`, x, y - hh - 4); } } } }
-  if (inWin(R.b) && R.b < r.total + 1) { const d = R.b - ax, sc = SC(d); if (sc > 0.08) { const x = X(d), y = Y(E(d)), bw = 80 * sc, hh = 58 * sc, q = 7 * sc;
-    c.fillStyle = '#111'; c.fillRect(x - bw / 2, y - hh, 4 * sc, hh); c.fillRect(x + bw / 2 - 4 * sc, y - hh, 4 * sc, hh);
-    for (let j = 0; j * q < bw; j++) for (let m = 0; m < 2; m++) { c.fillStyle = (j + m) % 2 ? '#111' : '#fff'; c.fillRect(x - bw / 2 + j * q, y - hh + m * q, Math.min(q, bw - j * q), q); }
-    if (sc > 0.25) { c.font = `500 ${Math.round(12 * sc + 3)}px ${FONT}`; c.fillStyle = dark ? '#fff' : '#111'; c.textAlign = 'center'; c.fillText(tl('finish', 'meta'), x, y - hh - 5); } } }
-  // ghost + rider
+    if (seen(xa)) sign(xa - camS, 1, `${tl('Climb', 'Podjazd')} ${cl.no} · ${km(cl.len)} km · ${cl.avg.toFixed(1)}%`, gcol(cl.avg), true);
+    for (let x = xa + 1000; x < xb - 200; x += 1000) if (seen(x)) { const nx = Math.min(xb, x + 1000), g = (at(r, nx).ele - at(r, x).ele) / (nx - x) * 100; sign(x - camS, 1, `${tl('Top', 'Szczyt')} ${km(xb - x)} km · ${g.toFixed(1)}%`, gcol(g)); }
+    if (seen(xb)) arch(xb - camS, 'top', `${tl('top', 'szczyt')} ${cl.no}`); }
+  if (seen(R.b) && R.b < r.total + 1) arch(R.b - camS, 'finish', tl('finish', 'meta'));
   if (riding && live.cad > 0) scene.crank += live.cad / 60 * 2 * Math.PI * dt;
   const gi = R.t > 0 ? ghostInfo() : null;
-  if (gi && gi.gx != null) { const d = gi.gx - ax; if (Math.abs(d) > 4 && d > -xr / s0 && d < D) { const sc = SC(d), gx = X(d), gy = Y(E(d)), ga = Math.atan2(Y(E(d + 6)) - Y(E(d - 6)), X(d + 6) - X(d - 6));
-    cyclist(c, gx, gy - 2 * sc, ga, sc * Math.min(3, h / 280, w / 330), T, scene.crank + 1, 0.45, true);
-    if (sc > 0.3) { c.font = `500 12px ${FONT}`; c.fillStyle = T.ink; c.globalAlpha = .7; c.textAlign = 'center'; c.fillText(gi.lab === 'best' ? tl('your best', 'twój rekord') : 'plan', gx, gy - 62 * sc * Math.min(3, h / 280, w / 330)); c.globalAlpha = 1; } } }
-  const ang = Math.atan2(Y(E(6)) - Y(E(-6)), X(6) - X(-6));
-  cyclist(c, xr, yr - 2, ang, Math.min(3, h / 280, w / 330), T, scene.crank, 1, false);
-  // HUD
+  if (gi && gi.gx != null) { const z = gi.gx - camS; if (z > 2 && z < 700 && Math.abs(gi.gx - ax) > 1.5) sp.push({ z, fn: () => { const [X, Y, sc] = P(z, -0.9); if (sc < 1.5) return; riderBack(c, X, Y, sc, scene.crank + 1, 0, T, true);
+    if (sc > 9) { c.font = `500 ${Math.round(clamp(0.3 * sc, 11, 16))}px ${FONT}`; c.fillStyle = T.ink; c.globalAlpha = .75; c.textAlign = 'center'; c.fillText(gi.lab === 'best' ? tl('your best', 'twój rekord') : 'plan', X, Y - 1.85 * sc); c.globalAlpha = 1; } } }); }
+  sp.push({ z: BACK, fn: () => { const [X, Y, sc] = P(BACK); riderBack(c, X, Y, sc, scene.crank, lean, T, false); } });
+  sp.sort((a, b) => b.z - a.z);
+  // the ground, far to near: verge bands, road, an edge line in the gradient's colour, centre dashes.
+  // Near the rider it is cut on fixed 8 m lines of the road itself, so the bands glide past instead of shimmering
+  const NEAR = 424, cuts = []; for (let k = N - 1; k > 0 && zs[k] > NEAR; k--) cuts.push(zs[k]);
+  for (let j = Math.floor((camS + NEAR) / 8); j * 8 - camS > ZN; j--) cuts.push(j * 8 - camS); cuts.push(ZN);
+  let si = 0; while (si < sp.length && sp[si].z > cuts[0]) si++;
+  for (let i = 0; i < cuts.length - 1; i++) { const zf = cuts[i], zn = cuts[i + 1], pa = P(zf), pb = P(zn), xa = pa[0], ya = pa[1], sa = pa[2], xb = pb[0], yb = pb[1], sb = pb[2], s = camS + (zf + zn) / 2, odd = zf <= NEAR && (Math.round((camS + zn) / 8) & 1);
+    if (yb > ya && ya < h * 1.3 && yb > -h * 0.3) {
+      c.fillStyle = odd ? '#1d2122' : '#16191a'; c.fillRect(-w, ya - 0.5, 3 * w, yb - ya + 1);
+      const quad = (l0, r0, l1, r1, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(xa + l0 * sa, ya - 0.5); c.lineTo(xa + r0 * sa, ya - 0.5); c.lineTo(xb + r1 * sb, yb + 0.5); c.lineTo(xb + l1 * sb, yb + 0.5); c.closePath(); c.fill(); };
+      quad(-W, W, -W, W, odd ? '#34393c' : '#303538');
+      c.globalAlpha = s > R.b + 1 || s < R.a - 1 ? 0.35 : 0.95; const ec = gcol(G(s)), ea = Math.max(0.22, 1.2 / sa), eb = Math.max(0.22, 1.2 / sb); quad(-W, -W + ea, -W, -W + eb, ec); quad(W - ea, W, W - eb, W, ec); c.globalAlpha = 1;
+      if (zf > 260) { c.fillStyle = `rgba(27,31,34,${Math.min(0.7, (zf - 260) / 1100)})`; c.fillRect(-w, ya - 0.5, 3 * w, yb - ya + 1); }
+      if (zn < 520) { c.fillStyle = 'rgba(241,243,241,.85)'; for (let j = Math.ceil((camS + zn) / 9); j * 9 < camS + zf; j++) { const z0 = j * 9 - camS; if (z0 < ZN) continue; const d0 = P(z0), d1 = P(z0 + 3.2), hw = 0.07;
+        c.beginPath(); c.moveTo(d0[0] - Math.max(0.6, hw * d0[2]), d0[1]); c.lineTo(d0[0] + Math.max(0.6, hw * d0[2]), d0[1]); c.lineTo(d1[0] + Math.max(0.5, hw * d1[2]), d1[1]); c.lineTo(d1[0] - Math.max(0.5, hw * d1[2]), d1[1]); c.closePath(); c.fill(); } } }
+    while (si < sp.length && sp[si].z > zn) { sp[si].fn(); si++; } }
+  while (si < sp.length) { sp[si].fn(); si++; }
+  c.restore();
+  // readouts on the picture
   const u = clamp(h / 420, 1, 2.4), pill = (x, y, txt, sub, col, right) => { const f1 = `500 ${Math.round(28 * u)}px ${FONT}`, f2 = `500 ${Math.round(13 * u)}px ${FONT}`; c.font = f1; const w1 = c.measureText(txt).width; c.font = f2; const w2 = c.measureText(sub).width;
     const bw = Math.max(w1, w2) + 24 * u, bx = right ? x - bw : x; c.fillStyle = 'rgba(9,10,10,.72)'; rrect(c, bx, y, bw, 58 * u, 2); c.fill();
     c.textAlign = 'left'; c.fillStyle = col || T.ink; c.font = f1; c.fillText(txt, bx + 12 * u, y + 29 * u); c.fillStyle = T.mute; c.font = f2; c.fillText(sub, bx + 12 * u, y + 48 * u); };
@@ -4443,14 +4524,155 @@ function drawScene(now) {
   const inC = r.climbs.find(cl => ax >= r.dist[cl.a] && ax <= r.dist[cl.b]), nx = r.climbs.find(cl => r.dist[cl.a] > ax && r.dist[cl.a] < R.b);
   const [t1, t2] = inC ? [`${km(r.dist[inC.b] - ax)} km`, tl(`to the top of climb ${inC.no}`, `do szczytu podjazdu ${inC.no}`)] : nx ? [`${km(r.dist[nx.a] - ax)} km`, `${tl('to climb', 'do podjazdu')} ${nx.no} · ${nx.avg.toFixed(1)}%`] : [`${km(Math.max(0, R.b - ax))} km`, tl('to the finish', 'do mety')];
   if (w > 380) pill(w - 12, 12, t1, t2, null, true);
-  if (R.running && R.paused && !R.finished) { c.fillStyle = dark ? 'rgba(0,0,0,.35)' : 'rgba(255,255,255,.35)'; c.fillRect(0, 0, w, h); c.font = `500 34px ${FONT}`; c.fillStyle = T.ink; c.textAlign = 'center'; c.fillText(R.auto ? tl('Pedal to go on', 'Pedałuj, żeby jechać dalej') : tl('Paused', 'Pauza'), w / 2, h * 0.42); }
+  // a little game: how long the power has stayed on target, and the result of each climb as it ends
+  { const pw3 = p3.length ? p3.reduce((a2, b2) => a2 + b2, 0) / p3.length : 0, tw = S.mode === 'erg' ? (R.ergCmd ?? R.planW) : R.planW, onT = riding && tw > 0 && Math.abs(pw3 - tw) / tw <= 0.08;
+    if (riding) scene.on = onT ? scene.on + dt : 0; if (scene.on > scene.best) scene.best = scene.on;
+    if (scene.on >= 5) pill(12, h - 58 * u - 12, fmtT(scene.on), `${tl('on target', 'w celu')}${scene.best > scene.on + 1 ? ` · ${tl('best', 'rekord')} ${fmtT(scene.best)}` : ''}`, T.ok);
+    if (inC && (!scene.cl || scene.cl.no !== inC.no)) scene.cl = { no: inC.no, t0: R.t, x0: ax };
+    if (!inC && scene.cl) { const c0 = r.climbs[scene.cl.no - 1]; if (c0 && ax > r.dist[c0.b] && scene.cl.x0 <= r.dist[c0.a] + 120) scene.done = { no: c0.no, t: R.t - scene.cl.t0, d: R.t - scene.cl.t0 - c0.sec, until: now + 8000 }; scene.cl = null; }
+    if (scene.done && now < scene.done.until) { const q = scene.done, ad = Math.abs(q.d); pill(12, 12 + 58 * u + 8, `${tl('Climb', 'Podjazd')} ${q.no} · ${fmtT(q.t)}`, ad < 1.5 ? tl('right on plan', 'równo z planem') : q.d < 0 ? tl(`${fmtT(ad)} faster than plan`, `${fmtT(ad)} szybciej niż plan`) : tl(`${fmtT(ad)} slower than plan`, `${fmtT(ad)} wolniej niż plan`), q.d < 1.5 ? T.ok : null); } }
+  if (R.running && R.paused && !R.finished) { c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(0, 0, w, h); c.font = `500 34px ${FONT}`; c.fillStyle = T.ink; c.textAlign = 'center'; c.fillText(R.auto ? tl('Pedal to go on', 'Pedałuj, żeby jechać dalej') : tl('Paused', 'Pauza'), w / 2, h * 0.42); }
 }
 function sceneLoop(now) {
   requestAnimationFrame(sceneLoop);
-  if (S.view !== 'scenic' || !R.route || document.hidden || !$('#v-ride').classList.contains('on') || now - scene.drawn < (calm.matches ? 1000 : 33)) return;
+  if (S.view !== 'scenic' || !R.route || document.hidden || !$('#v-ride').classList.contains('on') || now - scene.drawn < (calm.matches ? 1000 : 6)) return;
   scene.drawn = now; drawScene(now);
 }
 requestAnimationFrame(sceneLoop);
+
+/* ================= media: something to watch, hear or read while riding ================= */
+// Every source here is free and carries no adverts. Nothing is requested from any of them until the rider picks one.
+const getJ = async (u, ms = 15000) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(u, { signal: c.signal, credentials: 'omit' }); if (!r.ok) throw 0; return await r.json(); }
+  catch (e) { throw new Error(tl('That site can\'t be reached right now.', 'Ta strona jest teraz niedostępna.')); } finally { clearTimeout(t); } };
+const https = u => { const s = String(u || '').replace(/^http:/, 'https:'); try { return encodeURI(decodeURI(s)); } catch (e) { return encodeURI(s); } };
+const qWords = q => q.trim().replace(/[^\p{L}\p{N} ]+/gu, ' ').trim();
+const iaQ = q => getJ(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(q)}&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&rows=50&sort%5B%5D=downloads+desc&output=json`).then(d => d.response.docs.map(x => ({ id: x.identifier, title: String(x.title || x.identifier), sub: [].concat(x.creator || []).join(', ') })));
+const iaWith = (base, q) => iaQ(base + (!q ? '' : q[0] === '~' ? ` AND ${q.slice(1)}` : ` AND (title:(${q}) OR creator:(${q}))`));
+const iaFiles = async (id, re) => { const m = await getJ(`https://archive.org/metadata/${encodeURIComponent(id)}`);
+  return (m.files || []).filter(f => re.test(f.format || '')).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })).map(f => ({ title: f.title || f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '), url: `https://archive.org/download/${encodeURIComponent(id)}/${f.name.split('/').map(encodeURIComponent).join('/')}` })); };
+const noFile = () => new Error(tl('This one has no file that plays here.', 'Tego nie da się tutaj odtworzyć.'));
+const wikiHost = () => `https://${LANG}.wikipedia.org`, wikiSum = s => ({ id: s.titles.canonical, title: s.titles.normalized, sub: s.description || String(s.extract || '').slice(0, 110) });
+let wlAll = null;
+const SRC = [
+  { id: 'nasa', kind: 'watch', name: 'NASA', lang: 'en', lic: tl('public domain', 'domena publiczna'), link: 'https://images.nasa.gov',
+    about: tl('Films from the NASA archive: missions, launches, the Earth from orbit.', 'Filmy z archiwum NASA: misje, starty, Ziemia z orbity.'),
+    topics: [['Apollo', 'Apollo'], [tl('Earth', 'Ziemia'), 'Earth from space'], ['Mars', 'Mars rover'], ['Webb', 'James Webb Space Telescope'], ['ISS', 'International Space Station'], ['Artemis', 'Artemis']],
+    list: async q => (await getJ(`https://images-api.nasa.gov/search?q=${encodeURIComponent(q[0] === '~' ? q.slice(1) : q)}&media_type=video&page_size=50`)).collection.items.map(i => i.data[0]).map(d => ({ id: d.nasa_id, title: d.title, sub: `${String(d.date_created || '').slice(0, 4)} · ${String(d.description || '').slice(0, 120)}` })),
+    open: async it => { const fs = (await getJ(`https://images-api.nasa.gov/asset/${encodeURIComponent(it.id)}`)).collection.items.map(x => https(x.href)), f = ['~medium.mp4', '~small.mp4', '~mobile.mp4', '~orig.mp4', '.mp4'].map(s => fs.find(u => u.endsWith(s))).find(Boolean); if (!f) throw noFile(); return { type: 'video', tracks: [{ title: it.title, url: f }] }; } },
+  { id: 'ccc', kind: 'watch', name: 'media.ccc.de', lang: 'en', lic: tl('free licence, mostly CC BY', 'wolna licencja, przeważnie CC BY'), link: 'https://media.ccc.de', noSearch: true,
+    about: tl('Talks on technology, science and society from the Chaos Communication Congress. English audio where there is one.', 'Wykłady o technologii, nauce i społeczeństwie z Chaos Communication Congress. Po angielsku, jeśli jest taka ścieżka.'),
+    topics: [['39C3 · 2025', '~39c3'], ['38C3 · 2024', '~38c3'], ['37C3 · 2023', '~37c3'], ['36C3 · 2019', '~36c3']],
+    list: async q => (await getJ(`https://api.media.ccc.de/public/conferences/${encodeURIComponent(q.replace('~', ''))}`)).events.filter(e => e.length > 600).sort((a, b) => b.view_count - a.view_count).slice(0, 60).map(e => ({ id: e.guid, title: e.title, sub: `${Math.round(e.length / 60)} min${e.persons && e.persons.length ? ' · ' + e.persons.slice(0, 2).join(', ') : ''}`, lg: e.original_language })),
+    open: async it => { const rs = (await getJ(`https://api.media.ccc.de/public/events/${encodeURIComponent(it.id)}`)).recordings.filter(r => r.mime_type === 'video/mp4').sort((a, b) => a.width - b.width), r = rs.find(x => x.language === 'eng') || rs.find(x => x.language === it.lg) || rs[0]; if (!r) throw noFile(); return { type: 'video', tracks: [{ title: it.title, url: https(r.recording_url) }] }; } },
+  { id: 'mit', kind: 'watch', name: 'MIT OpenCourseWare', lang: 'en', lic: 'CC BY-NC-SA', link: 'https://ocw.mit.edu',
+    about: tl('Whole university courses, lecture by lecture, kept at the Internet Archive.', 'Całe kursy uniwersyteckie, wykład po wykładzie, przechowywane w Internet Archive.'),
+    topics: [[tl('physics', 'fizyka'), '~title:(physics)'], [tl('mathematics', 'matematyka'), '~title:(calculus OR algebra OR mathematics OR equations)'], [tl('computing', 'informatyka'), '~title:(computer OR algorithms OR programming)'], [tl('biology', 'biologia'), '~title:(biology)'], [tl('economics', 'ekonomia'), '~title:(economics OR finance)']],
+    list: q => iaWith('creator:"MIT OpenCourseWare" AND mediatype:movies', q),
+    open: async it => { const tr = await iaFiles(it.id, /^(h\.264|MPEG4|512Kb MPEG4|h\.264 IA)$/i); if (!tr.length) throw noFile(); return { type: 'video', tracks: tr }; } },
+  { id: 'khan', kind: 'watch', name: 'Khan Academy', lang: 'en', lic: 'CC BY-NC-SA', link: 'https://archive.org/details/khanacademy',
+    about: tl('Short lessons on one idea at a time, from the early Khan Academy library at the Internet Archive.', 'Krótkie lekcje, każda o jednym zagadnieniu, z wczesnej biblioteki Khan Academy w Internet Archive.'),
+    topics: [[tl('history', 'historia'), '~title:(war OR revolution OR history OR empire)'], [tl('biology', 'biologia'), '~title:(cell OR evolution OR DNA OR heart)'], [tl('physics', 'fizyka'), '~title:(force OR energy OR velocity OR newton)'], [tl('economics', 'ekonomia'), '~title:(economics OR inflation OR market OR bank)'], [tl('chemistry', 'chemia'), '~title:(atom OR chemical OR molecule OR acid)']],
+    list: q => iaWith('collection:khanacademy AND mediatype:movies', q),
+    open: async it => { const tr = await iaFiles(it.id, /^(MPEG4|h\.264|512Kb MPEG4)$/i); if (!tr.length) throw noFile(); return { type: 'video', tracks: tr.slice(0, 1).map(t => ({ ...t, title: it.title })) }; } },
+  { id: 'wl', kind: 'listen', name: 'Wolne Lektury', lang: 'pl', lic: tl('public domain and free licences', 'domena publiczna i wolne licencje'), link: 'https://wolnelektury.pl',
+    about: tl('Polish and world literature read aloud, from the Wolne Lektury library run by a foundation.', 'Literatura polska i światowa czytana na głos, z biblioteki Wolne Lektury prowadzonej przez fundację.'),
+    topics: [['powieści', '~powieść'], ['opowiadania', '~opowiadanie'], ['nowele', '~nowela'], ['baśnie', '~baśń'], ['dramaty', '~dramat'], ['poezja', '~wiersz']],
+    list: async q => { if (!wlAll) wlAll = await getJ('https://wolnelektury.pl/api/audiobooks/?format=json', 30000); const g = q[0] === '~' ? q.slice(1) : '', w = g ? '' : q.toLowerCase();
+      return wlAll.filter(b => g ? String(b.genre || '').toLowerCase().includes(g) : `${b.title} ${b.author}`.toLowerCase().includes(w)).slice(0, 120).map(b => ({ id: b.slug, title: b.title, sub: [b.author, b.epoch].filter(Boolean).join(' · '), href: b.href })); },
+    open: async it => { const b = await getJ(String(it.href).replace(/\/?$/, '/') + '?format=json'), tr = (b.media || []).filter(m => m.type === 'mp3').map(m => ({ title: String(m.name || '').replace(/^(\d+)\. .*?, .*?, /, '$1. '), url: https(m.url) })); if (!tr.length) throw noFile(); return { type: 'audio', tracks: tr }; } },
+  { id: 'lv', kind: 'listen', name: 'LibriVox', lang: 'en', lic: tl('public domain', 'domena publiczna'), link: 'https://librivox.org',
+    about: tl('Classic books read aloud by volunteers: novels, philosophy, science, history.', 'Klasyka czytana na głos przez wolontariuszy: powieści, filozofia, nauka, historia.'),
+    topics: [[tl('most loved', 'najpopularniejsze'), ''], [tl('philosophy', 'filozofia'), '~subject:(philosophy)'], [tl('science', 'nauka'), '~subject:(science)'], [tl('history', 'historia'), '~subject:(history)'], [tl('adventure', 'przygoda'), '~subject:(adventure)'], [tl('short stories', 'opowiadania'), '~subject:("short stories")']],
+    list: q => iaWith('collection:librivoxaudio AND mediatype:audio AND language:(eng OR English)', q),
+    open: async it => { let tr = await iaFiles(it.id, /^64Kbps MP3$/i); if (!tr.length) tr = await iaFiles(it.id, /^VBR MP3$/i); if (!tr.length) throw noFile(); return { type: 'audio', tracks: tr }; } },
+  { id: 'wiki', kind: 'read', name: 'Wikipedia', lang: 'app', lic: 'CC BY-SA', link: wikiHost(),
+    about: tl('The free encyclopedia, in large type that scrolls by itself. Today\'s featured article, what people are reading, or anything you search for.', 'Wolna encyklopedia dużą czcionką, która przewija się sama. Najczęściej czytane artykuły, losowe hasła albo cokolwiek wyszukasz.'),
+    topics: PL ? [['najczęściej czytane', '~mr'], ['losowe', '~random']] : [['featured today', '~tfa'], ['most read', '~mr'], ['on this day', '~otd'], ['random', '~random']],
+    list: async q => { if (q === '~random') return (await Promise.all(Array.from({ length: 8 }, () => getJ(`${wikiHost()}/api/rest_v1/page/random/summary`).catch(() => null)))).filter(Boolean).map(wikiSum);
+      if (q[0] === '~') { const d = new Date(Date.now() - 864e5), f = await getJ(`${wikiHost()}/api/rest_v1/feed/featured/${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${String(d.getUTCDate()).padStart(2, '0')}`, 30000);
+        return q === '~tfa' ? (f.tfa ? [wikiSum(f.tfa)] : []) : q === '~otd' ? (f.onthisday || []).filter(e => e.pages && e.pages[0]).map(e => ({ ...wikiSum(e.pages[0]), sub: `${e.year}: ${e.text}`.slice(0, 130) })) : ((f.mostread || {}).articles || []).filter(a => a.titles && !a.titles.canonical.includes(':') && a.type === 'standard').slice(0, 40).map(wikiSum); }
+      const d = await getJ(`${wikiHost()}/w/api.php?action=opensearch&search=${encodeURIComponent(q)}&limit=20&format=json&origin=*`); return d[1].map(t => ({ id: t.replace(/ /g, '_'), title: t, sub: '' })); },
+    open: async it => { let r; try { r = await fetch(`${wikiHost()}/api/rest_v1/page/html/${encodeURIComponent(it.id)}`, { credentials: 'omit' }); } catch (e) {} if (!r || !r.ok) throw new Error(tl('That article can\'t be loaded right now.', 'Tego artykułu nie da się teraz wczytać.'));
+      return { type: 'article', node: cleanWiki(await r.text(), it.title), href: `${wikiHost()}/wiki/${encodeURIComponent(it.id)}` }; } },
+];
+// Wikipedia's HTML is copied node by node into fresh elements: only plain text tags, links and Wikimedia images survive, never a script, a style or a handler
+const WTAG = new Set('P H2 H3 H4 H5 UL OL LI A B I EM STRONG SPAN DIV SECTION FIGURE FIGCAPTION IMG TABLE THEAD TBODY TR TD TH CAPTION BLOCKQUOTE SUP SUB BR DL DT DD CODE PRE SMALL ABBR CITE Q'.split(' '));
+const WDROP = 'script,style,link,meta,base,noscript,iframe,object,embed,form,input,button,select,textarea,audio,video,svg,math,.mw-editsection,.navbox,.metadata,.ambox,.infobox,.sidebar,.hatnote,.noprint,.reflist,.references,.mw-references-wrap,sup.mw-ref,sup.reference,.mw-empty-elt,.navigation-not-searchable,.gallery,.sistersitebox,.portalbox,.authority-control';
+function cleanWiki(text, title) {
+  const doc = new DOMParser().parseFromString(text, 'text/html'); doc.querySelectorAll(WDROP).forEach(n => n.remove());
+  const copy = (src, dst) => { for (const n of src.childNodes) {
+    if (n.nodeType === 3) { dst.appendChild(document.createTextNode(n.data)); continue; } if (n.nodeType !== 1) continue;
+    if (!WTAG.has(n.tagName)) { copy(n, dst); continue; }
+    const el = document.createElement(n.tagName === 'SECTION' ? 'div' : n.tagName);
+    if (n.tagName === 'A') { const hr = n.getAttribute('href') || '';
+      if (hr.startsWith('./') && !hr.slice(2).split('#')[0].includes(':') && hr.length > 2 && hr[2] !== '#') { let t = hr.slice(2).split('#')[0]; try { t = decodeURIComponent(t); } catch (e) {} el.dataset.wiki = t; el.href = '#'; }
+      else if (/^https?:\/\//.test(hr)) { el.href = hr; el.target = '_blank'; el.rel = 'noopener'; } else { copy(n, dst); continue; } }
+    if (n.tagName === 'IMG') { const s = n.getAttribute('src') || '', u = s.startsWith('//') ? 'https:' + s : s; if (!/^https:\/\/([a-z]+\.)?wikimedia\.org\//.test(u)) continue; el.src = u; el.alt = n.getAttribute('alt') || ''; el.loading = 'lazy'; }
+    if (n.tagName === 'TD' || n.tagName === 'TH') for (const a of ['colspan', 'rowspan']) { const k = parseInt(n.getAttribute(a)); if (k > 1 && k < 50) el.setAttribute(a, k); }
+    copy(n, el); dst.appendChild(el); } };
+  const out = document.createElement('article'); out.className = 'mread'; const h1 = document.createElement('h1'); h1.textContent = title; out.appendChild(h1); copy(doc.body, out); return out;
+}
+const M = { kind: store.get('mkind', 'watch'), view: 'sources', src: null, q: '', items: null, play: null, tr: 0, busy: null, err: '', token: 0, size: store.get('readSize', 1.375), scroll: store.get('readScroll', 'off') };
+const mSrc = id => SRC.find(s => s.id === id);
+const mKeep = t => { const p = M.play; store.set('media', p ? { src: p.src.id, it: p.it, tr: M.tr, t: Math.floor(t || 0) } : null); };
+function mLoad(at) {
+  const p = M.play, v = $('#mVid'), a = $('#mAudio'); v.pause(); a.pause(); $('#mStage').hidden = true; $('#mAud').hidden = true; if (!p || p.type === 'article') { v.removeAttribute('src'); a.removeAttribute('src'); mKeep(0); return; }
+  const el = p.type === 'video' ? v : a, t = p.tracks[M.tr]; (p.type === 'video' ? a : v).removeAttribute('src'); el.src = t.url;
+  if (at > 1) el.addEventListener('loadedmetadata', () => { try { el.currentTime = at; } catch (e) {} }, { once: true });
+  el.play().catch(() => {}); mKeep(at);
+}
+for (const id of ['#mVid', '#mAudio']) { const el = $(id); let last = 0;
+  el.addEventListener('ended', () => { if (M.play && M.play.tracks && M.tr < M.play.tracks.length - 1) { M.tr++; mLoad(0); mRender(); } });
+  el.addEventListener('timeupdate', () => { if (Math.abs(el.currentTime - last) >= 5) { last = el.currentTime; mKeep(last); } });
+  el.addEventListener('error', () => { if (el.getAttribute('src')) { M.err = tl('This file doesn\'t play in this browser. Try another one.', 'Ten plik nie odtwarza się w tej przeglądarce. Spróbuj innego.'); mRender(); } }); }
+async function mList(q) { const tk = ++M.token; M.q = q; M.items = null; M.err = ''; M.view = 'list'; mRender();
+  try { const items = await M.src.list(q); if (tk !== M.token) return; M.items = items; } catch (e) { if (tk !== M.token) return; M.err = e.message; M.items = []; } mRender(); }
+async function mOpen(src, it, tr = 0, at = 0) { const tk = ++M.token; M.err = ''; M.busy = it.id; mRender();
+  try { const p = await src.open(it); if (tk !== M.token) return; M.play = { ...p, src, it }; M.src = src; M.kind = src.kind; M.tr = Math.max(0, Math.min(tr, (p.tracks || [0]).length - 1)); M.view = 'now'; M.busy = null; mLoad(at); $('#mBody').scrollTop = 0; }
+  catch (e) { if (tk !== M.token) return; M.busy = null; M.err = e.message; } mRender(); }
+function mRender() {
+  const bar = $('#mBar'), body = $('#mBody'), p = M.play, now = M.view === 'now' && p, kinds = [['watch', tl('watch', 'oglądaj')], ['listen', tl('listen', 'słuchaj')], ['read', tl('read', 'czytaj')]];
+  const row = (attr, title, sub, tag, on) => `<button class="mrow${on ? ' on' : ''}" ${attr}><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${tag ? `<span class="tg">${esc(tag)}</span>` : ''}</button>`;
+  bar.innerHTML = (now ? '' : `<div class="seg" role="group" aria-label="${tl('Kind of media', 'Rodzaj mediów')}">${kinds.map(([k, l]) => `<button data-k="${k}" class="${k === M.kind && M.view !== 'now' ? 'on' : ''}" aria-pressed="${k === M.kind && M.view !== 'now'}">${l}</button>`).join('')}</div>`)
+    + (M.view !== 'sources' ? `<button class="btn sm ghost" id="mBack">${now ? tl('back to the list', 'wróć do listy') : tl('all sources', 'wszystkie źródła')}</button><span class="ttl">${esc(now ? p.it.title : M.src.name)}</span>` : '')
+    + (now && p.type === 'article' ? `<span class="lg">${tl('type', 'czcionka')}</span><div class="seg"><button data-rs="-1" aria-label="${tl('Smaller type', 'Mniejsza czcionka')}">A−</button><button data-rs="1" aria-label="${tl('Larger type', 'Większa czcionka')}">A+</button></div><span class="lg">${tl('scroll', 'przewijanie')}</span><div class="seg">${[['off', tl('off', 'wył.')], ['slow', tl('slow', 'wolno')], ['fast', tl('fast', 'szybko')]].map(([k, l]) => `<button data-sc="${k}" class="${M.scroll === k ? 'on' : ''}" aria-pressed="${M.scroll === k}">${l}</button>`).join('')}</div>` : '');
+  $('#mStage').hidden = !(now && p.type === 'video'); $('#mAud').hidden = !(now && p.type === 'audio'); if (now && p.type === 'audio') $('#mAudT').textContent = p.it.title;
+  body.style.setProperty('--rs', M.size + 'rem');
+  const err = M.err ? `<p class="mnote err" role="alert">${esc(M.err)}</p>` : '';
+  if (now) {
+    if (p.type === 'article') { if (body.firstChild !== p.node) { body.textContent = ''; body.appendChild(p.node); } }
+    else body.innerHTML = err + (p.tracks.length > 1 ? p.tracks.map((t, i) => row(`data-tr="${i}"`, t.title, '', i === M.tr ? tl('NOW', 'TERAZ') : '', i === M.tr)).join('') : '');
+    $('#mCredit').innerHTML = `${tl('Source:', 'Źródło:')} <a href="${esc(p.href || p.src.link)}" target="_blank" rel="noopener">${esc(p.src.name)}</a> · ${esc(p.src.lic)}`;
+  } else if (M.view === 'list') {
+    const s = M.src; body.innerHTML = `<div class="mtools">${s.topics.length ? `<div class="seg">${s.topics.map(([l, q]) => `<button data-top="${esc(q)}" class="${q === M.q ? 'on' : ''}" aria-pressed="${q === M.q}">${esc(l)}</button>`).join('')}</div>` : ''}${s.noSearch ? '' : `<form id="mFind"><input type="search" id="mQ" placeholder="${tl('search', 'szukaj')} ${esc(s.name)}" aria-label="${tl('Search', 'Szukaj')} ${esc(s.name)}" value="${M.q[0] === '~' ? '' : esc(M.q)}"><button class="btn sm" type="submit">${tl('search', 'szukaj')}</button></form>`}</div>`
+      + err + (M.items === null ? `<p class="mnote" role="status">${tl('Loading…', 'Wczytywanie…')}</p>` : !M.items.length && !M.err ? `<p class="mnote">${tl('Nothing found. Try another word.', 'Nic nie znaleziono. Spróbuj innego słowa.')}</p>` : M.items.map((it, i) => row(`data-it="${i}"${M.busy ? ' disabled' : ''}`, it.title, it.sub, M.busy === it.id ? '…' : '', p && p.it.id === it.id)).join(''));
+    $('#mCredit').innerHTML = `<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.name)}</a> · ${esc(s.lic)} · ${tl('free, no adverts', 'za darmo, bez reklam')}`;
+  } else {
+    const saved = store.get('media', null), ss = saved && mSrc(saved.src), list = SRC.filter(s => s.kind === M.kind).sort((a, b) => (a.lang === 'app' || a.lang === LANG ? 0 : 1) - (b.lang === 'app' || b.lang === LANG ? 0 : 1));
+    body.innerHTML = err + (p ? row('data-now="1"', p.it.title, `${tl('open now', 'otwarte teraz')} · ${p.src.name}`, tl('NOW', 'TERAZ'), true) : ss ? row(`data-cont="1"${M.busy ? ' disabled' : ''}`, saved.it.title, `${tl('continue where you stopped', 'kontynuuj od miejsca, w którym przerwano')} · ${ss.name}`, M.busy ? '…' : '') : '')
+      + list.map(s => row(`data-src="${s.id}"`, s.name, s.about, s.lang !== 'app' && s.lang !== LANG ? s.lang.toUpperCase() : '')).join('')
+      + `<p class="mnote">${tl('Everything here is free and has no adverts. It loads from the site named on each line, and only when you pick it. cyqo sends those sites nothing about you or your ride.', 'Wszystko tutaj jest darmowe i bez reklam. Wczytuje się ze strony podanej w każdym wierszu i dopiero wtedy, gdy ją wybierzesz. cyqo nie wysyła tym stronom nic o tobie ani o twojej jeździe.')}</p>`;
+    $('#mCredit').innerHTML = '';
+  }
+}
+$('#media').addEventListener('click', e => { const b = e.target.closest('button,a'); if (!b || !$('#media').contains(b)) return; const d = b.dataset;
+  if (d.wiki) { e.preventDefault(); mOpen(mSrc('wiki'), { id: d.wiki.replace(/ /g, '_'), title: d.wiki.replace(/_/g, ' ') }); }
+  else if (d.k) { M.kind = d.k; store.set('mkind', d.k); M.view = 'sources'; M.err = ''; mRender(); }
+  else if (b.id === 'mBack') { M.err = ''; if (M.view === 'now' && M.items) M.view = 'list'; else M.view = 'sources'; mRender(); }
+  else if (d.src) { M.src = mSrc(d.src); mList(M.src.topics.length ? M.src.topics[0][1] : ''); }
+  else if (d.top != null) mList(d.top);
+  else if (d.it != null && M.items[+d.it]) mOpen(M.src, M.items[+d.it]);
+  else if (d.tr != null) { M.tr = +d.tr; mLoad(0); mRender(); }
+  else if (d.now) { M.view = 'now'; M.src = M.play.src; mRender(); }
+  else if (d.cont) { const s = store.get('media', null), src = s && mSrc(s.src); if (src) { M.items = null; mOpen(src, s.it, s.tr || 0, s.t || 0); } }
+  else if (d.rs) { M.size = clamp(Math.round((M.size + d.rs * 0.125) * 1000) / 1000, 1, 2.5); store.set('readSize', M.size); mRender(); }
+  else if (d.sc) { M.scroll = d.sc; store.set('readScroll', d.sc); mRender(); } });
+$('#media').addEventListener('submit', e => { if (e.target.id !== 'mFind') return; e.preventDefault(); const q = qWords($('#mQ').value); if (q) mList(q); });
+// the reader moves by itself, so both hands can stay on the bars
+{ let last = 0, acc = 0; const step = now => { requestAnimationFrame(step); const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (M.scroll === 'off' || M.view !== 'now' || !M.play || M.play.type !== 'article' || S.view !== 'split' || document.hidden || !$('#v-ride').classList.contains('on')) { acc = 0; return; }
+    acc += dt * M.size * (M.scroll === 'fast' ? 26 : 13); if (acc >= 1) { const n = Math.floor(acc); acc -= n; $('#mBody').scrollTop += n; } }; requestAnimationFrame(step); }
 
 /* ================= phone remote: computer side ================= */
 const remote = { on: false, peer: null, conns: new Set(), bc: null, code: null, bcSeen: 0, netErr: false };
@@ -4494,7 +4716,7 @@ function remoteCmd(m) {
   else if (c === 'finish') { if (R.running && !R.finished) finish(R.len - R.dist <= 50); }
   else if (c === 'mode') { S.mode = m.v === 'erg' ? 'erg' : 'sim'; saveS(); syncMode(); if (R.route) R.ergCmd = null; sendControl(true); }
   else if (c === 'adj') { const v = clamp(+m.v || 0, -10, 10); if (S.mode === 'sim') S.difficulty = clamp(S.difficulty + v, 0, 100); else S.intensity = clamp(S.intensity + v, 60, 120); saveS(); syncMode(); sendControl(true); }
-  else if (c === 'view') { S.view = S.view === 'scenic' ? 'data' : 'scenic'; saveS(); syncView(); }
+  else if (c === 'view') nextView();
   if (R.route && !$('#v-ride').classList.contains('on') && !$('#dlg').open) show('ride');
   render(true); broadcastStatus();
 }
@@ -4651,7 +4873,7 @@ $('#bImport').onchange = async e => {
 };
 
 /* ================= boot ================= */
-window.FV = { ftmsPower, ftmsSim, fecMsg, fecPowerPage, fecGradePage, steadySpeed, curveAt, parseLink, tcx, codeFrom, get R() { return R; }, get rides() { return rides; }, get routes() { return routes; }, get folder() { return folder; }, get strava() { return strava; } };
+window.FV = { ftmsPower, ftmsSim, fecMsg, fecPowerPage, fecGradePage, steadySpeed, curveAt, parseLink, tcx, codeFrom, get R() { return R; }, get rides() { return rides; }, get routes() { return routes; }, get folder() { return folder; }, get strava() { return strava; }, get scene() { return scene; } };
 async function migrate() {
   let oldRoutes = null, oldHist = null;
   try { oldRoutes = JSON.parse(localStorage.getItem('rt.races') || 'null'); oldHist = JSON.parse(localStorage.getItem('rt.history') || 'null'); } catch (e) {}
@@ -4701,7 +4923,7 @@ document.body.innerHTML = `<div class="rm">
   <div class="rm-adj"><button class="btn rm-big" id="rmMinus" aria-label="${tl('Less', 'Mniej')}">−</button><div><span id="rmSlL">${tl('difficulty', 'trudność')}</span><b id="rmSl">—</b></div><button class="btn rm-big" id="rmPlus" aria-label="${tl('More', 'Więcej')}">+</button></div>
   <div class="seg" id="rmMode"><button data-m="sim">${tl('sim · gradient', 'sim · nachylenie')}</button><button data-m="erg">${tl('ERG · watts', 'ERG · waty')}</button></div>
   <div class="rm-row"><button class="btn" id="rmLater">${tl('save for later', 'dokończ później')}</button><button class="btn danger" id="rmFin">${tl('finish', 'zakończ')}</button></div>
-  <button class="btn ghost" id="rmView">${tl('switch scenic / dashboard on the big screen', 'przełącz krajobraz / panel na dużym ekranie')}</button>
+  <button class="btn ghost" id="rmView">${tl('switch the view on the big screen', 'zmień widok na dużym ekranie')}</button>
 </div>`;
 let send = null, kind = '', lastMsg = 0, st = null, finArm = 0;
 const setConn = (cls, txt) => { const p = $('#rmConn'); p.className = 'dev ' + cls; p.querySelector('span').textContent = txt; };
