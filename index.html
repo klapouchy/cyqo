@@ -222,6 +222,21 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--face)}
 .scroll{overflow-x:auto;position:relative}
 .rtab{position:relative}
 .rtab .nm{font-weight:500}
+.fascia.setup{margin:0 0 var(--s6);gap:var(--s4) var(--s5);padding:var(--s5)}
+.setup-head,.setup-note,.setup-keys{flex:1 1 100%}
+.setup .setup-head h2{font-size:1.5rem;margin:0}.setup-head p{margin:var(--s1) 0 0;max-width:60ch}
+.setup .field{width:150px}
+.setup .grp{gap:6px}
+.setup-note{margin:0;font-size:.9375rem;min-height:1.5em;max-width:68ch}
+.setup-keys{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3) var(--s5)}
+.setup-keys .btn{min-width:200px}
+.setup-keys .lnk{color:var(--mute);min-height:44px}
+.notice.ok::before{background:var(--lampOk)}
+.st.savedline{white-space:normal;font-size:.9375rem;color:var(--ink);margin:var(--s4) 0 0}
+.copies{list-style:none;margin:0 0 var(--s4);padding:0;border-top:1px solid var(--line)}
+.copies li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);padding:var(--s2) 0;border-bottom:1px solid var(--line);font-size:.9375rem}
+.copies .st{font-size:.9375rem;color:var(--ink)}
+.copies .v{color:var(--mute);text-align:right}
 .ridehead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s2) var(--s4)}
 .fascia.selbar{position:sticky;bottom:var(--s2);z-index:4;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s4)}
 .selbar .seln{margin-right:auto;font-weight:500;font-variant-numeric:tabular-nums}
@@ -542,6 +557,15 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
   <p class="notice" id="fsWarn" hidden><span></span><button class="btn sm" id="fsWarnBtn" data-pl="połącz ponownie">reconnect</button></p>
   <p class="notice" id="btWarn" hidden><span data-pl="Ta przeglądarka nie obsługuje Bluetooth, więc nie połączy się z trenażerem. Użyj <b>Chrome</b> lub <b>Edge</b> w systemie Windows, macOS, ChromeOS lub Android. Na iPhonie i iPadzie użyj przeglądarki Bluefy. Tryb demo działa wszędzie.">This browser has no Bluetooth, so it can't reach the trainer. Use <b>Chrome</b> or <b>Edge</b> on Windows, macOS, ChromeOS or Android. On iPhone and iPad use the Bluefy browser. Demo mode works everywhere.</span></p>
   <h1 class="vh" data-pl="Start">Home</h1>
+  <section class="fascia setup" id="setup" aria-labelledby="setupH" hidden>
+    <div class="setup-head"><h2 id="setupH" data-pl="Zanim ruszysz">Before your first ride</h2><p class="muted" data-pl="Od tych dwóch liczb zależy każdy cel mocy. Zmienisz je później w Ustawieniach.">Every power target comes from these two numbers. You can change them later in Settings.</p></div>
+    <label class="field" data-pl-t="twoja waga (kg)">your weight (kg)<input type="text" inputmode="decimal" autocomplete="off" id="suW" placeholder="75"></label>
+    <div class="grp"><span class="lg" id="suKnowL" data-pl="znasz swoje FTP?">do you know your FTP?</span><div class="seg" id="suKnow" role="group" aria-labelledby="suKnowL"><button data-k="yes" data-pl="tak">yes</button><button data-k="no" data-pl="nie">no</button></div></div>
+    <label class="field" id="suFtpBox" hidden>FTP (W)<input type="text" inputmode="decimal" autocomplete="off" id="suFtp"></label>
+    <div class="grp" id="suLevelBox" hidden><span class="lg" id="suLevelL" data-pl="ile jeździsz?">how much do you ride?</span><div class="seg" id="suLevel" role="group" aria-labelledby="suLevelL"><button data-k="1.8" data-pl="dopiero zaczynam">just starting</button><button data-k="2.3" data-pl="1–3 h w tygodniu">1–3 h a week</button><button data-k="2.8" data-pl="4–7 h w tygodniu">4–7 h a week</button><button data-k="3.3" data-pl="8 h lub więcej">8 h or more</button></div></div>
+    <p class="setup-note" id="suNote" role="status"></p>
+    <div class="setup-keys"><button class="btn pri" id="suSave" disabled data-pl="zapisz">save</button><button class="lnk" id="suSkip" data-pl="pomiń na razie">skip for now</button></div>
+  </section>
   <section class="glass log" id="log" aria-labelledby="logH" hidden>
     <h2 class="vh" id="logH" data-pl="Dziennik jazd i następna jazda">Riding log and next ride</h2>
     <div class="cue" id="nextCue"><i class="lamp"></i><p><span class="lg" id="nextLg" data-pl="następna jazda">next ride</span><span id="nextText">—</span><small><span id="nextWhy"></span><span id="nextFacts" class="x"></span></small></p><button class="btn sm" id="nextBtn" hidden data-pl="pokaż trasę">show route</button></div>
@@ -637,6 +661,7 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
 <section class="view" id="v-rides">
   <div class="ridehead"><h1 data-pl="Twoje jazdy">Your rides</h1><button class="btn sm ghost" id="selOn" hidden data-pl="zaznacz jazdy">select rides</button></div>
   <p class="muted measure" data-pl="Jazdy zapisują się same. Wstrzymana jazda czeka tutaj, aż ją wznowisz. Twoja najszybsza ukończona jazda na trasie staje się duchem, z którym ścigasz się następnym razem.">Rides save by themselves. A paused ride waits here until you resume it. Your fastest finished ride on a route becomes the ghost you race next time.</p>
+  <p class="notice" id="ridesSafe" hidden><span></span><button class="btn sm" id="safeBtn" hidden data-pl="zrób drugą kopię">keep a second copy</button></p>
   <div id="ridesBody"></div>
   <div class="fascia selbar" id="selBar" hidden>
     <span class="seln" id="selN" role="status"></span>
@@ -662,6 +687,7 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
         <label data-pl-t="opór toczenia (Crr)">rolling resistance (Crr)<input type="text" inputmode="decimal" autocomplete="off" id="s-crr"></label>
       </div>
       <p class="muted small hint" id="cdaHint" data-pl="CdA orientacyjnie: 0.25 pozycja czasowa, 0.32 dolny chwyt, 0.40 dłonie na klamkach.">CdA guide: 0.25 time-trial position, 0.32 hands on the drops, 0.40 hands on the hoods.</p>
+      <p class="muted small hint" id="ftpNote" hidden></p>
     </section>
     <section class="set">
       <h2 data-pl="Aplikacja">App</h2>
@@ -678,6 +704,7 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
     <section class="set">
       <h2 data-pl="Twoje dane">Your data</h2>
       <p class="muted" data-pl-t="Trasy, jazdy i ustawienia są zapisane w tej przeglądarce. ">Routes, rides and settings are stored in this browser. <span id="persistNote"></span></p>
+      <ul class="copies" id="copies"></ul>
       <h3 data-pl="Folder danych">Data folder</h3>
       <div id="fsBox">
         <p class="muted measure" data-pl="Wybierz folder. cyqo zapisuje w nim każdą jazdę, zaimportowaną trasę i ustawienia jako zwykłe pliki i wczytuje je przy starcie. Gdy dane przeglądarki zostaną wyczyszczone, nic nie przepada. Umieść folder w iCloud Drive albo Dropboxie, żeby korzystać z niego na kilku komputerach.">Choose a folder. cyqo saves every ride, imported route and setting there as plain files, and reads them when it starts. If the browser's data is cleared, nothing is lost. Put the folder in iCloud Drive or Dropbox to use it on more than one computer.</p>
@@ -3052,11 +3079,12 @@ const store = {
   del(k) { try { localStorage.removeItem('fv.' + k); } catch (e) {} }
 };
 let oldS = null; try { oldS = JSON.parse(localStorage.getItem('rt.settings') || 'null'); } catch (e) {}
-const S = Object.assign({ ftp: 250, weight: 75, bike: 9, cda: 0.32, crr: 0.004, difficulty: 100, intensity: 100, mode: 'sim', theme: 'auto', autoPause: true, lang: 'auto', stravaId: '', stravaSecret: '', view: 'data', remoteBase: '', remoteCode: '' }, oldS || {}, store.get('settings', {}));
+const freshUser = !oldS && store.get('settings', null) === null;
+const S = Object.assign({ ftp: 250, weight: 75, bike: 9, cda: 0.32, crr: 0.004, difficulty: 100, intensity: 100, mode: 'sim', theme: 'auto', autoPause: true, lang: 'auto', setup: !freshUser, ftpEst: false, stravaId: '', stravaSecret: '', view: 'data', remoteBase: '', remoteCode: '' }, oldS || {}, store.get('settings', {}));
 // set by the data folder once it exists; storage writes report here so the folder can follow
 const hook = { touch() {}, drop() {} };
 // rider settings that travel with the data folder; a change is only timestamped when one of these really changes, so a fresh browser's defaults never outrank a folder's settings
-const SYNC_KEYS = ['ftp', 'weight', 'bike', 'cda', 'crr', 'difficulty', 'intensity', 'mode', 'theme', 'lang', 'autoPause', 'view'], settingsSig = () => JSON.stringify(SYNC_KEYS.map(k => S[k]));
+const SYNC_KEYS = ['ftp', 'weight', 'bike', 'cda', 'crr', 'difficulty', 'intensity', 'mode', 'theme', 'lang', 'autoPause', 'view', 'setup', 'ftpEst'], settingsSig = () => JSON.stringify(SYNC_KEYS.map(k => S[k]));
 if (store.get('settingsSig', null) === null) store.set('settingsSig', settingsSig());
 const saveS = () => { store.set('settings', S); const sig = settingsSig(); if (sig !== store.get('settingsSig', null)) { store.set('settingsSig', sig); store.set('settingsAt', new Date().toISOString()); hook.touch('settings'); } };
 const fmtT = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
@@ -3349,8 +3377,9 @@ async function finishStrava(text) {
 function renderStrava() {
   const b = $('#stravaBox');
   if (strava.connected()) { const t = strava.tok;
-    b.innerHTML = `<p><span class="tag ok">${tl('connected', 'połączono')}</span> ${t.athlete && t.athlete.name ? tl('as', 'jako') + ' <b>' + esc(t.athlete.name) + '</b>' : ''}</p><p class="muted small measure">${tl('You can post finished rides as Virtual Rides, with the route\'s map. You can also import your Strava routes and outdoor rides and ride them here.', 'Ukończone jazdy możesz publikować jako Virtual Ride, z mapą trasy. Możesz też importować swoje trasy i jazdy w terenie ze Stravy i przejechać je tutaj.')} ${t.scope && !/activity:write/.test(t.scope) ? tl('<b>It can\'t upload rides yet:</b> reconnect and leave “Upload your activities” ticked.', '<b>Brak prawa do wysyłania jazd:</b> połącz ponownie i zostaw zaznaczone „Upload your activities”.') : ''}</p><div class="row"><button class="btn" id="stPick2">${tl('import from Strava…', 'importuj ze Stravy…')}</button><button class="btn ghost" id="stOff">${tl('disconnect', 'rozłącz')}</button></div>`;
-    $('#stOff').onclick = () => { strava.tok = null; renderStrava(); toast(tl('Strava disconnected', 'Strava rozłączona')); }; $('#stPick2').onclick = stravaPicker; return; }
+    b.innerHTML = `<p><span class="tag ok">${tl('connected', 'połączono')}</span> ${t.athlete && t.athlete.name ? tl('as', 'jako') + ' <b>' + esc(t.athlete.name) + '</b>' : ''}</p><p class="muted small measure">${tl('You can post finished rides as Virtual Rides, with the route\'s map. Rides you posted can be loaded back here if this browser ever loses them. You can also import your Strava routes and outdoor rides and ride them here.', 'Ukończone jazdy możesz publikować jako Virtual Ride, z mapą trasy. Opublikowane jazdy da się tu wczytać z powrotem, gdyby ta przeglądarka je straciła. Możesz też importować swoje trasy i jazdy w terenie ze Stravy i przejechać je tutaj.')} ${t.scope && !/activity:write/.test(t.scope) ? tl('<b>It can\'t upload rides yet:</b> reconnect and leave “Upload your activities” ticked.', '<b>Brak prawa do wysyłania jazd:</b> połącz ponownie i zostaw zaznaczone „Upload your activities”.') : ''}</p><div class="row"><button class="btn" id="stPick2">${tl('import from Strava…', 'importuj ze Stravy…')}</button><button class="btn" id="stPull">${tl('get my rides back', 'pobierz moje jazdy')}</button><button class="btn ghost" id="stOff">${tl('disconnect', 'rozłącz')}</button></div>`;
+    $('#stOff').onclick = () => { strava.tok = null; renderStrava(); toast(tl('Strava disconnected', 'Strava rozłączona')); }; $('#stPick2').onclick = stravaPicker; $('#stPull').onclick = pullStrava; setTimeout(paintSafe); return; }
+  setTimeout(paintSafe);
   b.innerHTML = `<p class="muted measure">${tl('Post finished rides to Strava and import your Strava routes. Strava asks every app for its own API key, so you set this up once. It takes about 3 minutes:', 'Publikuj ukończone jazdy na Stravie i importuj swoje trasy. Strava wymaga, żeby każda aplikacja miała własny klucz API, więc trzeba to raz ustawić. Zajmuje to około 3 minut:')}</p>
   <ol class="steps">
     <li>${tl('Open', 'Otwórz')} <a href="https://www.strava.com/settings/api" target="_blank" rel="noopener">strava.com/settings/api</a> ${tl('and create an app. Any name, website and icon will do. Set <b>Authorization Callback Domain</b> to <code>localhost</code>.', 'i utwórz aplikację. Nazwa, strona i ikona mogą być dowolne. W polu <b>Authorization Callback Domain</b> wpisz <code>localhost</code>.')}</li>
@@ -3407,7 +3436,7 @@ $('#stravaPick').onclick = stravaPicker;
 
 /* ================= routes view ================= */
 function renderRoutes() {
-  renderLog();
+  paintSetup(); renderLog();
   const list = $('#routeList'), q = filter.trim().toLowerCase(), cnt = { all: routes.length, road: 0, gravel: 0, mtb: 0, training: 0 };
   for (const r of routes) cnt[kindOf(r)]++;
   if (!cnt[kindF]) kindF = 'all'; if (kindF !== 'training') purpF = 'all';
@@ -3500,11 +3529,32 @@ function suggest(L) {
   if (chronic >= 50 && pct <= -25) return out(tl('Keep your load up:', 'Utrzymaj obciążenie:'), 'steady', tl(`your load of ${load7} in 7 days is ${-pct}% below your 4-week average (${chronic}).`, `obciążenie ${load7} z 7 dni jest o ${-pct}% niższe niż twoja średnia z 4 tygodni (${chronic}).`));
   return out(tl('On track:', 'Wszystko gra:'), 'steady', tl(`your load is ${load7} in 7 days${chronic ? `, and your 4-week average is ${chronic}` : ''}. A steady ride keeps it there.`, `obciążenie z 7 dni to ${load7}${chronic ? `, a średnia z 4 tygodni to ${chronic}` : ''}. Równa jazda je utrzyma.`));
 }
+// first run: weight, and FTP if the rider knows it; otherwise an estimate from how much they ride, flagged until the FTP test measures it
+const TEST = '01 FTP test – 20 min climb';
+let suKnow = null, suLvl = null, ftpFrom = null;
+function paintSetup() {
+  $('#setup').hidden = !!S.setup; if (S.setup) return 0;
+  $$('#suKnow button').forEach(b => press(b, b.dataset.k === suKnow)); $$('#suLevel button').forEach(b => press(b, b.dataset.k === suLvl));
+  $('#suFtpBox').hidden = suKnow !== 'yes'; $('#suLevelBox').hidden = suKnow !== 'no';
+  const w = num($('#suW').value), wOk = w >= 30 && w <= 250, f = num($('#suFtp').value), est = suLvl && wOk ? Math.round(w * +suLvl / 5) * 5 : 0;
+  $('#suNote').textContent = suKnow === 'no' ? (est ? tl(`Estimated FTP: ${est} W. FTP is the power you can hold for about an hour. The FTP test will measure it and replace this number.`, `Szacowane FTP: ${est} W. FTP to moc, którą utrzymasz przez około godzinę. Test FTP je zmierzy i zastąpi tę liczbę.`) : tl('Type your weight and pick how much you ride. cyqo will estimate your FTP.', 'Wpisz wagę i wybierz, ile jeździsz. cyqo oszacuje twoje FTP.')) : suKnow === 'yes' ? tl('FTP is the power you can hold for about an hour.', 'FTP to moc, którą utrzymasz przez około godzinę.') : '';
+  $('#suSave').disabled = !(wOk && (suKnow === 'yes' ? f >= 50 && f <= 600 : suKnow === 'no' && est > 0));
+  return est;
+}
+$$('#suKnow button').forEach(b => b.onclick = () => { suKnow = b.dataset.k; paintSetup(); if (suKnow === 'yes') $('#suFtp').focus(); });
+$$('#suLevel button').forEach(b => b.onclick = () => { suLvl = b.dataset.k; paintSetup(); });
+$('#suW').oninput = $('#suFtp').oninput = () => paintSetup();
+$('#suSave').onclick = () => { const est = paintSetup(); if ($('#suSave').disabled) return;
+  S.weight = num($('#suW').value); S.ftp = suKnow === 'yes' ? Math.round(num($('#suFtp').value)) : est; S.ftpEst = suKnow !== 'yes'; S.setup = true; saveS();
+  $('#s-ftp').value = S.ftp; $('#s-weight').value = S.weight; routes.forEach(plan); renderPace(); renderRoutes(); toast(tl('Saved. Every target now fits you.', 'Zapisano. Wszystkie cele są teraz dopasowane do ciebie.')); };
+$('#suSkip').onclick = () => { S.setup = true; S.ftpEst = true; saveS(); renderPace(); renderRoutes(); };
+function firstTest() { if (!S.ftpEst) return null; const r = routes.find(x => x.name === TEST); if (!r) return null;
+  return { lg: tl('suggested first ride', 'proponowana pierwsza jazda'), text: lname(r.name), why: tl(`Your FTP of ${S.ftp} W is an estimate. This 20-minute test measures it, and the result replaces the estimate. You can also ride anything else first, or type your FTP in Settings.`, `Twoje FTP ${S.ftp} W to szacunek. Ten 20-minutowy test je zmierzy, a wynik zastąpi szacunek. Możesz też najpierw pojechać coś innego albo wpisać FTP w Ustawieniach.`), r, go: true }; }
 let drawLog = () => {};
 function renderLog() {
   const L = logged(), now = Date.now(), cue = $('#nextCue'), btn = $('#nextBtn');
   const un = rides.filter(x => x.status === 'paused' && x.id !== R.id).sort((a, b) => b.updated.localeCompare(a.updated))[0];
-  const sg = suggestion = un ? { lg: tl('unfinished ride', 'niedokończona jazda'), text: lname(un.name), why: tl(`Saved at km ${km(un.dist)} of ${km(un.b - un.a)}, after ${fmtT(un.time)} of riding. Resume it, or pick another route below.`, `Zapisana na km ${km(un.dist)} z ${km(un.b - un.a)}, czas jazdy ${fmtT(un.time)}. Wznów ją albo wybierz inną trasę poniżej.`), un } : suggest(L);
+  const sg = suggestion = un ? { lg: tl('unfinished ride', 'niedokończona jazda'), text: lname(un.name), why: tl(`Saved at km ${km(un.dist)} of ${km(un.b - un.a)}, after ${fmtT(un.time)} of riding. Resume it, or pick another route below.`, `Zapisana na km ${km(un.dist)} z ${km(un.b - un.a)}, czas jazdy ${fmtT(un.time)}. Wznów ją albo wybierz inną trasę poniżej.`), un } : !S.setup ? null : firstTest() || suggest(L);
   $('#log').hidden = !sg; if (!sg) { drawLog = () => {}; return; }
   $('#nextLg').textContent = sg.lg || tl('next ride', 'następna jazda'); $('#nextText').textContent = sg.text; $('#nextWhy').textContent = sg.why || ''; $('#nextFacts').textContent = sg.facts ? ' ' + sg.facts : ''; cue.classList.toggle('go', !!sg.go); cue.classList.toggle('paused', !!sg.un);
   btn.hidden = !(sg.r || sg.un); btn.textContent = sg.un ? tl('resume', 'wznów') : tl('show route', 'pokaż trasę'); btn.onclick = () => sg.un ? resumeRide(sg.un.id) : sg.r && showRoute(sg.r.id);
@@ -3882,7 +3932,7 @@ async function finish(done) {
   await saveRide(); renderRides(); renderRoutes();
   openDetail(R.id, true);
 }
-function setFtp(v) { S.ftp = v; saveS(); $('#s-ftp').value = v; routes.forEach(plan); renderPace(); renderRoutes(); toast(tl(`FTP set to ${v} W. All targets are updated.`, `FTP ustawione na ${v} W. Wszystkie cele zaktualizowane.`)); if (detailId && $('#v-detail').classList.contains('on')) openDetail(detailId, detailFresh); }
+function setFtp(v) { S.ftp = v; S.ftpEst = false; saveS(); $('#s-ftp').value = v; routes.forEach(plan); renderPace(); renderRoutes(); toast(tl(`FTP set to ${v} W. All targets are updated.`, `FTP ustawione na ${v} W. Wszystkie cele zaktualizowane.`)); if (detailId && $('#v-detail').classList.contains('on')) openDetail(detailId, detailFresh); }
 function neutral() { if (trainer.connected) trainer.setGrade(0); }
 function sendControl(force) {
   if (!trainer.connected || !R.route) return;
@@ -4086,11 +4136,11 @@ function askDeleteMany(ids) {
     [[`${tl('delete', 'usuń')} ${what}`, 'danger', () => { rides = rides.filter(x => !gone.has(x.id)); for (const id of gone) { idb.del('rides', id); idb.del('tracks', id); } selMode = false; sel.clear(); renderRides(); renderRoutes(); toast(`${tl('Deleted', 'Usunięto')} ${what}`); }], [tl('cancel', 'anuluj')]]);
 }
 function renderRides() {
-  const el = $('#ridesBody'); renderResume();
+  const el = $('#ridesBody'); renderResume(); paintSafe();
   for (const id of [...sel]) if (!rides.some(h => h.id === id && selectable(h))) sel.delete(id);
   if (!rides.length) selMode = false;
   $('#selOn').hidden = selMode || rides.length < 2; $('#selBar').hidden = !selMode;
-  if (!rides.length) { el.innerHTML = `<div class="empty">${tl('No rides yet. Rides save by themselves.', 'Nie ma jeszcze jazd. Jazdy zapisują się same.')}</div>`; return; }
+  if (!rides.length) { el.innerHTML = `<div class="empty">${tl('No rides yet. Rides save by themselves.', 'Nie ma jeszcze jazd. Jazdy zapisują się same.')}${strava.connected() ? `<br><button class="btn" id="pullS">${tl('get my rides back from Strava', 'pobierz moje jazdy ze Stravy')}</button>` : ''}</div>`; const ps = $('#pullS'); if (ps) ps.onclick = pullStrava; return; }
   const best = {}; for (const h of rides) if (h.status === 'done' && !h.demo && (!best[h.key] || h.time < best[h.key].time)) best[h.key] = h;
   const pbs = new Set(Object.values(best).map(h => h.id));
   const sorted = rides.slice().sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
@@ -4119,6 +4169,59 @@ $('#selDemo').onclick = () => { rides.filter(h => h.demo && selectable(h)).forEa
 $('#selDel').onclick = () => askDeleteMany([...sel]);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && selMode && $('#v-rides').classList.contains('on') && !$('#dlg').open) setSel(false); });
 
+// where the rider's data is right now, said plainly so nobody has to wonder: one line on Rides, one line on each ride, one list in Settings
+function savedWhere(s) { return (idb.ok ? tl('Saved in this browser', 'Zapisano w tej przeglądarce') : tl('Not saved: this browser\'s storage failed', 'Nie zapisano: pamięć przeglądarki zawiodła')) + (folder.state === 'on' ? tl(`, in the data folder “${folder.name}”`, `, w folderze danych „${folder.name}”`) : '') + (s && s.stravaId ? tl(' and on Strava', ' i na Stravie') : '') + '.'; }
+function paintSafe() {
+  const n = rides.length, onS = rides.filter(h => h.stravaId).length, f = folder.state === 'on', sc = strava.connected(), bk = store.get('backupAt', ''), el = $('#ridesSafe');
+  const loose = f ? 0 : rides.filter(h => !h.demo && !h.stravaId && (h.updated || '') > bk).length, bd = bk ? new Date(bk).toLocaleDateString(LOC, { day: 'numeric', month: 'short' }) : '';
+  const copies = [f ? tl(`data folder “${folder.name}”`, `folder danych „${folder.name}”`) : '', onS ? `Strava (${onS})` : '', bk ? tl(`backup file from ${bd}`, `kopia zapasowa z ${bd}`) : ''].filter(Boolean);
+  el.hidden = !n; el.classList.toggle('ok', !loose); $('#safeBtn').hidden = !loose;
+  el.querySelector('span').textContent = tl(`${n} ${n === 1 ? 'ride' : 'rides'} saved in this browser.`, `${n} ${plur(n, '', '', 'jazda zapisana', 'jazdy zapisane', 'jazd zapisanych')} w tej przeglądarce.`)
+    + (copies.length ? ` ${tl('Second copy:', 'Druga kopia:')} ${copies.join(', ')}.` : '')
+    + (loose ? ' ' + tl(`${loose} ${loose === 1 ? 'ride exists' : 'rides exist'} only in this browser.`, `${loose} ${plur(loose, '', '', 'jazda jest', 'jazdy są', 'jazd jest')} tylko w tej przeglądarce.`) : '');
+  const imp = routes.filter(r => !folder.builtIn(r) && !r.sample).length, post = rides.filter(h => !h.demo && h.status !== 'paused').length, row = (cls, lab, v) => `<li><span class="st ${cls}"><i></i>${lab}</span><span class="v">${esc(v)}</span></li>`;
+  $('#copies').innerHTML = row(idb.ok ? 'ok' : 'bad', tl('this browser', 'ta przeglądarka'), tl(`rides: ${n}, imported routes: ${imp}`, `jazdy: ${n}, zaimportowane trasy: ${imp}`))
+    + row(f ? 'ok' : folder.state === 'ask' ? 'busy' : folder.state === 'error' ? 'bad' : '', tl('data folder', 'folder danych'), f ? `“${folder.name}”` : folder.state === 'off' ? tl('not set up', 'nie ustawiono') : tl('not connected now', 'teraz niepołączony'))
+    + row(sc ? 'ok' : '', 'Strava', sc ? tl(`${onS} of ${post} rides posted`, `opublikowane jazdy: ${onS} z ${post}`) : tl('not connected', 'niepołączona'))
+    + row(bk ? 'ok' : '', tl('backup file', 'kopia zapasowa'), bk ? tl(`downloaded ${dstr(bk)}`, `pobrano ${dstr(bk)}`) : tl('never downloaded', 'nigdy nie pobrano'));
+}
+$('#safeBtn').onclick = () => { show('settings'); $('#copies').scrollIntoView({ block: 'center' }); };
+// a ride as Strava holds it, turned back into a ride here; the route is found by the name it was posted under
+function rideFromStrava(id, a, st) {
+  const g = k => (st && st[k] && st[k].data) || [], T = g('time'), D = g('distance'), W = g('watts'), H = g('heartrate'), C = g('cadence'), E = g('altitude'), LL = g('latlng'), V = g('velocity_smooth'), n = T.length, samples = [];
+  for (let i = 0; i < n; i++) samples.push({ t: T[i], p: W[i] || 0, hr: H[i] || 0, cad: C[i] || 0, lat: LL[i] ? LL[i][0] : 0, lon: LL[i] ? LL[i][1] : 0, ele: E[i] || 0, d: D[i] || 0, v: V[i] || 0 });
+  const time = n ? T[n - 1] : a.moving_time || a.elapsed_time || 0, dist = D.length ? D[D.length - 1] : a.distance || 0, avgP = W.length ? W.reduce((x, y) => x + (y || 0), 0) / W.length : a.average_watts || 0;
+  let np = a.weighted_average_watts || avgP; if (W.length >= 60) { let s = 0, s4 = 0, c = 0; for (let i = 0; i < W.length; i++) { s += W[i] || 0; if (i >= 30) s -= W[i - 30] || 0; if (i >= 29) { s4 += (s / 30) ** 4; c++; } } np = (s4 / c) ** 0.25; }
+  const hrs = H.filter(x => x > 0), avgHr = hrs.length ? hrs.reduce((x, y) => x + y, 0) / hrs.length : a.average_heartrate || 0;
+  let climbed = a.total_elevation_gain || 0; if (E.length > 1) { climbed = 0; for (let i = 1; i < E.length; i++) if (E[i] > E[i - 1]) climbed += E[i] - E[i - 1]; }
+  const m = /^(.*?)(?: \(km ([\d.]+)–([\d.]+)\))?$/.exec(a.name || '') || [], nm = m[1] || a.name || 'Strava', r = routes.find(x => x.name === nm || (LIBN[x.name] || {}).pn === nm);
+  const A = m[2] ? +m[2] * 1000 : 0, B = m[3] ? +m[3] * 1000 : r ? r.total : dist, start = a.start_date || new Date().toISOString();
+  return { ride: { id, routeId: r ? r.id : null, name: r ? r.name : nm, a: A, b: B, whole: !m[2], key: r ? segKey(r, A, B) : 'strava:' + a.id, status: dist >= B - A - 60 ? 'done' : 'stopped', startTime: start, updated: start,
+    dist, time, avgP, np, avgHr, kj: a.kilojoules || avgP * time / 1000, climbed, n: samples.length, stravaId: String(a.id) }, samples };
+}
+let pulling = false;
+async function pullStrava() {
+  if (pulling) return; if (!strava.connected()) { show('settings'); return; } pulling = true;
+  toast(tl('Looking for your rides on Strava…', 'Szukam twoich jazd na Stravie…'), 30000);
+  try {
+    const found = [];
+    for (let page = 1; page <= 10; page++) { const j = await (await strava.api(`/athlete/activities?per_page=100&page=${page}`)).json(); if (!Array.isArray(j) || !j.length) break;
+      for (const a of j) { const m = /fauxventoux-([a-z0-9]+)/i.exec(a.external_id || ''); if (m) found.push([m[1], a]); } if (j.length < 100) break; }
+    const have = new Set(rides.map(h => h.id)), haveS = new Set(rides.map(h => String(h.stravaId || ''))), todo = found.filter(([id, a]) => !have.has(id) && !haveS.has(String(a.id)));
+    let got = 0; const LIMIT = 40;
+    for (const [id, a] of todo.slice(0, LIMIT)) {
+      const st = await (await strava.api(`/activities/${a.id}/streams?keys=time,distance,watts,heartrate,cadence,altitude,latlng,velocity_smooth&key_by_type=true`)).json().catch(() => ({}));
+      const x = rideFromStrava(id, a, st); await idb.put('rides', x.ride); if (x.samples.length) await idb.put('tracks', { id, samples: x.samples }); rides.push(x.ride); got++;
+      toast(tl(`Getting rides from Strava: ${got} of ${Math.min(todo.length, LIMIT)}`, `Pobieram jazdy ze Stravy: ${got} z ${Math.min(todo.length, LIMIT)}`), 30000);
+    }
+    renderRides(); renderRoutes();
+    const more = todo.length - got;
+    toast(!found.length ? tl('Strava has no rides posted from cyqo.', 'Na Stravie nie ma jazd opublikowanych z cyqo.') : !todo.length ? tl('Every cyqo ride on Strava is already here.', 'Wszystkie jazdy cyqo ze Stravy już tu są.')
+      : tl(`Got ${got} ${got === 1 ? 'ride' : 'rides'} back from Strava.`, `Pobrano ze Stravy ${got} ${plur(got, '', '', 'jazdę', 'jazdy', 'jazd')}.`) + (more > 0 ? ' ' + tl(`${more} more are waiting: press again in 15 minutes, Strava limits how fast this can go.`, `Czeka jeszcze ${more}: naciśnij ponownie za 15 minut, Strava ogranicza tempo.`) : ''), 7000);
+  } catch (e) { toast(e.message, 8000); renderRides(); }
+  pulling = false;
+}
+
 /* ================= finish screen and ride detail ================= */
 let detailId = null, detailFresh = false, drawTrace = () => {};
 async function openDetail(id, fresh) {
@@ -4129,14 +4232,17 @@ async function openDetail(id, fresh) {
   const prev = rides.filter(h => h.key === s.key && h.status === 'done' && !h.demo && h.id !== id).sort((x, y) => x.time - y.time)[0];
   const best = done && !s.demo && (!prev || s.time < prev.time), word = fresh ? tl('New best', 'Nowy rekord') : tl('Your best', 'Twój rekord');
   let best20 = 0; if (samples.length >= 1200) { let sum = 0; samples.forEach((x, i) => { sum += x.p; if (i >= 1200) sum -= samples[i - 1200].p; if (i >= 1199) best20 = Math.max(best20, sum / 1200); }); }
-  const estFtp = Math.round(best20 * 0.95 / 5) * 5 || 0, ftpKey = fresh && best20 && Math.abs(estFtp - S.ftp) >= 5;
+  const estFtp = Math.round(best20 * 0.95 / 5) * 5 || 0;
+  if (fresh && S.ftpEst && done && !s.demo && s.whole && s.name === TEST && estFtp >= 50) { S.ftp = estFtp; S.ftpEst = false; saveS(); $('#s-ftp').value = estFtp; routes.forEach(plan); renderPace(); renderRoutes(); ftpFrom = id; }
+  const ftpKey = fresh && best20 && !s.demo && ftpFrom !== id && Math.abs(estFtp - S.ftp) >= 5;
   const head = fresh ? (done ? (r && r.climbs.length ? tl('Summit reached.', 'Szczyt zdobyty.') : tl('Finished.', 'Meta.')) : tl('Ride saved', 'Jazda zapisana')) : lname(s.name);
   const delta = s.demo ? tl('Demo ride', 'Jazda demo') : paused ? tl(`Paused at km ${km(s.dist)} of ${km(s.b - s.a)}`, `Wstrzymana na km ${km(s.dist)} z ${km(s.b - s.a)}`) : !done ? tl('Ended early', 'Zakończona wcześniej') : best ? (prev ? tl(`<b>${word}</b>, ${fmtT(prev.time - s.time)} faster than ${fmtT(prev.time)}`, `<b>${word}</b>, o ${fmtT(prev.time - s.time)} szybciej niż ${fmtT(prev.time)}`) : `<b>${word}</b>`) : tl(`${fmtT(s.time - prev.time)} slower than your best (${fmtT(prev.time)})`, `o ${fmtT(s.time - prev.time)} wolniej niż twój rekord (${fmtT(prev.time)})`);
   const notes = [
     s.demo ? tl('This was a demo ride. It doesn\'t count as a best time and can\'t be posted to Strava.', 'To była jazda demo. Nie liczy się jako rekord i nie da się jej opublikować na Stravie.') : '',
     best && fresh ? tl('It is your ghost next time.', 'Następnym razem będzie twoim duchem.') : '',
     !s.demo && s.status === 'stopped' ? tl('You finished early, so this ride doesn\'t count as a best time.', 'Jazda zakończona wcześniej, więc nie liczy się jako rekord.') : '',
-    best20 ? tl(`Best 20 minutes: <b>${Math.round(best20)} W</b>. If you rode them as hard as you could, your FTP is about <b>${estFtp} W</b> (95%). ${Math.abs(estFtp - S.ftp) >= 5 ? `Settings has ${S.ftp} W` : 'That matches Settings'}.`, `Najlepsze 20 minut: <b>${Math.round(best20)} W</b>. Jeśli to był wysiłek na maksa, twoje FTP to około <b>${estFtp} W</b> (95%). ${Math.abs(estFtp - S.ftp) >= 5 ? `W Ustawieniach jest ${S.ftp} W` : 'Tyle samo jest w Ustawieniach'}.`) : ''
+    ftpFrom === id ? tl(`Best 20 minutes: <b>${Math.round(best20)} W</b>. Your FTP is now <b>${S.ftp} W</b>, measured by this test. It replaces the estimate, and all targets are updated.`, `Najlepsze 20 minut: <b>${Math.round(best20)} W</b>. Twoje FTP to teraz <b>${S.ftp} W</b>, zmierzone w tym teście. Zastępuje szacunek, a wszystkie cele są zaktualizowane.`) :
+    best20 && !s.demo ? tl(`Best 20 minutes: <b>${Math.round(best20)} W</b>. If you rode them as hard as you could, your FTP is about <b>${estFtp} W</b> (95%). ${Math.abs(estFtp - S.ftp) >= 5 ? `Settings has ${S.ftp} W` : 'That matches Settings'}.`, `Najlepsze 20 minut: <b>${Math.round(best20)} W</b>. Jeśli to był wysiłek na maksa, twoje FTP to około <b>${estFtp} W</b> (95%). ${Math.abs(estFtp - S.ftp) >= 5 ? `W Ustawieniach jest ${S.ftp} W` : 'Tyle samo jest w Ustawieniach'}.`) : ''
   ].filter(Boolean);
   const canPost = !s.demo && !paused && s.n !== 0, postPri = fresh && canPost && strava.connected() && !s.stravaId;
   const keys = [
@@ -4165,6 +4271,7 @@ async function openDetail(id, fresh) {
       ${samples.length > 1 ? `<div class="fig"><canvas id="cTrace" role="img" aria-label="${tl('Power and heart rate over the ride', 'Moc i tętno podczas jazdy')}"></canvas><span class="cap">${tl('whole ride', 'cała jazda')}<i class="k k-you"></i>${tl('power', 'moc')}<i class="k k-hr"></i>${tl('heart rate', 'tętno')}</span></div>` : `<p class="nodata">${tl('This ride has no recording, only a summary.', 'Ta jazda nie ma zapisu, tylko podsumowanie.')}</p>`}
     </div>
     <div class="fin-notes measure">${notes.map(n => `<p>${n}</p>`).join('')}</div>
+    <p class="st savedline ${idb.ok ? 'ok' : 'bad'}"><i></i>${savedWhere(s)}</p>
     <div class="fin-keys">${keys}</div>`;
   drawTrace = () => { const c = $('#cTrace'); if (c && samples.length > 1) drawRideTrace(c, samples); };
   const on = (k, fn) => { const b = box.querySelector(`[data-k="${k}"]`); if (b) b.onclick = fn; };
@@ -4216,11 +4323,12 @@ function ask(title, html, buttons) {
 }
 /* ================= settings ================= */
 function renderPace() {
+  { const fn = $('#ftpNote'); fn.hidden = !S.ftpEst; fn.textContent = tl(`Your FTP of ${S.ftp} W is an estimate. Ride the FTP test to measure it, or type your FTP here.`, `Twoje FTP ${S.ftp} W to szacunek. Przejedź test FTP, żeby je zmierzyć, albo wpisz FTP tutaj.`); }
   const rows = [[5, '5 min'], [10, '10 min'], [20, '20 min'], [40, '40 min'], [60, tl('1 hour', '1 godz.')], [120, tl('2 hours', '2 godz.')], [240, tl('4 hours', '4 godz.')]];
   $('#paceTable').innerHTML = `<thead><tr><th>${tl('effort length', 'długość wysiłku')}</th><th>% FTP</th><th>${tl('target', 'cel')}</th></tr></thead><tbody>${rows.map(([m, l]) => `<tr><td>${l}</td><td>${Math.round(curveAt(m) * 100)}%</td><td><b>${Math.round(curveAt(m) * S.ftp)} W</b></td></tr>`).join('')}</tbody>`;
 }
 ['ftp', 'weight', 'bike', 'cda', 'crr'].forEach(k => { const el = $('#s-' + k); el.value = S[k];
-  el.onchange = () => { const v = num(el.value); if (!isFinite(v) || v <= 0) { el.value = S[k]; return; } S[k] = v; saveS(); routes.forEach(plan); renderPace(); renderRoutes(); if (R.route) render(true); toast(tl('Saved. All targets are updated.', 'Zapisano. Wszystkie cele zaktualizowane.')); }; });
+  el.onchange = () => { const v = num(el.value); if (!isFinite(v) || v <= 0) { el.value = S[k]; return; } S[k] = v; if (k === 'ftp') S.ftpEst = false; saveS(); routes.forEach(plan); renderPace(); renderRoutes(); if (R.route) render(true); toast(tl('Saved. All targets are updated.', 'Zapisano. Wszystkie cele zaktualizowane.')); }; });
 $('#s-theme').onchange = e => { S.theme = e.target.value; saveS(); applyTheme(); };
 $('#s-lang').value = S.lang; $('#s-lang').onchange = e => { if (R.id && !R.finished) { e.target.value = S.lang; return toast(tl('Finish or save the current ride first', 'Najpierw zakończ albo zapisz bieżącą jazdę')); } S.lang = e.target.value; saveS(); location.reload(); };
 $('#s-autoPause').checked = S.autoPause; $('#s-autoPause').onchange = e => { S.autoPause = e.target.checked; saveS(); };
@@ -4505,7 +4613,7 @@ const folder = {
     lamp.className = 'st' + (st === 'on' ? ' ok' : st === 'ask' ? ' busy' : st === 'error' ? ' bad' : '');
     $('#fsState').textContent = st === 'on' ? `“${this.name}” · ${this.at ? tl('saved ', 'zapisano ') + new Date(this.at).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }) : tl('connected', 'połączono')}` : st === 'ask' ? tl(`“${this.name}” needs permission again`, `„${this.name}” wymaga ponownej zgody`) : st === 'error' ? tl(`“${this.name}” can't be reached: ${this.err}`, `„${this.name}” jest niedostępny: ${this.err}`) : tl('no folder chosen', 'nie wybrano folderu');
     $('#fsPick').textContent = st === 'off' ? tl('choose data folder', 'wybierz folder danych') : tl('change folder', 'zmień folder'); $('#fsAllow').hidden = st !== 'ask' && st !== 'error'; $('#fsStop').hidden = st === 'off';
-    w.hidden = st !== 'ask' && st !== 'error'; w.querySelector('span').textContent = st === 'ask' ? tl(`The data folder “${this.name}” needs permission again. Until you allow it, new rides are saved only in this browser.`, `Folder danych „${this.name}” wymaga ponownej zgody. Do tego czasu nowe jazdy zapisują się tylko w tej przeglądarce.`) : tl(`The data folder “${this.name}” can't be reached. New rides are saved only in this browser.`, `Folder danych „${this.name}” jest niedostępny. Nowe jazdy zapisują się tylko w tej przeglądarce.`); }
+    w.hidden = st !== 'ask' && st !== 'error'; w.querySelector('span').textContent = st === 'ask' ? tl(`The data folder “${this.name}” needs permission again. Until you allow it, new rides are saved only in this browser.`, `Folder danych „${this.name}” wymaga ponownej zgody. Do tego czasu nowe jazdy zapisują się tylko w tej przeglądarce.`) : tl(`The data folder “${this.name}” can't be reached. New rides are saved only in this browser.`, `Folder danych „${this.name}” jest niedostępny. Nowe jazdy zapisują się tylko w tej przeglądarce.`); paintSafe(); }
 };
 hook.touch = (st, id) => folder.touch(st, id); hook.drop = (st, id) => folder.drop(st, id);
 $('#fsPick').onclick = async () => { try { const d = await showDirectoryPicker({ id: 'cyqo-data', mode: 'readwrite' }); await folder.use(d); } catch (e) { if (e && e.name !== 'AbortError') folder.fail(e); } };
@@ -4519,6 +4627,7 @@ $('#bExport').onclick = async () => {
   const { stravaSecret, stravaId, remoteCode: rc, ...settings } = S;
   const data = { app: 'cyqo', version: 1, exported: new Date().toISOString(), settings, routes: await idb.all('routes'), rides: await idb.all('rides'), tracks: await idb.all('tracks') };
   download(new Blob([JSON.stringify(data)], { type: 'application/json' }), `cyqo-backup-${new Date().toISOString().slice(0, 10)}.json`);
+  store.set('backupAt', new Date().toISOString()); paintSafe();
   toast(tl(`Backup saved: ${data.routes.length} routes, ${data.rides.length} rides`, `Zapisano kopię. Tras: ${data.routes.length}, jazd: ${data.rides.length}`));
 };
 $('#bImport').onchange = async e => {
@@ -4542,7 +4651,7 @@ $('#bImport').onchange = async e => {
 };
 
 /* ================= boot ================= */
-window.FV = { ftmsPower, ftmsSim, fecMsg, fecPowerPage, fecGradePage, steadySpeed, curveAt, parseLink, tcx, codeFrom, get R() { return R; }, get rides() { return rides; }, get routes() { return routes; }, get folder() { return folder; } };
+window.FV = { ftmsPower, ftmsSim, fecMsg, fecPowerPage, fecGradePage, steadySpeed, curveAt, parseLink, tcx, codeFrom, get R() { return R; }, get rides() { return rides; }, get routes() { return routes; }, get folder() { return folder; }, get strava() { return strava; } };
 async function migrate() {
   let oldRoutes = null, oldHist = null;
   try { oldRoutes = JSON.parse(localStorage.getItem('rt.races') || 'null'); oldHist = JSON.parse(localStorage.getItem('rt.history') || 'null'); } catch (e) {}

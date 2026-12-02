@@ -102,3 +102,10 @@ Languages (2026-12-02). Owner's request: "add translations into english and poli
 - English copy was simplified: short sentences, one idea each, plain verbs ("Can't connect", "Rides save by themselves"). Headings changed with it: "Rider" is "You and your bike", "Your pacing guide" is "Your power targets", "How the trainer is controlled" is "How cyqo controls the trainer".
 - Polish is informal, with no gendered verb forms. Terms are fixed: jazda, trasa, podjazd, moc, cel, tętno, kadencja, nachylenie, trenażer, rekord, duch, obciążenie.
 - Layout changes made for Polish: on phones the section selector uses 14px type and tighter padding so "ustawienia" fits; the ride stat "climbed" is "w górę"; the heart-rate axis reads "200/min".
+
+First-run setup and data clarity (2026-12-02). Owner's words are quoted in PRODUCT.md.
+
+- Setup is a fascia at the top of Home, shown only to a browser with no saved settings: heading, one sentence, weight field, a yes/no bank for "do you know your FTP?", then either an FTP field or a four-position bank for riding volume, a status sentence with the estimate, the yellow save key and a "skip for now" link. The riding log stays hidden until setup is done.
+- With an estimated FTP the cue line reads "suggested first ride" and names the FTP test, with the reason and the two ways out (ride something else, type the FTP).
+- Saved status uses existing parts: the notice (green lamp when every ride has a second copy, amber with a "keep a second copy" key when one does not), a lamp line under the notes of a ride summary, and a ruled four-row list with lamps in Settings.
+- New keys: "get my rides back" in the Strava section and in the empty Rides state.
