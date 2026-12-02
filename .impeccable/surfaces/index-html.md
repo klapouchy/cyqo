@@ -80,3 +80,18 @@ Home, fourth pass (2026-12-01). Owner's request: "redesign index.html routes and
 - The getting-started panel is removed. The riding log appears only when there is a suggestion or an unfinished ride.
 - Filters move into one fascia of selector banks: type, minutes of plan time, and purpose when type is training. A "clear filters" key appears while any filter is on.
 - Route tiles lead their last line with plan time; training tiles show the hardest plan target instead of climbing.
+
+Settings, data folder (2026-12-01). Owner's question: "would it be possible to store the progres in md files or some sort of database locally - so it's easy to move it between computers or when a browser crashes so no data is lost".
+
+- "Your data" in Settings now has two headed parts: "Data folder" (one sentence on what it does, a lamp with the folder's state, and the keys "choose data folder", "reconnect", "change folder", "stop using it") and "Backup file" (the existing download and restore keys). Browsers without folder access see one sentence pointing at the backup file instead.
+- Lamp states: off (no folder), green (folder name and last save time), amber (permission needed again), red (folder can't be reached, with the browser's reason).
+- When the folder needs permission again, a notice on Home says new rides are only kept in the browser, with a "reconnect" key. It uses the existing notice component.
+- No new components or tokens.
+
+Rides, select mode (2026-12-01). Owner's request: "add ability o delete rides"; asked what was missing beside the existing per-row delete, the owner chose "Delete several at once (Recommended)".
+
+- A "select rides" key sits at the right of the Rides heading when there are two or more rides.
+- In select mode each row leads with a checkbox and the whole row toggles it (shift-click takes a range). Row actions and the link on the route name are hidden, so the mode has one job. The ride on the bike cannot be selected.
+- A fascia docked to the bottom of the view carries the count, "select all" or "select none", "select N demo rides" when there are demo rides, the red-text delete key that states its count, and "done". Escape or leaving the tab ends the mode.
+- One confirm for the lot. It states the riding time and distance being removed, and says so when a selected ride is a best time, is unfinished, or will also be removed from the data folder.
+- No new tokens. The bar reuses the fascia and the sticky dock of the ride controls; the checkbox is native with ink accent.

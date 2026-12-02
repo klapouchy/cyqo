@@ -23,7 +23,7 @@ Ride real GPX routes indoors with a pacing plan built from the rider's FTP: a po
 
 ## Positioning
 
-Runs entirely in the browser as one HTML file. No account, no server, no subscription: routes, rides, settings and Strava keys stay in the browser's storage. The pacing plan and ghost are computed from the rider's own FTP on the actual road profile, and the trainer is driven directly over Web Bluetooth.
+Runs entirely in the browser as one HTML file. No account, no server, no subscription: routes, rides, settings and Strava keys stay in the browser's storage, and the rider can also have rides, imported routes and settings written to a folder on their own disk. The pacing plan and ghost are computed from the rider's own FTP on the actual road profile, and the trainer is driven directly over Web Bluetooth.
 
 ## Operating Context
 
@@ -41,7 +41,9 @@ Runs entirely in the browser as one HTML file. No account, no server, no subscri
 - Web Bluetooth only exists in Chromium browsers; everything except trainer control must work without it (Demo rider).
 - Behaviour changes approved for the 2026-11 redesign: ride-mode controls (chrome hidden while riding, one Pause, the rest when paused or on demand, steppers instead of the slider); a trainer gate at Start (connect or ride in demo) and a persistent on-dashboard trainer-loss alarm; a full finish screen that reopens from Rides as a ride detail, with Strava primary only when connected; demo rides flagged and excluded from personal bests, ghosts and Strava.
 - Behaviour changes approved on 2026-12-01: the first tab is "home" in place of "routes"; it carries a riding log (last 7 days, six weeks of load, last three rides) and one next-ride suggestion. Asked how the suggestion should be produced, the owner chose "Rules only (Recommended)": fixed rules over ride history, no AI model loaded or fetched. Routes carry a type (road, gravel, mtb, training), guessed on import and editable, and can be filtered by type and searched. Demo rides are excluded from the log and the suggestion.
-- Undecided: imperial units, dashboard customisation, sorting or bulk actions in Rides.
+- Data folder (2026-12-01). The owner asked whether progress could be stored "in md files or some sort of database locally - so it's easy to move it between computers or when a browser crashes so no data is lost". Built as an optional folder chosen in Settings (File System Access API, Chrome and Edge on a computer): one JSON file per ride and per imported route, `settings.json`, `deleted.json`, and a generated `rides.md` log. Browser storage stays the working copy; the folder is read when the app opens and written after each change, newest copy of each record wins. Built-in routes and Strava keys are never written. It adds storage without renaming any: a second IndexedDB database `cyqo-folder` (store `kv`, the folder handle), localStorage keys `fv.settingsAt`, `fv.settingsSig`, `fv.folderSeen`, `fv.folderTomb`, and an optional `upd` timestamp on routes. The file names and JSON shapes in the folder (`app: 'cyqo'`, `v: 1`) are now part of the compatibility contract.
+- Deleting several rides (2026-12-01). The owner asked to "add ability o delete rides"; told that one-at-a-time delete already existed, they chose "Delete several at once (Recommended)". Rides has a select mode: tick rides, then one delete with one confirm.
+- Undecided: imperial units, dashboard customisation, sorting in Rides, other bulk actions in Rides.
 
 ## Brand Commitments
 

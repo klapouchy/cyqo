@@ -100,6 +100,7 @@ button.dev:hover{background:var(--face2)}
 button.dev:active{transform:translateY(1px)}
 .dev>i,.lamp,.st>i{width:8px;height:8px;border-radius:50%;background:var(--lampOff);flex:none}
 .dev.ok>i,.st.ok>i{background:var(--lampOk)}
+.st.bad>i{background:var(--lampStop)}
 .dev.busy>i,.st.busy>i{background:var(--lampBusy);animation:blink 1.2s infinite}
 .dev.sw,span.dev{background:none;border-color:transparent;padding-right:0}
 
@@ -219,6 +220,17 @@ td.l,th.l{text-align:left;white-space:normal}
 tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--face)}
 .scroll{overflow-x:auto;position:relative}
 .rtab{position:relative}
+.rtab .nm{font-weight:500}
+.ridehead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+.fascia.selbar{position:sticky;bottom:var(--s2);z-index:4;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s4)}
+.selbar .seln{margin-right:auto;font-weight:500;font-variant-numeric:tabular-nums}
+.rtab th.pick,.rtab td.pick{width:44px;padding:0}
+.rtab.sel th:nth-child(2),.rtab.sel td:nth-child(2){text-align:left}
+.pick label{display:flex;align-items:center;justify-content:center;width:44px;min-height:44px;cursor:pointer}
+.pick input{width:20px;height:20px;margin:0;accent-color:var(--ink);cursor:pointer}
+.rtab.sel tbody tr{cursor:pointer;user-select:none;-webkit-user-select:none}
+.rtab.sel tbody tr:hover,.rtab.sel tbody tr.on{background:var(--face)}
+.rtab.sel tbody tr.fix{cursor:default;background:none}
 .chip{display:inline-block;width:9px;height:9px;border-radius:1px;margin-right:8px;flex:none}
 .tag{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--mute);white-space:nowrap}
 .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lampOff)}
@@ -331,6 +343,8 @@ body.riding .keys .btn.main{flex:1}
 .ctr{text-align:center}
 .set .field{margin-bottom:var(--s3)}
 .set .row{margin:0 0 var(--s2)}
+.set h3{margin:var(--s5) 0 var(--s2)}
+#fsLamp{white-space:normal;font-size:.9375rem;color:var(--ink);min-height:32px}
 .form.one{grid-template-columns:1fr}
 .hint{margin:var(--s3) 0 0}
 .steps .form,.steps .linkrow{margin-top:var(--s2)}
@@ -459,6 +473,8 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
   .stats>div{padding-inline:var(--s3)}
   .stats dd{font-size:1.0625rem}
   .rtab thead{display:none}.rtab tr{display:grid;grid-template-columns:1fr 1fr;padding:var(--s3) 0;border-bottom:1px solid var(--line)}.rtab td{border:0;padding:2px 4px;text-align:left;white-space:normal}.rtab td.full{grid-column:1/-1}.acts{justify-content:flex-start;margin-top:var(--s2)}
+  .rtab.sel tr{grid-template-columns:44px 1fr 1fr}.rtab.sel td.pick{grid-column:1;grid-row:1/span 5;padding:0}.rtab.sel td.full{grid-column:2/-1}
+  .selbar .seln{flex:1 1 60%;margin:0;white-space:nowrap}.selbar .btn{flex:1 1 auto;order:1;min-height:48px;font-size:.9375rem}.selbar #selOff{flex:none;order:0}
 }
 @media (max-width:1100px){
   .logrow{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
@@ -520,6 +536,7 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
 <main>
 <p class="notice alarm sys" id="sysWarn" role="alert" hidden><span></span></p>
 <section class="view on" id="v-routes">
+  <p class="notice" id="fsWarn" hidden><span></span><button class="btn sm" id="fsWarnBtn">reconnect</button></p>
   <p class="notice" id="btWarn" hidden><span>This browser can't use Bluetooth, so it can't reach the trainer. Open cyqo in <b>Chrome</b> or <b>Edge</b> on Windows, macOS, ChromeOS or Android (on iPhone/iPad use the Bluefy browser). Demo mode works anywhere.</span></p>
   <h1 class="vh">Home</h1>
   <section class="glass log" id="log" aria-labelledby="logH" hidden>
@@ -615,9 +632,16 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
 </section>
 
 <section class="view" id="v-rides">
-  <h1>Your rides</h1>
+  <div class="ridehead"><h1>Your rides</h1><button class="btn sm ghost" id="selOn" hidden>select rides</button></div>
   <p class="muted measure">Every ride saves itself as you go. Paused rides wait here until you resume them. Your fastest finished ride on each route or segment becomes the ghost you race next time.</p>
   <div id="ridesBody"></div>
+  <div class="fascia selbar" id="selBar" hidden>
+    <span class="seln" id="selN" role="status"></span>
+    <button class="btn ghost" id="selAll">select all</button>
+    <button class="btn ghost" id="selDemo" hidden></button>
+    <button class="btn danger" id="selDel" disabled>delete rides</button>
+    <button class="btn" id="selOff">done</button>
+  </div>
 </section>
 
 <section class="view" id="v-detail"><div id="detailBody"></div></section>
@@ -649,7 +673,16 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
     </section>
     <section class="set">
       <h2>Your data</h2>
-      <p class="muted">Everything lives in this browser: routes, rides and settings. Make a backup now and then, and use it to move to another browser or computer.</p>
+      <p class="muted">Routes, rides and settings live in this browser. <span id="persistNote"></span></p>
+      <h3>Data folder</h3>
+      <div id="fsBox">
+        <p class="muted measure">Choose a folder and cyqo keeps every ride, imported route and setting in it as plain files, and reads them back when it starts. Clearing the browser then loses nothing. Put the folder in iCloud Drive, Dropbox or similar to share it between computers.</p>
+        <div class="row"><span class="st" id="fsLamp"><i></i><span id="fsState">no folder chosen</span></span></div>
+        <div class="row"><button class="btn" id="fsPick">choose data folder</button><button class="btn" id="fsAllow" hidden>reconnect</button><button class="btn ghost" id="fsStop" hidden>stop using it</button></div>
+      </div>
+      <p class="muted" id="fsNo" hidden>A data folder that saves by itself needs Chrome or Edge on a computer. In this browser, use the backup file below.</p>
+      <h3>Backup file</h3>
+      <p class="muted">One file with everything, to keep or to move by hand.</p>
       <div class="row"><button class="btn" id="bExport">download backup</button><label class="btn filebtn">restore from backup<input type="file" id="bImport" accept=".json,application/json" aria-label="Restore from backup file"></label></div>
     </section>
     <section class="set wide">
@@ -3005,7 +3038,12 @@ const store = {
 };
 let oldS = null; try { oldS = JSON.parse(localStorage.getItem('rt.settings') || 'null'); } catch (e) {}
 const S = Object.assign({ ftp: 250, weight: 75, bike: 9, cda: 0.32, crr: 0.004, difficulty: 100, intensity: 100, mode: 'sim', theme: 'auto', autoPause: true, stravaId: '', stravaSecret: '', view: 'data', remoteBase: '', remoteCode: '' }, oldS || {}, store.get('settings', {}));
-const saveS = () => store.set('settings', S);
+// set by the data folder once it exists; storage writes report here so the folder can follow
+const hook = { touch() {}, drop() {} };
+// rider settings that travel with the data folder; a change is only timestamped when one of these really changes, so a fresh browser's defaults never outrank a folder's settings
+const SYNC_KEYS = ['ftp', 'weight', 'bike', 'cda', 'crr', 'difficulty', 'intensity', 'mode', 'theme', 'autoPause', 'view'], settingsSig = () => JSON.stringify(SYNC_KEYS.map(k => S[k]));
+if (store.get('settingsSig', null) === null) store.set('settingsSig', settingsSig());
+const saveS = () => { store.set('settings', S); const sig = settingsSig(); if (sig !== store.get('settingsSig', null)) { store.set('settingsSig', sig); store.set('settingsAt', new Date().toISOString()); hook.touch('settings'); } };
 const fmtT = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
 const km = m => (m / 1000).toFixed(m < 10000 ? 2 : 1);
 const sgn = x => (x > 0.05 ? '+' : x < -0.05 ? '−' : '') + Math.abs(x).toFixed(1);
@@ -3040,8 +3078,8 @@ const idb = {
   async run(st, mode, fn) { const d = await this.open(); return new Promise((res, rej) => { const t = d.transaction(st, mode), q = fn(t.objectStore(st)); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); },
   all(st) { return this.run(st, 'readonly', s => s.getAll()).catch(e => { this.fail(e); return []; }); },
   get(st, k) { return this.run(st, 'readonly', s => s.get(k)).catch(e => { this.fail(e); return null; }); },
-  put(st, v) { return this.run(st, 'readwrite', s => s.put(v)).catch(e => this.fail(e)); },
-  del(st, k) { return this.run(st, 'readwrite', s => s.delete(k)).catch(e => this.fail(e)); },
+  put(st, v) { return this.run(st, 'readwrite', s => s.put(v)).then(x => { hook.touch(st, v && v.id); return x; }).catch(e => this.fail(e)); },
+  del(st, k) { return this.run(st, 'readwrite', s => s.delete(k)).then(x => { hook.drop(st, k); return x; }).catch(e => this.fail(e)); },
   fail(e) { console.warn('IndexedDB', e); if (this.ok) { this.ok = false; const w = $('#sysWarn'); w.querySelector('span').textContent = 'Could not save to this browser\'s storage. Rides will be lost when you close the tab.'; w.hidden = false; } }
 };
 
@@ -3164,7 +3202,7 @@ async function addLibrary() {
 }
 
 /* ================= library ================= */
-const ROUTE_KEYS = ['id', 'name', 'lat', 'lon', 'ele', 'dist', 'added', 'sample', 'desc', 'source', 'kind'];
+const ROUTE_KEYS = ['id', 'name', 'lat', 'lon', 'ele', 'dist', 'added', 'sample', 'desc', 'source', 'kind', 'upd'];
 let routes = [], rides = [], selId = store.get('sel', null), filter = '', kindF = store.get('kind', 'all');
 const KINDS = ['road', 'gravel', 'mtb', 'training'];
 function guessKind(name, desc, type) {
@@ -3185,7 +3223,7 @@ const clearFilters = () => { kindF = 'all'; store.set('kind', kindF); timeF = 'a
 const dur = s => { const m = Math.round(s / 60); return m < 90 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`; };
 let suggestion = null;
 const segSel = {};
-const saveRoute = r => idb.put('routes', Object.fromEntries(ROUTE_KEYS.map(k => [k, r[k]])));
+const saveRoute = r => { r.upd = new Date().toISOString(); return idb.put('routes', Object.fromEntries(ROUTE_KEYS.map(k => [k, r[k]]))); };
 const segKey = (r, a, b) => `${r.id}:${Math.round(a)}-${Math.round(b)}`;
 const pbFor = key => rides.filter(h => h.key === key && h.status === 'done' && !h.demo).sort((x, y) => x.time - y.time)[0];
 const routeById = id => routes.find(r => r.id === id);
@@ -4006,24 +4044,59 @@ function renderResume() {
 function askDelete(id, then) {
   ask('Delete this ride?', '<p class="muted">This removes it from this app only (not from Strava).</p>', [['delete', 'danger', () => { rides = rides.filter(x => x.id !== id); idb.del('rides', id); idb.del('tracks', id); renderRides(); renderRoutes(); then && then(); }], ['cancel']]);
 }
+// select mode: tick several rides, then one delete
+let selMode = false, selLast = null; const sel = new Set(), selectable = h => !(R.id === h.id && R.running && !R.finished);
+function setSel(on) { selMode = on; sel.clear(); selLast = null; renderRides(); const k = $(on ? '#selAll' : '#selOn'); if (!k.hidden) k.focus(); }
+function paintSel() {
+  const can = rides.filter(selectable), n = sel.size, demos = can.filter(h => h.demo);
+  $('#ridesBody').querySelectorAll('[data-pick]').forEach(cb => { const on = sel.has(cb.dataset.pick); cb.checked = on; cb.closest('tr').classList.toggle('on', on); });
+  $('#selN').textContent = `${n} of ${can.length} selected`;
+  $('#selAll').textContent = n && n === can.length ? 'select none' : 'select all';
+  $('#selDemo').hidden = !demos.length || demos.length === can.length; $('#selDemo').textContent = `select ${demos.length} demo ride${demos.length === 1 ? '' : 's'}`;
+  $('#selDel').disabled = !n; $('#selDel').textContent = n ? `delete ${n} ride${n === 1 ? '' : 's'}` : 'delete rides';
+}
+function askDeleteMany(ids) {
+  const gone = new Set(ids), hs = rides.filter(h => gone.has(h.id)), n = hs.length; if (!n) return;
+  const best = {}; for (const h of rides) if (h.status === 'done' && !h.demo && (!best[h.key] || h.time < best[h.key].time)) best[h.key] = h;
+  const pb = hs.filter(h => best[h.key] === h).length, open = hs.filter(h => h.status === 'paused').length, what = `${n} ride${n === 1 ? '' : 's'}`, them = n === 1 ? 'it' : 'them';
+  ask(`Delete ${what}?`, `<p class="muted">${fmtT(hs.reduce((a, h) => a + (h.time || 0), 0))} of riding over ${km(hs.reduce((a, h) => a + (h.dist || 0), 0))} km. This removes ${them} from this app${folder.state === 'on' ? ' and from your data folder' : ''}, not from Strava, and can't be undone.</p>`
+    + (pb ? `<p class="muted">${pb === 1 ? (n === 1 ? 'It is' : 'One is') : pb + ' are'} your best time on ${pb === 1 ? 'its route' : 'their routes'}, so the ghost there changes.</p>` : '')
+    + (open ? `<p class="muted">${open === 1 ? (n === 1 ? 'It is' : 'One is') : open + ' are'} unfinished and can't be resumed afterwards.</p>` : ''),
+    [[`delete ${what}`, 'danger', () => { rides = rides.filter(x => !gone.has(x.id)); for (const id of gone) { idb.del('rides', id); idb.del('tracks', id); } selMode = false; sel.clear(); renderRides(); renderRoutes(); toast(`Deleted ${what}`); }], ['cancel']]);
+}
 function renderRides() {
   const el = $('#ridesBody'); renderResume();
+  for (const id of [...sel]) if (!rides.some(h => h.id === id && selectable(h))) sel.delete(id);
+  if (!rides.length) selMode = false;
+  $('#selOn').hidden = selMode || rides.length < 2; $('#selBar').hidden = !selMode;
   if (!rides.length) { el.innerHTML = '<div class="empty">No rides yet. They save themselves as you ride.</div>'; return; }
   const best = {}; for (const h of rides) if (h.status === 'done' && !h.demo && (!best[h.key] || h.time < best[h.key].time)) best[h.key] = h;
   const pbs = new Set(Object.values(best).map(h => h.id));
   const sorted = rides.slice().sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
-  el.innerHTML = `<table class="rtab"><thead><tr><th>date</th><th class="l">route</th><th>status</th><th>distance</th><th>time</th><th>avg W</th><th>NP</th><th>avg HR</th><th><span class="vh">actions</span></th></tr></thead><tbody>
+  el.innerHTML = `<table class="rtab${selMode ? ' sel' : ''}"><thead><tr>${selMode ? '<th class="pick"><span class="vh">select</span></th>' : ''}<th>date</th><th class="l">route</th><th>status</th><th>distance</th><th>time</th><th>avg W</th><th>NP</th><th>avg HR</th>${selMode ? '' : '<th><span class="vh">actions</span></th>'}</tr></thead><tbody>
   ${sorted.map(h => { const live = R.id === h.id && R.running && !R.finished;
-    return `<tr><td>${dstr(h.startTime || h.updated)}</td><td class="l full"><button class="lnk" data-a="open" data-id="${esc(h.id)}">${esc(h.name)}</button>${pbs.has(h.id) ? '<span class="pb">PB</span>' : ''}${h.demo ? '<span class="pb">DEMO</span>' : ''}<br><span class="muted small">${h.whole ? 'full route' : `km ${km(h.a)}–${km(h.b)}`}</span></td>
+    return `<tr class="${selMode && live ? 'fix' : selMode && sel.has(h.id) ? 'on' : ''}">${selMode ? `<td class="pick">${live ? '' : `<label><input type="checkbox" data-pick="${esc(h.id)}"${sel.has(h.id) ? ' checked' : ''} aria-label="Select ${esc(h.name)}, ${dstr(h.startTime || h.updated)}"></label>`}</td>` : ''}<td>${dstr(h.startTime || h.updated)}</td><td class="l full">${selMode ? `<span class="nm">${esc(h.name)}</span>` : `<button class="lnk" data-a="open" data-id="${esc(h.id)}">${esc(h.name)}</button>`}${pbs.has(h.id) ? '<span class="pb">PB</span>' : ''}${h.demo ? '<span class="pb">DEMO</span>' : ''}<br><span class="muted small">${h.whole ? 'full route' : `km ${km(h.a)}–${km(h.b)}`}</span></td>
     <td>${live ? '<span class="tag live">on the bike</span>' : h.status === 'paused' ? '<span class="tag">paused</span>' : h.status === 'stopped' ? '<span class="tag">ended early</span>' : '<span class="tag ok">finished</span>'}</td>
     <td>${km(h.dist)} km</td><td>${fmtT(h.time)}</td><td>${Math.round(h.avgP || 0)} W</td><td>${Math.round(h.np || 0)} W</td><td>${h.avgHr ? Math.round(h.avgHr) : '—'}</td>
-    <td class="full"><div class="acts">${h.status === 'paused' && !live ? `<button class="btn sm" data-a="resume" data-id="${esc(h.id)}">resume</button>` : ''}
+    ${selMode ? '' : `<td class="full"><div class="acts">${h.status === 'paused' && !live ? `<button class="btn sm" data-a="resume" data-id="${esc(h.id)}">resume</button>` : ''}
       ${h.status !== 'paused' && h.n !== 0 && !h.demo ? `<button class="btn sm" data-a="strava" data-id="${esc(h.id)}">${h.stravaId ? 'view on Strava' : 'post to Strava'}</button>` : ''}
       ${h.status !== 'paused' && h.n !== 0 ? `<button class="btn sm ghost" data-a="tcx" data-id="${esc(h.id)}" aria-label="Download .tcx">.tcx</button>` : ''}
-      ${live ? '' : `<button class="btn sm ghost danger" data-a="del" data-id="${esc(h.id)}" aria-label="Delete ride">delete</button>`}</div></td></tr>`; }).join('')}</tbody></table>`;
+      ${live ? '' : `<button class="btn sm ghost danger" data-a="del" data-id="${esc(h.id)}" aria-label="Delete ride">delete</button>`}</div></td>`}</tr>`; }).join('')}</tbody></table>`;
+  if (selMode) { const ids = sorted.filter(selectable).map(h => h.id);
+    const pick = (id, on, range) => { const a = ids.indexOf(selLast), b = ids.indexOf(id); if (range && a >= 0 && b >= 0 && a !== b) for (let i = Math.min(a, b); i <= Math.max(a, b); i++) on ? sel.add(ids[i]) : sel.delete(ids[i]); else on ? sel.add(id) : sel.delete(id); selLast = id; paintSel(); };
+    el.querySelectorAll('[data-pick]').forEach(cb => { const id = cb.dataset.pick;
+      cb.onclick = e => { e.stopPropagation(); pick(id, cb.checked, e.shiftKey); };
+      cb.closest('tr').onclick = e => { if (!e.target.closest('label')) pick(id, !sel.has(id), e.shiftKey); }; });
+    paintSel(); }
   el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const id = b.dataset.id, a = b.dataset.a;
     if (a === 'open') openDetail(id); else if (a === 'resume') resumeRide(id); else if (a === 'strava') postStrava(id); else if (a === 'tcx') downloadTCX(id); else askDelete(id); });
 }
+
+$('#selOn').onclick = () => setSel(true); $('#selOff').onclick = () => setSel(false);
+$('#selAll').onclick = () => { const can = rides.filter(selectable); if (sel.size === can.length) sel.clear(); else can.forEach(h => sel.add(h.id)); paintSel(); };
+$('#selDemo').onclick = () => { rides.filter(h => h.demo && selectable(h)).forEach(h => sel.add(h.id)); paintSel(); };
+$('#selDel').onclick = () => askDeleteMany([...sel]);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && selMode && $('#v-rides').classList.contains('on') && !$('#dlg').open) setSel(false); });
 
 /* ================= finish screen and ride detail ================= */
 let detailId = null, detailFresh = false, drawTrace = () => {};
@@ -4104,6 +4177,7 @@ function show(v) {
   const nv = v === 'detail' ? 'rides' : v === 'route' ? 'routes' : v, was = $('.view.on');
   $$('nav button').forEach(b => { const on = b.dataset.view === nv; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  if (v !== 'rides' && selMode) { selMode = false; sel.clear(); }
   if (was && was.id !== 'v-' + v) window.scrollTo(0, 0);
   document.title = v === 'routes' ? 'cyqo' : `cyqo · ${v === 'detail' ? 'ride' : v}`;
   syncChrome();
@@ -4319,6 +4393,105 @@ function renderPhoneBox() {
   $('#rmNew').onclick = () => { S.remoteCode = ''; remoteCode(); saveS(); if (remote.on) { try { remote.peer && remote.peer.destroy(); remote.bc && remote.bc.close(); } catch (e) {} remote.on = false; remote.conns.clear(); startRemoteHost(); } renderPhoneBox(); toast('New pairing code'); };
 }
 
+/* ================= data folder ================= */
+// A folder on disk that the app keeps in step with its own storage, so a cleared browser or a second computer loses nothing.
+// One JSON file per ride (summary and track) and per imported route, settings.json, and rides.md as a readable log.
+// Built-in routes are not written: every copy of the app has them. Strava keys are never written.
+const folder = {
+  can: 'showDirectoryPicker' in window, dir: null, state: 'off', name: '', seen: store.get('folderSeen', {}), dirty: new Map(), tomb: store.get('folderTomb', {}), timer: 0, last: 0, at: 0, applying: false, queue: Promise.resolve(),
+  kv(mode, fn) { return new Promise((res, rej) => { const o = indexedDB.open('cyqo-folder', 1); o.onupgradeneeded = () => o.result.createObjectStore('kv');
+    o.onsuccess = () => { const t = o.result.transaction('kv', mode), q = fn(t.objectStore('kv')); t.oncomplete = () => { o.result.close(); res(q && q.result); }; t.onerror = () => rej(t.error); }; o.onerror = () => rej(o.error); }); },
+  builtIn(r) { return (r.source === 'Workout' || r.source === 'OpenStreetMap') && LIB.some(w => w.n === r.name); },
+  safe: id => typeof id === 'string' && /^[\w-]{1,64}$/.test(id),
+  async allowed(ask) { const d = this.dir; if (!d) return false; if (!d.queryPermission) return true; const o = { mode: 'readwrite' };
+    if (await d.queryPermission(o) === 'granted') return true; return ask ? await d.requestPermission(o) === 'granted' : false; },
+  async sub(name) { return this.dir.getDirectoryHandle(name, { create: true }); },
+  async write(path, text) { const [a, b] = path.includes('/') ? path.split('/') : [null, path], d = a ? await this.sub(a) : this.dir, h = await d.getFileHandle(b, { create: true }), w = await h.createWritable();
+    await w.write(text); await w.close(); this.seen[path] = (await h.getFile()).lastModified; },
+  async read(d, name) { try { const f = await (await d.getFileHandle(name)).getFile(); return { lm: f.lastModified, text: await f.text() }; } catch (e) { return null; } },
+  async remove(path) { const [a, b] = path.split('/'); try { await (await this.sub(a)).removeEntry(b); } catch (e) {} delete this.seen[path]; },
+  // called after every write to the app's own storage
+  touch(st, id) { if (this.applying || this.state === 'off') return; if (st === 'tracks') st = 'rides'; if (st !== 'settings' && !this.safe(id)) return; this.dirty.set(st + '/' + (id || ''), 'put'); this.plan(); },
+  drop(st, id) { if (this.applying || this.state === 'off' || st === 'tracks' || !this.safe(id)) return; this.tomb[id] = new Date().toISOString(); store.set('folderTomb', this.tomb); this.dirty.set(st + '/' + id, 'del'); this.plan(); },
+  plan() { if (this.state !== 'on') return; const live = R.running && !R.paused && !R.finished; clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(), live ? Math.max(1500, 60000 - (Date.now() - this.last)) : 1500); },
+  flush() { return this.queue = this.queue.then(() => this.push()).catch(e => this.fail(e)); },
+  async push() {
+    if (this.state !== 'on' || !this.dirty.size) return; const jobs = [...this.dirty]; this.dirty.clear(); let log = false, tombs = false; this.last = Date.now();
+    for (const [key, op] of jobs) { const [st, id] = key.split('/');
+      if (st === 'settings') { const at = store.get('settingsAt', '') || new Date().toISOString(); store.set('settingsAt', at); await this.write('settings.json', JSON.stringify({ app: 'cyqo', kind: 'settings', v: 1, savedAt: at, settings: Object.fromEntries(SYNC_KEYS.map(k => [k, S[k]])) }, null, 1)); }
+      else if (op === 'del') { await this.remove(`${st}/${id}.json`); tombs = true; log = log || st === 'rides'; }
+      else if (st === 'rides') { const ride = rides.find(x => x.id === id) || await idb.get('rides', id); if (!ride) continue; const tr = await idb.get('tracks', id);
+        await this.write(`rides/${id}.json`, JSON.stringify({ app: 'cyqo', kind: 'ride', v: 1, ride, samples: tr && tr.samples || [] })); log = true; }
+      else if (st === 'routes') { const r = routeById(id); if (!r || this.builtIn(r) || r.sample) continue; await this.write(`routes/${id}.json`, JSON.stringify({ app: 'cyqo', kind: 'route', v: 1, route: Object.fromEntries(ROUTE_KEYS.map(k => [k, r[k]])) })); } }
+    if (tombs) { const cur = await this.read(this.dir, 'deleted.json'); try { Object.assign(this.tomb, { ...JSON.parse(cur.text), ...this.tomb }); } catch (e) {} await this.write('deleted.json', JSON.stringify(this.tomb, null, 1)); store.set('folderTomb', this.tomb); }
+    if (log) await this.write('rides.md', this.logMd());
+    store.set('folderSeen', this.seen); this.at = Date.now(); this.paint();
+  },
+  logMd() { const rs = rides.slice().sort((a, b) => (b.startTime || b.updated || '').localeCompare(a.startTime || a.updated || '')), real = rs.filter(h => !h.demo), cell = s => String(s).replace(/\|/g, '/');
+    const when = h => { const d = new Date(h.startTime || h.updated); return isFinite(d) ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : ''; };
+    return `# cyqo ride log\n\nWritten by cyqo after every change. Edits here are overwritten; the data itself is in \`rides/\`.\n\n${real.length} rides, ${fmtT(real.reduce((a, h) => a + (h.time || 0), 0))} ridden, ${(real.reduce((a, h) => a + (h.dist || 0), 0) / 1000).toFixed(0)} km. Demo rides are listed but not counted. Load is hours × (NP ÷ FTP)² × 100 at FTP ${S.ftp} W.\n\n| Date | Route | Status | Time | Distance | Avg W | NP | Load | Avg HR |\n|---|---|---|---:|---:|---:|---:|---:|---:|\n`
+      + rs.map(h => `| ${when(h)} | ${cell(h.name)}${h.whole ? '' : ` (km ${km(h.a)}–${km(h.b)})`} | ${h.demo ? 'demo' : h.status === 'done' ? 'finished' : h.status === 'paused' ? 'unfinished' : 'ended early'} | ${fmtT(h.time)} | ${km(h.dist)} km | ${Math.round(h.avgP || 0)} | ${Math.round(h.np || 0)} | ${Math.round(loadOf(h))} | ${h.avgHr ? Math.round(h.avgHr) : ''} |`).join('\n') + '\n'; },
+  // read what other computers (or an earlier life of this browser) left in the folder, newest copy of each record wins
+  async pull() {
+    const got = { rides: 0, routes: 0, gone: 0 }, D = this.dir; this.applying = true;
+    try {
+      const del = await this.read(D, 'deleted.json'); if (del) try { this.tomb = { ...JSON.parse(del.text), ...this.tomb }; } catch (e) {}
+      for (const [id, when] of Object.entries(this.tomb)) { const h = rides.find(x => x.id === id), r = routeById(id);
+        if (h && (h.updated || '') <= when) { rides = rides.filter(x => x !== h); await idb.del('rides', id); await idb.del('tracks', id); got.gone++; }
+        if (r && (r.upd || '') <= when) { routes = routes.filter(x => x !== r); await idb.del('routes', id); got.gone++; } }
+      const have = { routes: new Set(), rides: new Set() };
+      for (const st of ['routes', 'rides']) { const sub = await this.sub(st);
+        for await (const [name, h] of sub.entries()) { const id = name.replace(/\.json$/, ''); if (h.kind !== 'file' || !name.endsWith('.json') || !this.safe(id) || this.tomb[id]) continue; have[st].add(id);
+          const path = `${st}/${name}`, f = await h.getFile(); if (this.seen[path] === f.lastModified) continue; let o; try { o = JSON.parse(await f.text()); } catch (e) { continue; }
+          if (!o || o.app !== 'cyqo') continue; this.seen[path] = f.lastModified;
+          if (st === 'routes' && o.route && o.route.id === id && Array.isArray(o.route.ele) && Array.isArray(o.route.dist)) { const loc = routeById(id);
+            if (!loc || (o.route.upd || '') > (loc.upd || '')) { const r = Object.fromEntries(ROUTE_KEYS.map(k => [k, o.route[k]])); await idb.put('routes', r); routes = routes.filter(x => x.id !== id); routes.push(hydrate(r)); got.routes++; }
+            else if ((loc.upd || '') > (o.route.upd || '')) this.dirty.set(path.replace('.json', ''), 'put'); }
+          if (st === 'rides' && o.ride && o.ride.id === id) { const loc = rides.find(x => x.id === id), h2 = o.ride;
+            if (!loc || (h2.updated || '') > (loc.updated || '')) { // a ride made on another computer points at that computer's copy of a built-in route: match it by name
+              const rt = routeById(h2.routeId) || routes.find(r => r.name === h2.name); if (rt && rt.id !== h2.routeId) { h2.key = String(h2.key || '').replace(h2.routeId, rt.id); h2.routeId = rt.id; }
+              await idb.put('rides', h2); if (Array.isArray(o.samples) && o.samples.length) await idb.put('tracks', { id, samples: o.samples }); rides = rides.filter(x => x.id !== id); rides.unshift(h2); got.rides++; }
+            else if ((loc.updated || '') > (h2.updated || '')) this.dirty.set(`rides/${id}`, 'put'); } } }
+      routes.sort((a, b) => (a.added || '').localeCompare(b.added || ''));
+      const sf = await this.read(D, 'settings.json'); if (sf && this.seen['settings.json'] !== sf.lm) { this.seen['settings.json'] = sf.lm; try { const o = JSON.parse(sf.text);
+        if (o && o.settings && (o.savedAt || '') > store.get('settingsAt', '')) { for (const k of SYNC_KEYS) if (o.settings[k] !== undefined && typeof o.settings[k] === typeof S[k]) S[k] = o.settings[k];
+          store.set('settings', S); store.set('settingsSig', settingsSig()); store.set('settingsAt', o.savedAt); got.settings = true; } else if (o && store.get('settingsAt', '') > (o.savedAt || '')) this.dirty.set('settings/', 'put'); } catch (e) {} }
+      // anything this browser has that the folder lacks goes out
+      for (const h of rides) if (this.safe(h.id) && !have.rides.has(h.id)) this.dirty.set(`rides/${h.id}`, 'put');
+      for (const r of routes) if (this.safe(r.id) && !have.routes.has(r.id) && !this.builtIn(r) && !r.sample) this.dirty.set(`routes/${r.id}`, 'put');
+      if (!sf) this.dirty.set('settings/', 'put');
+      if (!await this.read(D, 'README.md')) await this.write('README.md', '# cyqo data folder\n\ncyqo, the single-file trainer app, keeps this folder in step with what it stores in the browser.\n\n- `rides/<id>.json`: one file per ride, the summary and the recorded track\n- `routes/<id>.json`: routes you imported (built-in routes are not stored, every copy of the app has them)\n- `settings.json`: rider settings, without Strava keys\n- `rides.md`: a readable log of every ride, rewritten after each change\n- `deleted.json`: ids removed in the app, so other computers remove them too\n\nDo not rename the files. To use another computer or browser, open cyqo there, go to Settings, Your data, and choose this folder.\n');
+    } finally { this.applying = false; }
+    store.set('folderSeen', this.seen); return got;
+  },
+  async sync(first) { const out = this.dirty.size, got = await this.pull(); const n = this.dirty.size; if (!n && first) this.dirty.set('settings/', 'put'); await this.push(); this.at = Date.now();
+    if (got.settings) { ['ftp', 'weight', 'bike', 'cda', 'crr'].forEach(k => $('#s-' + k).value = S[k]); $('#s-autoPause').checked = S.autoPause; routes.forEach(plan); applyTheme(); syncMode(); syncView(); renderPace(); }
+    return { ...got, sent: n }; },
+  fail(e) { console.warn('data folder', e); this.state = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'ask' : 'error'; this.err = e && e.message || String(e); this.paint(); },
+  async start() { if (!this.can && !this.dir) { this.paint(); return; }
+    try { const d = this.dir || await this.kv('readonly', s => s.get('dir')); if (!d) { this.paint(); return; } this.dir = d; this.name = d.name;
+      if (!await this.allowed(false)) { this.state = 'ask'; this.paint(); return; } this.state = 'on'; return await this.sync(); } catch (e) { this.fail(e); } },
+  async use(d, quiet) { this.dir = d; this.name = d.name; this.seen = {}; this.tomb = {}; store.del('folderTomb'); this.dirty.clear();
+    try { await this.kv('readwrite', s => s.put(d, 'dir')); } catch (e) { console.warn('data folder handle not kept', e); }
+    try { this.state = 'on'; const g = await this.sync(true); renderRoutes(); renderRides(); this.paint();
+      if (!quiet && g.settings) setTimeout(() => toast(`Settings loaded from the data folder: FTP ${S.ftp} W, ${S.weight} kg`, 6000), 6200);
+      if (!quiet) toast(g.rides || g.routes ? `Data folder: loaded ${g.rides} ride${g.rides === 1 ? '' : 's'} and ${g.routes} route${g.routes === 1 ? '' : 's'}${g.sent ? `, saved ${g.sent} file${g.sent === 1 ? '' : 's'}` : ''}` : `Data folder: saved ${g.sent} file${g.sent === 1 ? '' : 's'}`, 6000); return g; } catch (e) { this.fail(e); } },
+  async reconnect() { try { if (await this.allowed(true)) { this.state = 'on'; const g = await this.sync(); renderRoutes(); renderRides(); this.paint(); if (g.rides || g.routes) toast(`Data folder: loaded ${g.rides} ride${g.rides === 1 ? '' : 's'} and ${g.routes} route${g.routes === 1 ? '' : 's'}`); } else this.paint(); } catch (e) { this.fail(e); } },
+  async stop() { clearTimeout(this.timer); this.dir = null; this.state = 'off'; this.dirty.clear(); this.seen = {}; store.del('folderSeen'); try { await this.kv('readwrite', s => s.delete('dir')); } catch (e) {} this.paint(); toast('Data folder disconnected. Its files are left as they are.'); },
+  paint() { const st = this.state, lamp = $('#fsLamp'), w = $('#fsWarn'); if (!lamp) return;
+    $('#fsBox').hidden = !this.can && st === 'off'; $('#fsNo').hidden = this.can || st !== 'off';
+    lamp.className = 'st' + (st === 'on' ? ' ok' : st === 'ask' ? ' busy' : st === 'error' ? ' bad' : '');
+    $('#fsState').textContent = st === 'on' ? `“${this.name}” · ${this.at ? 'saved ' + new Date(this.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'connected'}` : st === 'ask' ? `“${this.name}” needs permission again` : st === 'error' ? `“${this.name}” can't be reached: ${this.err}` : 'no folder chosen';
+    $('#fsPick').textContent = st === 'off' ? 'choose data folder' : 'change folder'; $('#fsAllow').hidden = st !== 'ask' && st !== 'error'; $('#fsStop').hidden = st === 'off';
+    w.hidden = st !== 'ask' && st !== 'error'; w.querySelector('span').textContent = st === 'ask' ? `The data folder “${this.name}” needs permission again. Until then, new rides are only kept in this browser.` : `The data folder “${this.name}” can't be reached. New rides are only kept in this browser.`; }
+};
+hook.touch = (st, id) => folder.touch(st, id); hook.drop = (st, id) => folder.drop(st, id);
+$('#fsPick').onclick = async () => { try { const d = await showDirectoryPicker({ id: 'cyqo-data', mode: 'readwrite' }); await folder.use(d); } catch (e) { if (e && e.name !== 'AbortError') folder.fail(e); } };
+$('#fsAllow').onclick = $('#fsWarnBtn').onclick = () => folder.reconnect();
+$('#fsStop').onclick = () => ask('Stop using the data folder?', '<p class="muted">The files stay where they are. New rides will only be kept in this browser.</p>', [['stop using it', 'danger', () => folder.stop()], ['cancel']]);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && folder.dirty.size) { clearTimeout(folder.timer); folder.flush(); } });
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(p => { $('#persistNote').textContent = p ? 'The browser has agreed not to clear it on its own.' : 'The browser may clear it when disk space runs low.'; }).catch(() => {});
+
 /* ================= backup ================= */
 $('#bExport').onclick = async () => {
   const { stravaSecret, stravaId, remoteCode: rc, ...settings } = S;
@@ -4347,7 +4520,7 @@ $('#bImport').onchange = async e => {
 };
 
 /* ================= boot ================= */
-window.FV = { ftmsPower, ftmsSim, fecMsg, fecPowerPage, fecGradePage, steadySpeed, curveAt, parseLink, tcx, codeFrom, get R() { return R; }, get rides() { return rides; }, get routes() { return routes; } };
+window.FV = { ftmsPower, ftmsSim, fecMsg, fecPowerPage, fecGradePage, steadySpeed, curveAt, parseLink, tcx, codeFrom, get R() { return R; }, get rides() { return rides; }, get routes() { return routes; }, get folder() { return folder; } };
 async function migrate() {
   let oldRoutes = null, oldHist = null;
   try { oldRoutes = JSON.parse(localStorage.getItem('rt.races') || 'null'); oldHist = JSON.parse(localStorage.getItem('rt.history') || 'null'); } catch (e) {}
@@ -4365,8 +4538,9 @@ async function boot() {
   rides = await idb.all('rides');
   // the built-in library is topped up once per library version, so existing installs get new routes without hunting for a key
   if (store.get('lib', 0) < LIBV || !routes.length) { const had = routes.length, n = await addLibrary(); store.set('lib', LIBV); store.set('lib1', true); if (had && n) setTimeout(() => toast(`Added ${n} new built-in routes`, 5000), 600); }
+  try { await folder.start(); } catch (e) { console.warn(e); }
   if (!routeById(selId)) selId = null;
-  renderRoutes(); renderRides();
+  renderRoutes(); renderRides(); folder.paint();
   if (isLocal) { const u = new URL(location.href); if (u.searchParams.get('code') || u.searchParams.get('error')) { history.replaceState(null, '', location.pathname); show('settings'); await finishStrava(u.toString()); } }
 }
 const ready = boot();
