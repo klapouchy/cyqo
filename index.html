@@ -409,10 +409,38 @@ body.riding .keys .btn.main{flex:1}
 .glass .nodata{padding:var(--s5);margin:0;color:var(--g-mute)}
 
 /* settings */
-.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:var(--s6);max-width:1120px;margin-top:var(--s5)}
-.set{border-top:1px solid var(--ink);padding-top:var(--s3)}
+.setlead{margin:var(--s2) 0 0}
+.setwrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--s7);align-items:start;max-width:1120px;margin-top:var(--s5)}
+.setnav{position:sticky;top:calc(var(--topH,72px) + var(--s4));display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.setnav button{display:flex;align-items:center;gap:var(--s3);min-height:44px;padding:0 var(--s2);background:none;border:0;border-bottom:1px solid var(--line);color:var(--mute);font-weight:500;font-size:.9375rem;text-align:left}
+.setnav button::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lampOff);flex:none}
+.setnav button:hover,.setnav button[aria-current="true"]{color:var(--ink)}
+.setnav button[aria-current="true"]::before{background:var(--lampOk)}
+.settings{display:flex;flex-direction:column;gap:var(--s7);min-width:0}
+.set{border-top:1px solid var(--ink);padding-top:var(--s3);scroll-margin-top:calc(var(--topH,72px) + var(--s4))}
+.set h2:focus{outline:0}
+.set>p,.set #fsBox p,.set #stravaBox>p,.set #phoneBox>p{max-width:68ch}
+.set .copies,.prefs,.keymap{max-width:720px}
+.setsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6) var(--s7)}
+.setsplit>div>h3:first-child{margin-top:0}
+.form.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.form.three{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.prefs{border-top:1px solid var(--line)}
+.pref{display:flex;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);flex-wrap:wrap;min-height:68px;padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.pref .ot{display:flex;flex-direction:column;gap:2px;flex:1 1 240px;min-width:0}
+.pref .ot b{font-weight:500}
+.pref .ot small{color:var(--mute);font-size:.875rem}
+.keymap{margin:0;border-top:1px solid var(--line)}
+.keymap>div{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:var(--s4);min-height:52px;border-bottom:1px solid var(--line)}
+.keymap dt{display:flex;gap:var(--s1,4px)}.keymap dd{margin:0}
+kbd{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 var(--s2);background:var(--key);border:1px solid var(--keyln);border-radius:var(--r1);font:inherit;font-weight:500;font-size:.875rem;color:var(--ink)}
+@media (max-width:900px){
+  .setwrap{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+  .setnav{position:static;flex-direction:row;flex-wrap:wrap;gap:var(--s2);border-top:0}
+  .setnav button{min-height:40px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r1);background:var(--key)}
+  .setsplit{grid-template-columns:minmax(0,1fr)}
+}
 .set h2{margin:0 0 var(--s4)}
-.set.wide{grid-column:1/-1}
 .set .row{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center}
 .steps{margin:var(--s2) 0 0;padding-left:22px}
 .steps li{margin-bottom:var(--s3)}
@@ -746,34 +774,54 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
 
 <section class="view" id="v-settings">
   <h1 data-pl="Ustawienia">Settings</h1>
-  <div class="settings">
-    <section class="set">
-      <h2 data-pl="Ty i rower">You and your bike</h2>
-      <div class="form">
-        <label>FTP (W)<input type="text" inputmode="decimal" autocomplete="off" id="s-ftp"></label>
-        <label data-pl-t="twoja waga (kg)">your weight (kg)<input type="text" inputmode="decimal" autocomplete="off" id="s-weight"></label>
-        <label data-pl-t="waga roweru (kg)">bike weight (kg)<input type="text" inputmode="decimal" autocomplete="off" id="s-bike"></label>
-        <label>CdA (m²)<input type="text" inputmode="decimal" autocomplete="off" id="s-cda" aria-describedby="cdaHint"></label>
-        <label data-pl-t="opór toczenia (Crr)">rolling resistance (Crr)<input type="text" inputmode="decimal" autocomplete="off" id="s-crr"></label>
-      </div>
-      <p class="muted small hint" id="cdaHint" data-pl="CdA orientacyjnie: 0.25 pozycja czasowa, 0.32 dolny chwyt, 0.40 dłonie na klamkach.">CdA guide: 0.25 time-trial position, 0.32 hands on the drops, 0.40 hands on the hoods.</p>
-      <p class="muted small hint" id="ftpNote" hidden></p>
-    </section>
-    <section class="set">
-      <h2 data-pl="Aplikacja">App</h2>
-      <div class="form one">
-        <label data-pl-t="język">language<select id="s-lang"><option value="auto" data-pl="Jak w przeglądarce">Match my browser</option><option value="en">English</option><option value="pl">Polski</option></select></label>
-        <label data-pl-t="motyw">theme<select id="s-theme"><option value="auto" data-pl="Jak w systemie">Match my system</option><option value="light" data-pl="Jasny">Light</option><option value="dark" data-pl="Ciemny">Dark</option></select></label>
-        <label class="check sw" data-pl-t="Pauzuj samoczynnie, gdy przestaję pedałować"><input type="checkbox" id="s-autoPause" role="switch"><span class="track"></span>Pause by itself when I stop pedalling</label>
-        <label class="check sw" data-pl-t="Pokazuj cień: ducha mojej najszybszej jazdy na tej trasie"><input type="checkbox" id="s-ghost" role="switch"><span class="track"></span>Show a shadow rider: the ghost of my fastest ride on the route</label>
-      </div>
-    </section>
-    <section class="set">
-      <h2 data-pl="Pilot w telefonie">Phone remote</h2>
-      <div id="phoneBox"></div>
-    </section>
-    <section class="set">
-      <h2 data-pl="Twoje dane">Your data</h2>
+  <p class="muted setlead" data-pl="Zmiany zapisują się same, od razu.">Changes save by themselves, straight away.</p>
+  <div class="setwrap">
+    <div class="setnav" id="setNav" role="navigation" aria-label="Settings sections" data-pl-aria-label="Sekcje ustawień">
+      <button data-go="set-you" aria-current="true" data-pl="ty i rower">you and your bike</button>
+      <button data-go="set-prefs" data-pl="preferencje">preferences</button>
+      <button data-go="set-data" data-pl="twoje dane">your data</button>
+      <button data-go="set-strava">Strava</button>
+      <button data-go="set-phone" data-pl="pilot w telefonie">phone remote</button>
+      <button data-go="set-help" data-pl="jak to działa">how it works</button>
+    </div>
+    <div class="settings">
+      <section class="set" id="set-you">
+        <h2 tabindex="-1" data-pl="Ty i rower">You and your bike</h2>
+        <div class="setsplit">
+          <div>
+            <div class="form two">
+              <label>FTP (W)<input type="text" inputmode="decimal" autocomplete="off" id="s-ftp" aria-describedby="ftpHint"></label>
+              <label data-pl-t="twoja waga (kg)">your weight (kg)<input type="text" inputmode="decimal" autocomplete="off" id="s-weight"></label>
+            </div>
+            <p class="muted small hint" id="ftpHint" data-pl="FTP to moc, którą utrzymasz przez około godzinę. Z niego wyliczane są wszystkie cele.">FTP is the power you can hold for about an hour. Every target is worked out from it.</p>
+            <p class="muted small hint" id="ftpNote" hidden></p>
+            <h3 data-pl="Rower i opory">Bike and drag</h3>
+            <div class="form three">
+              <label data-pl-t="waga roweru (kg)">bike weight (kg)<input type="text" inputmode="decimal" autocomplete="off" id="s-bike"></label>
+              <label>CdA (m²)<input type="text" inputmode="decimal" autocomplete="off" id="s-cda" aria-describedby="cdaHint"></label>
+              <label data-pl-t="opór toczenia (Crr)">rolling resistance (Crr)<input type="text" inputmode="decimal" autocomplete="off" id="s-crr"></label>
+            </div>
+            <p class="muted small hint" id="cdaHint" data-pl="CdA orientacyjnie: 0.25 pozycja czasowa, 0.32 dolny chwyt, 0.40 dłonie na klamkach.">CdA guide: 0.25 time-trial position, 0.32 hands on the drops, 0.40 hands on the hoods.</p>
+            <p class="muted small hint" data-pl="Od tych trzech liczb zależy twoja prędkość przy danej mocy. Jeśli nie masz pewności, zostaw je.">These three set your speed for a given power. Leave them if you are not sure.</p>
+          </div>
+          <div>
+            <h3 data-pl="Twoje cele mocy">Your power targets</h3>
+            <p class="muted small" data-pl="Moc, w którą warto celować, zależnie od długości wysiłku. Jest wyliczona z twojego FTP. Z tej tabeli biorą się cele na podjazdach każdej trasy. Na długich jazdach cele są niższe.">The power to aim for, by length of effort, worked out from your FTP. Climb targets on every route come from this table. Long rides get lower targets.</p>
+            <div class="scroll"><table id="paceTable"></table></div>
+          </div>
+        </div>
+      </section>
+      <section class="set" id="set-prefs">
+        <h2 tabindex="-1" data-pl="Preferencje">Preferences</h2>
+        <div class="prefs">
+          <label class="pref sw"><span class="ot"><b data-pl="Automatyczna pauza">Auto-pause</b><small data-pl="Jazda wstrzymuje się, gdy przestaję pedałować.">The ride pauses when I stop pedalling.</small></span><input type="checkbox" id="s-autoPause" role="switch"><span class="track"></span></label>
+          <label class="pref sw"><span class="ot"><b data-pl="Cień">Shadow rider</b><small data-pl="Duch mojej najszybszej jazdy na trasie jedzie razem ze mną.">The ghost of my fastest ride on the route rides along with me.</small></span><input type="checkbox" id="s-ghost" role="switch"><span class="track"></span></label>
+          <div class="pref"><span class="ot"><b id="langL" data-pl="Język">Language</b><small data-pl="Po zmianie strona wczyta się ponownie.">The page reloads when you change it.</small></span><div class="seg" id="s-lang" role="group" aria-labelledby="langL"><button data-v="auto" data-pl="jak w przeglądarce">as my browser</button><button data-v="en">English</button><button data-v="pl">Polski</button></div></div>
+          <div class="pref"><span class="ot"><b id="themeL" data-pl="Motyw">Theme</b><small data-pl="Jasna albo antracytowa obudowa.">A light or an anthracite body.</small></span><div class="seg" id="s-theme" role="group" aria-labelledby="themeL"><button data-v="auto" data-pl="jak w systemie">as my system</button><button data-v="light" data-pl="jasny">light</button><button data-v="dark" data-pl="ciemny">dark</button></div></div>
+        </div>
+      </section>
+      <section class="set" id="set-data">
+        <h2 tabindex="-1" data-pl="Twoje dane">Your data</h2>
       <p class="muted" data-pl-t="Trasy, jazdy i ustawienia są zapisane w tej przeglądarce. ">Routes, rides and settings are stored in this browser. <span id="persistNote"></span></p>
       <ul class="copies" id="copies"></ul>
       <h3 data-pl="Folder danych">Data folder</h3>
@@ -786,25 +834,32 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
       <h3 data-pl="Kopia zapasowa">Backup file</h3>
       <p class="muted" data-pl="Jeden plik ze wszystkim. Zachowaj go albo przenieś do innej przeglądarki.">One file with everything. Keep it safe, or move it to another browser.</p>
       <div class="row"><button class="btn" id="bExport" data-pl="pobierz kopię">download backup</button><label class="btn filebtn" data-pl-t="przywróć z kopii">restore from backup<input type="file" id="bImport" accept=".json,application/json" aria-label="Restore from backup file" data-pl-aria-label="Przywróć z pliku kopii"></label></div>
-    </section>
-    <section class="set wide">
-      <h2>Strava</h2>
-      <div id="stravaBox"></div>
-    </section>
-    <section class="set">
-      <h2 data-pl="Twoje cele mocy">Your power targets</h2>
-      <p class="muted small" data-pl="Moc, w którą warto celować, zależnie od długości wysiłku. Jest wyliczona z twojego FTP. Z tej tabeli biorą się cele na podjazdach każdej trasy. Na długich jazdach cele są niższe.">The power to aim for, by length of effort, worked out from your FTP. Climb targets on every route come from this table. Long rides get lower targets.</p>
-      <div class="scroll"><table id="paceTable"></table></div>
-    </section>
-    <section class="set">
-      <h2 data-pl="Jak cyqo steruje trenażerem">How cyqo controls the trainer</h2>
-      <div class="prose">
-        <p data-pl="<b>Tryb Sim</b> co sekundę wysyła do trenażera nachylenie drogi, więc czuć ją jak prawdziwą. To ty decydujesz, jak mocno jechać, a cel na ekranie pokazuje, ile trzymać. <b>Trudność trenażera</b> zmienia, jak stromo czuć podjazd (100% = prawdziwe nachylenie). Prędkość i dystans zawsze liczą się z prawdziwego nachylenia.">In <b>Sim mode</b> the trainer gets the gradient of the road every second, so it feels like the real road. You choose how hard to ride, and the target on screen shows what to hold. <b>Trainer difficulty</b> changes how steep the trainer feels (100% = the real gradient). Speed and distance always use the real gradient.</p>
-        <p data-pl="W <b>trybie ERG</b> trenażer sam trzyma moc z planu, na każdym przełożeniu. <b>Intensywność</b> podnosi albo obniża cały plan.">In <b>ERG mode</b> the trainer holds the plan's target watts for you, in any gear. <b>Intensity</b> raises or lowers the whole plan.</p>
-        <p data-pl="cyqo łączy się z trenażerami Tacx przez standardowy Bluetooth (FTMS). Starsze modele używają Tacx FE-C przez Bluetooth. Najpierw zamknij Zwift, Tacx Training i aplikacje Garmin: trenażer słucha tylko jednej aplikacji naraz.">cyqo talks to Tacx trainers over standard Bluetooth (FTMS). Older trainers use Tacx FE-C over Bluetooth. Close Zwift, Tacx Training and Garmin apps first: a trainer listens to one app at a time.</p>
-        <p data-pl="<b>Klawisze podczas jazdy:</b> spacja to start i pauza. Strzałki w górę i w dół zmieniają trudność albo intensywność. V zmienia widok: panel, krajobraz, media. F włącza pełny ekran.">The <b>keys while riding:</b> Space starts and pauses. The up and down arrows change difficulty or intensity. V switches the view: dashboard, scenic, media. F goes full screen.</p>
-      </div>
-    </section>
+      </section>
+      <section class="set" id="set-strava">
+        <h2 tabindex="-1">Strava</h2>
+        <div id="stravaBox"></div>
+      </section>
+      <section class="set" id="set-phone">
+        <h2 tabindex="-1" data-pl="Pilot w telefonie">Phone remote</h2>
+        <div id="phoneBox"></div>
+      </section>
+      <section class="set" id="set-help">
+        <h2 tabindex="-1" data-pl="Jak to działa">How it works</h2>
+        <h3 data-pl="Jak cyqo steruje trenażerem">How cyqo controls the trainer</h3>
+        <div class="prose">
+          <p data-pl="<b>Tryb Sim</b> co sekundę wysyła do trenażera nachylenie drogi, więc czuć ją jak prawdziwą. To ty decydujesz, jak mocno jechać, a cel na ekranie pokazuje, ile trzymać. <b>Trudność trenażera</b> zmienia, jak stromo czuć podjazd (100% = prawdziwe nachylenie). Prędkość i dystans zawsze liczą się z prawdziwego nachylenia.">In <b>Sim mode</b> the trainer gets the gradient of the road every second, so it feels like the real road. You choose how hard to ride, and the target on screen shows what to hold. <b>Trainer difficulty</b> changes how steep the trainer feels (100% = the real gradient). Speed and distance always use the real gradient.</p>
+          <p data-pl="W <b>trybie ERG</b> trenażer sam trzyma moc z planu, na każdym przełożeniu. <b>Intensywność</b> podnosi albo obniża cały plan.">In <b>ERG mode</b> the trainer holds the plan's target watts for you, in any gear. <b>Intensity</b> raises or lowers the whole plan.</p>
+          <p data-pl="cyqo łączy się z trenażerami Tacx przez standardowy Bluetooth (FTMS). Starsze modele używają Tacx FE-C przez Bluetooth. Najpierw zamknij Zwift, Tacx Training i aplikacje Garmin: trenażer słucha tylko jednej aplikacji naraz.">cyqo talks to Tacx trainers over standard Bluetooth (FTMS). Older trainers use Tacx FE-C over Bluetooth. Close Zwift, Tacx Training and Garmin apps first: a trainer listens to one app at a time.</p>
+        </div>
+        <h3 data-pl="Klawisze podczas jazdy">Keys while riding</h3>
+        <dl class="keymap">
+          <div><dt><kbd data-pl="Spacja">Space</kbd></dt><dd data-pl="start i pauza">start and pause</dd></div>
+          <div><dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd data-pl="trudność albo intensywność w górę i w dół">difficulty or intensity up and down</dd></div>
+          <div><dt><kbd>V</kbd></dt><dd data-pl="zmiana widoku: panel, krajobraz, media">switch the view: dashboard, scenic, media</dd></div>
+          <div><dt><kbd>F</kbd></dt><dd data-pl="pełny ekran">full screen</dd></div>
+        </dl>
+      </section>
+    </div>
   </div>
 </section>
 </main>
@@ -3177,7 +3232,7 @@ let cssCache = null;
 function applyTheme() {
   const t = S.theme === 'auto' ? (mq.matches ? 'dark' : 'light') : S.theme;
   document.documentElement.dataset.theme = t; cssCache = null;
-  const sel = $('#s-theme'); if (sel) sel.value = S.theme;
+  $$('#s-theme button').forEach(b => press(b, b.dataset.v === S.theme));
   requestAnimationFrame(() => { $('#themeColor').content = getComputedStyle(document.documentElement).getPropertyValue('--face').trim(); drawAll(); drawDetail(); drawTrace(); });
 }
 mq.addEventListener('change', () => S.theme === 'auto' && applyTheme());
@@ -4402,8 +4457,16 @@ function renderPace() {
 }
 ['ftp', 'weight', 'bike', 'cda', 'crr'].forEach(k => { const el = $('#s-' + k); el.value = S[k];
   el.onchange = () => { const v = num(el.value); if (!isFinite(v) || v <= 0) { el.value = S[k]; return; } S[k] = v; if (k === 'ftp') S.ftpEst = false; saveS(); routes.forEach(plan); renderPace(); renderRoutes(); if (R.route) render(true); toast(tl('Saved. All targets are updated.', 'Zapisano. Wszystkie cele zaktualizowane.')); }; });
-$('#s-theme').onchange = e => { S.theme = e.target.value; saveS(); applyTheme(); };
-$('#s-lang').value = S.lang; $('#s-lang').onchange = e => { if (R.id && !R.finished) { e.target.value = S.lang; return toast(tl('Finish or save the current ride first', 'Najpierw zakończ albo zapisz bieżącą jazdę')); } S.lang = e.target.value; saveS(); location.reload(); };
+$('#s-theme').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.theme = b.dataset.v; saveS(); applyTheme(); };
+$$('#s-lang button').forEach(b => press(b, b.dataset.v === S.lang));
+$('#s-lang').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.v === S.lang) return; if (R.id && !R.finished) return toast(tl('Finish or save the current ride first', 'Najpierw zakończ albo zapisz bieżącą jazdę')); S.lang = b.dataset.v; saveS(); location.reload(); };
+// the index beside the settings: a press goes to the section, and the lamp follows the section being read
+{ const nav = $('#setNav'), secs = $$('#v-settings .set'), top = $('.top'), mark = () => { if (!$('#v-settings').classList.contains('on')) return; const y = top.offsetHeight + 48, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    let cur = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top <= y) cur = s; if (end) cur = secs[secs.length - 1]; $$('#setNav button').forEach(b => b.setAttribute('aria-current', b.dataset.go === cur.id)); };
+  let tick = 0; addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; mark(); }); }, { passive: true });
+  new ResizeObserver(() => { document.documentElement.style.setProperty('--topH', top.offsetHeight + 'px'); mark(); }).observe(top);
+  nav.onclick = e => { const b = e.target.closest('button'); if (!b) return; const s = $('#' + b.dataset.go); s.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' }); s.querySelector('h2').focus({ preventScroll: true }); };
+  mark(); }
 $('#s-autoPause').checked = S.autoPause; $('#s-autoPause').onchange = e => { S.autoPause = e.target.checked; saveS(); };
 $('#s-ghost').checked = S.ghost; $('#s-ghost').onchange = e => { S.ghost = e.target.checked; saveS(); ghostLabel(); if (R && R.route) render(true); };
 
