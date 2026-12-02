@@ -237,6 +237,69 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--face)}
 .copies li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);padding:var(--s2) 0;border-bottom:1px solid var(--line);font-size:.9375rem}
 .copies .st{font-size:.9375rem;color:var(--ink)}
 .copies .v{color:var(--mute);text-align:right}
+/* media view: the numbers in a quarter-width column, something to watch, hear or read in the rest */
+.media{display:none;min-width:0;min-height:0;flex-direction:column;background:var(--face);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+#dash.split{grid-template-columns:minmax(250px,1fr) minmax(0,3fr);grid-template-areas:"tele media" "ctl ctl"}
+#dash.split .readout{grid-area:tele;grid-template-columns:minmax(0,1fr);grid-template-areas:"pow" "sec" "cue" "stats";align-content:start}
+#dash.split .scopes{display:none}
+#dash.split .media{display:flex;grid-area:media;min-height:min(70vh,640px)}
+#dash.split .controls{grid-area:ctl}
+#dash.split .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+#dash.split .stats>div:not(.key){display:none}
+#dash.split .stats>div{padding-inline:var(--s3)}
+#dash.split .cue{font-size:1.0625rem;line-height:1.3;padding:var(--s3) var(--s4)}
+#dash.split .r-pow{padding-inline:var(--s4)}
+#dash.split #tGradeSent{display:none}
+@media (min-width:900px) and (min-height:600px){
+  body.ride-fit #dash.split{grid-template-rows:minmax(0,1fr) auto}
+  body.ride-fit #dash.split .readout{grid-template-rows:minmax(0,1.5fr) minmax(0,1.15fr) auto auto;align-content:stretch}
+  body.ride-fit #dash.split .media{min-height:0}
+  body.ride-fit #dash.split .cue{font-size:clamp(1rem,2vh,1.5rem)}
+}
+.mbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s2) var(--s3);border-bottom:1px solid var(--line)}
+.mbar .seg button{min-height:44px}
+.mbar .btn{min-height:44px}
+.mbar .ttl{flex:1 1 140px;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbody{flex:1 1 0;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.mcredit{margin:0;padding:var(--s2) var(--s4);border-top:1px solid var(--line);font-size:.8125rem;color:var(--mute)}
+.mcredit:empty{display:none}.mcredit a{color:inherit}
+.mrow{display:flex;align-items:stretch;border-bottom:1px solid var(--line);flex:none}
+.mmain{flex:1 1 0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--s4);align-items:baseline;align-content:center;padding:var(--s3) var(--s4);border:0;background:none;text-align:left;color:var(--ink);min-height:56px;text-decoration:none}
+.mstar{flex:none;width:56px;border:0;border-left:1px solid var(--line);background:none;color:var(--mute);font-size:1.375rem;line-height:1}
+.mstar[aria-pressed="true"]{color:var(--ink)}
+.mstar:hover{color:var(--ink)}
+.mbar .mstar{width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r1)}
+.mframe{flex:1 1 auto;width:100%;min-height:0;border:0;background:var(--g-bg)}
+.mrow:hover,.mrow.on{background:var(--face2)}
+.mrow b{font-weight:500;font-size:1.0625rem;overflow-wrap:anywhere}
+.mrow small{grid-column:1;color:var(--mute);font-size:.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .tg{grid-row:1/span 2;grid-column:2;align-self:center;font-size:.6875rem;font-weight:700;letter-spacing:.04em;color:var(--mute);border:1px solid currentColor;border-radius:var(--r1);padding:0 5px;line-height:1.5}
+.mmain:disabled{opacity:.6}
+.mtools{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;padding:var(--s3) var(--s4);border-bottom:1px solid var(--line);flex:none}
+.mtools form{display:flex;gap:var(--s2);flex:1 1 220px;min-width:0}.mtools input{flex:1;min-width:0}
+.mtools .seg{flex-wrap:wrap}
+.mnote{margin:0;padding:var(--s4);color:var(--mute);max-width:62ch;flex:none}
+.mnote.err{color:var(--stop)}
+.mstage{background:var(--g-bg);flex:1 1 60%;min-height:160px;display:flex}
+.mstage[hidden],.maud[hidden]{display:none}
+.mstage video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.maud{padding:var(--s4);border-bottom:1px solid var(--line);flex:none}
+.maud audio{width:100%;display:block}
+.maud b{display:block;font-size:1.25rem;font-weight:500;margin-bottom:var(--s3)}
+@media (max-width:900px){
+  #dash.split{grid-template-columns:minmax(0,1fr);grid-template-areas:"tele" "media" "ctl"}
+  #dash.split .readout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"pow sec" "cue cue";grid-template-rows:150px auto}
+  #dash.split .stats,#dash.split .tune,#dash.split #tTgtNote,#dash.split .r-sec dt .k,#dash.split .r-sec dt .chip{display:none}
+  #dash.split .num{font-size:min(44cqh,23cqw)}
+  #dash.split .r-sec dt{font-size:.6875rem;letter-spacing:0}
+  #dash.split .r-sec>div{padding:var(--s2) var(--s3)}
+  #dash.split .r-pow,#dash.split .r-sec{height:150px}
+  body.riding #dash.split{grid-template-rows:auto minmax(0,1fr) auto}
+  body.riding #dash.split .readout{grid-template-rows:150px auto}
+  #dash.split .media{min-height:60vh}
+  body.riding #dash.split .media{min-height:0}
+  .mbar:has(#mBack)>.seg[role="group"]{display:none}
+}
 .ridehead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s2) var(--s4)}
 .fascia.selbar{position:sticky;bottom:var(--s2);z-index:4;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s4)}
 .selbar .seln{margin-right:auto;font-weight:500;font-variant-numeric:tabular-nums}
@@ -346,10 +409,38 @@ body.riding .keys .btn.main{flex:1}
 .glass .nodata{padding:var(--s5);margin:0;color:var(--g-mute)}
 
 /* settings */
-.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:var(--s6);max-width:1120px;margin-top:var(--s5)}
-.set{border-top:1px solid var(--ink);padding-top:var(--s3)}
+.setlead{margin:var(--s2) 0 0}
+.setwrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--s7);align-items:start;max-width:1120px;margin-top:var(--s5)}
+.setnav{position:sticky;top:calc(var(--topH,72px) + var(--s4));display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.setnav button{display:flex;align-items:center;gap:var(--s3);min-height:44px;padding:0 var(--s2);background:none;border:0;border-bottom:1px solid var(--line);color:var(--mute);font-weight:500;font-size:.9375rem;text-align:left}
+.setnav button::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lampOff);flex:none}
+.setnav button:hover,.setnav button[aria-current="true"]{color:var(--ink)}
+.setnav button[aria-current="true"]::before{background:var(--lampOk)}
+.settings{display:flex;flex-direction:column;gap:var(--s7);min-width:0}
+.set{border-top:1px solid var(--ink);padding-top:var(--s3);scroll-margin-top:calc(var(--topH,72px) + var(--s4))}
+.set h2:focus{outline:0}
+.set>p,.set #fsBox p,.set #stravaBox>p,.set #phoneBox>p{max-width:68ch}
+.set .copies,.prefs,.keymap{max-width:720px}
+.setsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6) var(--s7)}
+.setsplit>div>h3:first-child{margin-top:0}
+.form.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.form.three{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.prefs{border-top:1px solid var(--line)}
+.pref{display:flex;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);flex-wrap:wrap;min-height:68px;padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.pref .ot{display:flex;flex-direction:column;gap:2px;flex:1 1 240px;min-width:0}
+.pref .ot b{font-weight:500}
+.pref .ot small{color:var(--mute);font-size:.875rem}
+.keymap{margin:0;border-top:1px solid var(--line)}
+.keymap>div{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:var(--s4);min-height:52px;border-bottom:1px solid var(--line)}
+.keymap dt{display:flex;gap:var(--s1,4px)}.keymap dd{margin:0}
+kbd{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 var(--s2);background:var(--key);border:1px solid var(--keyln);border-radius:var(--r1);font:inherit;font-weight:500;font-size:.875rem;color:var(--ink)}
+@media (max-width:900px){
+  .setwrap{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+  .setnav{position:static;flex-direction:row;flex-wrap:wrap;gap:var(--s2);border-top:0}
+  .setnav button{min-height:40px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r1);background:var(--key)}
+  .setsplit{grid-template-columns:minmax(0,1fr)}
+}
 .set h2{margin:0 0 var(--s4)}
-.set.wide{grid-column:1/-1}
 .set .row{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center}
 .steps{margin:var(--s2) 0 0;padding-left:22px}
 .steps li{margin-bottom:var(--s3)}
@@ -396,6 +487,15 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
 .rm-big{min-height:72px;font-size:1.375rem;width:100%}
 .rm-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}.rm-row .btn{min-height:56px}
 .rm-adj{display:grid;grid-template-columns:76px 1fr 76px;gap:var(--s2);align-items:center;text-align:center}
+.rm-media{display:grid;gap:var(--s2);border-top:1px solid var(--ink);padding-top:var(--s3);margin-top:var(--s2)}
+.rm-media[hidden],.rm-mrow[hidden],.rm-adj[hidden]{display:none}
+.rm-mt b{display:block;font-weight:500;font-size:1.125rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rm-mrow{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:var(--s2)}
+.rm-mrow .btn,.rm-media .rm-adj .btn{min-height:56px}
+.rm-favs{display:grid;gap:var(--s2)}
+.rm-favs .btn{display:grid;justify-content:stretch;justify-items:start;gap:2px;min-height:56px;padding-block:var(--s2);text-align:left}
+.rm-favs .btn b{font-weight:500}.rm-favs .btn small{color:var(--mute);font-size:.8125rem}
+.rm-favs .btn.on{background:var(--face2)}
 .rm-adj span{display:block;font-size:.8125rem;color:var(--mute)}.rm-adj b{font-size:2.25rem;font-weight:500;line-height:1}
 .rm .seg{display:grid;grid-template-columns:1fr 1fr}.rm .seg button{min-height:52px}
 
@@ -645,9 +745,16 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
         <div><dt data-pl="energia">energy</dt><dd id="sKj">0 kJ</dd></div>
       </dl>
     </div>
+    <section class="media" id="media" aria-label="Media">
+      <div class="mbar" id="mBar"></div>
+      <div class="mstage" id="mStage" hidden><video id="mVid" controls playsinline preload="metadata"></video></div>
+      <div class="maud" id="mAud" hidden><b id="mAudT"></b><audio id="mAudio" controls preload="metadata"></audio></div>
+      <div class="mbody" id="mBody"></div>
+      <p class="mcredit" id="mCredit"></p>
+    </section>
     <div class="fascia controls closed" id="controls">
       <span class="keys" id="ctlBtns"></span>
-      <div class="grp opt"><span class="lg" data-pl="widok">view</span><div class="seg" id="viewSeg" title="Switch view (V)" data-pl-title="Zmień widok (V)"><button data-v="data" data-pl="panel">dashboard</button><button data-v="scenic" data-pl="krajobraz">scenic</button></div></div>
+      <div class="grp opt"><span class="lg" data-pl="widok">view</span><div class="seg" id="viewSeg" title="Switch view (V)" data-pl-title="Zmień widok (V)"><button data-v="data" data-pl="panel">dashboard</button><button data-v="scenic" data-pl="krajobraz">scenic</button><button data-v="split">media</button></div></div>
       <div class="grp opt"><span class="lg" data-pl="tryb trenażera">trainer mode</span><div class="seg" id="modeSeg"><button data-m="sim" data-pl="sim · nachylenie">sim · gradient</button><button data-m="erg" data-pl="ERG · waty">ERG · watts</button></div></div>
       <div class="grp opt"><span class="lg" id="slLabel" data-pl="trudność trenażera">trainer difficulty</span><div class="step"><button id="stDn" aria-label="Less" data-pl-aria-label="Mniej">−</button><b id="slVal"></b><button id="stUp" aria-label="More" data-pl-aria-label="Więcej">+</button></div></div>
       <span class="spacer"></span>
@@ -660,7 +767,7 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
 
 <section class="view" id="v-rides">
   <div class="ridehead"><h1 data-pl="Twoje jazdy">Your rides</h1><button class="btn sm ghost" id="selOn" hidden data-pl="zaznacz jazdy">select rides</button></div>
-  <p class="muted measure" data-pl="Jazdy zapisują się same. Wstrzymana jazda czeka tutaj, aż ją wznowisz. Twoja najszybsza ukończona jazda na trasie staje się duchem, z którym ścigasz się następnym razem.">Rides save by themselves. A paused ride waits here until you resume it. Your fastest finished ride on a route becomes the ghost you race next time.</p>
+  <p class="muted measure" data-pl="Jazdy zapisują się same. Wstrzymana jazda czeka tutaj, aż ją wznowisz. Twoja najszybsza ukończona jazda na trasie staje się duchem, z którym ścigasz się następnym razem. Ducha można wyłączyć w Ustawieniach.">Rides save by themselves. A paused ride waits here until you resume it. Your fastest finished ride on a route becomes the ghost you race next time. You can switch the ghost off in Settings.</p>
   <p class="notice" id="ridesSafe" hidden><span></span><button class="btn sm" id="safeBtn" hidden data-pl="zrób drugą kopię">keep a second copy</button></p>
   <div id="ridesBody"></div>
   <div class="fascia selbar" id="selBar" hidden>
@@ -676,33 +783,54 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
 
 <section class="view" id="v-settings">
   <h1 data-pl="Ustawienia">Settings</h1>
-  <div class="settings">
-    <section class="set">
-      <h2 data-pl="Ty i rower">You and your bike</h2>
-      <div class="form">
-        <label>FTP (W)<input type="text" inputmode="decimal" autocomplete="off" id="s-ftp"></label>
-        <label data-pl-t="twoja waga (kg)">your weight (kg)<input type="text" inputmode="decimal" autocomplete="off" id="s-weight"></label>
-        <label data-pl-t="waga roweru (kg)">bike weight (kg)<input type="text" inputmode="decimal" autocomplete="off" id="s-bike"></label>
-        <label>CdA (m²)<input type="text" inputmode="decimal" autocomplete="off" id="s-cda" aria-describedby="cdaHint"></label>
-        <label data-pl-t="opór toczenia (Crr)">rolling resistance (Crr)<input type="text" inputmode="decimal" autocomplete="off" id="s-crr"></label>
-      </div>
-      <p class="muted small hint" id="cdaHint" data-pl="CdA orientacyjnie: 0.25 pozycja czasowa, 0.32 dolny chwyt, 0.40 dłonie na klamkach.">CdA guide: 0.25 time-trial position, 0.32 hands on the drops, 0.40 hands on the hoods.</p>
-      <p class="muted small hint" id="ftpNote" hidden></p>
-    </section>
-    <section class="set">
-      <h2 data-pl="Aplikacja">App</h2>
-      <div class="form one">
-        <label data-pl-t="język">language<select id="s-lang"><option value="auto" data-pl="Jak w przeglądarce">Match my browser</option><option value="en">English</option><option value="pl">Polski</option></select></label>
-        <label data-pl-t="motyw">theme<select id="s-theme"><option value="auto" data-pl="Jak w systemie">Match my system</option><option value="light" data-pl="Jasny">Light</option><option value="dark" data-pl="Ciemny">Dark</option></select></label>
-        <label class="check sw" data-pl-t="Pauzuj samoczynnie, gdy przestaję pedałować"><input type="checkbox" id="s-autoPause" role="switch"><span class="track"></span>Pause by itself when I stop pedalling</label>
-      </div>
-    </section>
-    <section class="set">
-      <h2 data-pl="Pilot w telefonie">Phone remote</h2>
-      <div id="phoneBox"></div>
-    </section>
-    <section class="set">
-      <h2 data-pl="Twoje dane">Your data</h2>
+  <p class="muted setlead" data-pl="Zmiany zapisują się same, od razu.">Changes save by themselves, straight away.</p>
+  <div class="setwrap">
+    <div class="setnav" id="setNav" role="navigation" aria-label="Settings sections" data-pl-aria-label="Sekcje ustawień">
+      <button data-go="set-you" aria-current="true" data-pl="ty i rower">you and your bike</button>
+      <button data-go="set-prefs" data-pl="preferencje">preferences</button>
+      <button data-go="set-data" data-pl="twoje dane">your data</button>
+      <button data-go="set-strava">Strava</button>
+      <button data-go="set-phone" data-pl="pilot w telefonie">phone remote</button>
+      <button data-go="set-help" data-pl="jak to działa">how it works</button>
+    </div>
+    <div class="settings">
+      <section class="set" id="set-you">
+        <h2 tabindex="-1" data-pl="Ty i rower">You and your bike</h2>
+        <div class="setsplit">
+          <div>
+            <div class="form two">
+              <label>FTP (W)<input type="text" inputmode="decimal" autocomplete="off" id="s-ftp" aria-describedby="ftpHint"></label>
+              <label data-pl-t="twoja waga (kg)">your weight (kg)<input type="text" inputmode="decimal" autocomplete="off" id="s-weight"></label>
+            </div>
+            <p class="muted small hint" id="ftpHint" data-pl="FTP to moc, którą utrzymasz przez około godzinę. Z niego wyliczane są wszystkie cele.">FTP is the power you can hold for about an hour. Every target is worked out from it.</p>
+            <p class="muted small hint" id="ftpNote" hidden></p>
+            <h3 data-pl="Rower i opory">Bike and drag</h3>
+            <div class="form three">
+              <label data-pl-t="waga roweru (kg)">bike weight (kg)<input type="text" inputmode="decimal" autocomplete="off" id="s-bike"></label>
+              <label>CdA (m²)<input type="text" inputmode="decimal" autocomplete="off" id="s-cda" aria-describedby="cdaHint"></label>
+              <label data-pl-t="opór toczenia (Crr)">rolling resistance (Crr)<input type="text" inputmode="decimal" autocomplete="off" id="s-crr"></label>
+            </div>
+            <p class="muted small hint" id="cdaHint" data-pl="CdA orientacyjnie: 0.25 pozycja czasowa, 0.32 dolny chwyt, 0.40 dłonie na klamkach.">CdA guide: 0.25 time-trial position, 0.32 hands on the drops, 0.40 hands on the hoods.</p>
+            <p class="muted small hint" data-pl="Od tych trzech liczb zależy twoja prędkość przy danej mocy. Jeśli nie masz pewności, zostaw je.">These three set your speed for a given power. Leave them if you are not sure.</p>
+          </div>
+          <div>
+            <h3 data-pl="Twoje cele mocy">Your power targets</h3>
+            <p class="muted small" data-pl="Moc, w którą warto celować, zależnie od długości wysiłku. Jest wyliczona z twojego FTP. Z tej tabeli biorą się cele na podjazdach każdej trasy. Na długich jazdach cele są niższe.">The power to aim for, by length of effort, worked out from your FTP. Climb targets on every route come from this table. Long rides get lower targets.</p>
+            <div class="scroll"><table id="paceTable"></table></div>
+          </div>
+        </div>
+      </section>
+      <section class="set" id="set-prefs">
+        <h2 tabindex="-1" data-pl="Preferencje">Preferences</h2>
+        <div class="prefs">
+          <label class="pref sw"><span class="ot"><b data-pl="Automatyczna pauza">Auto-pause</b><small data-pl="Jazda wstrzymuje się, gdy przestaję pedałować.">The ride pauses when I stop pedalling.</small></span><input type="checkbox" id="s-autoPause" role="switch"><span class="track"></span></label>
+          <label class="pref sw"><span class="ot"><b data-pl="Cień">Shadow rider</b><small data-pl="Duch mojej najszybszej jazdy na trasie jedzie razem ze mną.">The ghost of my fastest ride on the route rides along with me.</small></span><input type="checkbox" id="s-ghost" role="switch"><span class="track"></span></label>
+          <div class="pref"><span class="ot"><b id="langL" data-pl="Język">Language</b><small data-pl="Po zmianie strona wczyta się ponownie.">The page reloads when you change it.</small></span><div class="seg" id="s-lang" role="group" aria-labelledby="langL"><button data-v="auto" data-pl="jak w przeglądarce">as my browser</button><button data-v="en">English</button><button data-v="pl">Polski</button></div></div>
+          <div class="pref"><span class="ot"><b id="themeL" data-pl="Motyw">Theme</b><small data-pl="Jasna albo antracytowa obudowa.">A light or an anthracite body.</small></span><div class="seg" id="s-theme" role="group" aria-labelledby="themeL"><button data-v="auto" data-pl="jak w systemie">as my system</button><button data-v="light" data-pl="jasny">light</button><button data-v="dark" data-pl="ciemny">dark</button></div></div>
+        </div>
+      </section>
+      <section class="set" id="set-data">
+        <h2 tabindex="-1" data-pl="Twoje dane">Your data</h2>
       <p class="muted" data-pl-t="Trasy, jazdy i ustawienia są zapisane w tej przeglądarce. ">Routes, rides and settings are stored in this browser. <span id="persistNote"></span></p>
       <ul class="copies" id="copies"></ul>
       <h3 data-pl="Folder danych">Data folder</h3>
@@ -715,25 +843,32 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
       <h3 data-pl="Kopia zapasowa">Backup file</h3>
       <p class="muted" data-pl="Jeden plik ze wszystkim. Zachowaj go albo przenieś do innej przeglądarki.">One file with everything. Keep it safe, or move it to another browser.</p>
       <div class="row"><button class="btn" id="bExport" data-pl="pobierz kopię">download backup</button><label class="btn filebtn" data-pl-t="przywróć z kopii">restore from backup<input type="file" id="bImport" accept=".json,application/json" aria-label="Restore from backup file" data-pl-aria-label="Przywróć z pliku kopii"></label></div>
-    </section>
-    <section class="set wide">
-      <h2>Strava</h2>
-      <div id="stravaBox"></div>
-    </section>
-    <section class="set">
-      <h2 data-pl="Twoje cele mocy">Your power targets</h2>
-      <p class="muted small" data-pl="Moc, w którą warto celować, zależnie od długości wysiłku. Jest wyliczona z twojego FTP. Z tej tabeli biorą się cele na podjazdach każdej trasy. Na długich jazdach cele są niższe.">The power to aim for, by length of effort, worked out from your FTP. Climb targets on every route come from this table. Long rides get lower targets.</p>
-      <div class="scroll"><table id="paceTable"></table></div>
-    </section>
-    <section class="set">
-      <h2 data-pl="Jak cyqo steruje trenażerem">How cyqo controls the trainer</h2>
-      <div class="prose">
-        <p data-pl="<b>Tryb Sim</b> co sekundę wysyła do trenażera nachylenie drogi, więc czuć ją jak prawdziwą. To ty decydujesz, jak mocno jechać, a cel na ekranie pokazuje, ile trzymać. <b>Trudność trenażera</b> zmienia, jak stromo czuć podjazd (100% = prawdziwe nachylenie). Prędkość i dystans zawsze liczą się z prawdziwego nachylenia.">In <b>Sim mode</b> the trainer gets the gradient of the road every second, so it feels like the real road. You choose how hard to ride, and the target on screen shows what to hold. <b>Trainer difficulty</b> changes how steep the trainer feels (100% = the real gradient). Speed and distance always use the real gradient.</p>
-        <p data-pl="W <b>trybie ERG</b> trenażer sam trzyma moc z planu, na każdym przełożeniu. <b>Intensywność</b> podnosi albo obniża cały plan.">In <b>ERG mode</b> the trainer holds the plan's target watts for you, in any gear. <b>Intensity</b> raises or lowers the whole plan.</p>
-        <p data-pl="cyqo łączy się z trenażerami Tacx przez standardowy Bluetooth (FTMS). Starsze modele używają Tacx FE-C przez Bluetooth. Najpierw zamknij Zwift, Tacx Training i aplikacje Garmin: trenażer słucha tylko jednej aplikacji naraz.">cyqo talks to Tacx trainers over standard Bluetooth (FTMS). Older trainers use Tacx FE-C over Bluetooth. Close Zwift, Tacx Training and Garmin apps first: a trainer listens to one app at a time.</p>
-        <p data-pl="<b>Klawisze podczas jazdy:</b> spacja to start i pauza. Strzałki w górę i w dół zmieniają trudność albo intensywność. V przełącza panel i krajobraz. F włącza pełny ekran.">The <b>keys while riding:</b> Space starts and pauses. The up and down arrows change difficulty or intensity. V switches between dashboard and scenic. F goes full screen.</p>
-      </div>
-    </section>
+      </section>
+      <section class="set" id="set-strava">
+        <h2 tabindex="-1">Strava</h2>
+        <div id="stravaBox"></div>
+      </section>
+      <section class="set" id="set-phone">
+        <h2 tabindex="-1" data-pl="Pilot w telefonie">Phone remote</h2>
+        <div id="phoneBox"></div>
+      </section>
+      <section class="set" id="set-help">
+        <h2 tabindex="-1" data-pl="Jak to działa">How it works</h2>
+        <h3 data-pl="Jak cyqo steruje trenażerem">How cyqo controls the trainer</h3>
+        <div class="prose">
+          <p data-pl="<b>Tryb Sim</b> co sekundę wysyła do trenażera nachylenie drogi, więc czuć ją jak prawdziwą. To ty decydujesz, jak mocno jechać, a cel na ekranie pokazuje, ile trzymać. <b>Trudność trenażera</b> zmienia, jak stromo czuć podjazd (100% = prawdziwe nachylenie). Prędkość i dystans zawsze liczą się z prawdziwego nachylenia.">In <b>Sim mode</b> the trainer gets the gradient of the road every second, so it feels like the real road. You choose how hard to ride, and the target on screen shows what to hold. <b>Trainer difficulty</b> changes how steep the trainer feels (100% = the real gradient). Speed and distance always use the real gradient.</p>
+          <p data-pl="W <b>trybie ERG</b> trenażer sam trzyma moc z planu, na każdym przełożeniu. <b>Intensywność</b> podnosi albo obniża cały plan.">In <b>ERG mode</b> the trainer holds the plan's target watts for you, in any gear. <b>Intensity</b> raises or lowers the whole plan.</p>
+          <p data-pl="cyqo łączy się z trenażerami Tacx przez standardowy Bluetooth (FTMS). Starsze modele używają Tacx FE-C przez Bluetooth. Najpierw zamknij Zwift, Tacx Training i aplikacje Garmin: trenażer słucha tylko jednej aplikacji naraz.">cyqo talks to Tacx trainers over standard Bluetooth (FTMS). Older trainers use Tacx FE-C over Bluetooth. Close Zwift, Tacx Training and Garmin apps first: a trainer listens to one app at a time.</p>
+        </div>
+        <h3 data-pl="Klawisze podczas jazdy">Keys while riding</h3>
+        <dl class="keymap">
+          <div><dt><kbd data-pl="Spacja">Space</kbd></dt><dd data-pl="start i pauza">start and pause</dd></div>
+          <div><dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd data-pl="trudność albo intensywność w górę i w dół">difficulty or intensity up and down</dd></div>
+          <div><dt><kbd>V</kbd></dt><dd data-pl="zmiana widoku: panel, krajobraz, media">switch the view: dashboard, scenic, media</dd></div>
+          <div><dt><kbd>F</kbd></dt><dd data-pl="pełny ekran">full screen</dd></div>
+        </dl>
+      </section>
+    </div>
   </div>
 </section>
 </main>
@@ -3080,11 +3215,11 @@ const store = {
 };
 let oldS = null; try { oldS = JSON.parse(localStorage.getItem('rt.settings') || 'null'); } catch (e) {}
 const freshUser = !oldS && store.get('settings', null) === null;
-const S = Object.assign({ ftp: 250, weight: 75, bike: 9, cda: 0.32, crr: 0.004, difficulty: 100, intensity: 100, mode: 'sim', theme: 'auto', autoPause: true, lang: 'auto', setup: !freshUser, ftpEst: false, stravaId: '', stravaSecret: '', view: 'data', remoteBase: '', remoteCode: '' }, oldS || {}, store.get('settings', {}));
+const S = Object.assign({ ftp: 250, weight: 75, bike: 9, cda: 0.32, crr: 0.004, difficulty: 100, intensity: 100, mode: 'sim', theme: 'auto', autoPause: true, ghost: true, lang: 'auto', setup: !freshUser, ftpEst: false, favs: [], stravaId: '', stravaSecret: '', view: 'data', remoteBase: '', remoteCode: '' }, oldS || {}, store.get('settings', {}));
 // set by the data folder once it exists; storage writes report here so the folder can follow
 const hook = { touch() {}, drop() {} };
 // rider settings that travel with the data folder; a change is only timestamped when one of these really changes, so a fresh browser's defaults never outrank a folder's settings
-const SYNC_KEYS = ['ftp', 'weight', 'bike', 'cda', 'crr', 'difficulty', 'intensity', 'mode', 'theme', 'lang', 'autoPause', 'view', 'setup', 'ftpEst'], settingsSig = () => JSON.stringify(SYNC_KEYS.map(k => S[k]));
+const SYNC_KEYS = ['ftp', 'weight', 'bike', 'cda', 'crr', 'difficulty', 'intensity', 'mode', 'theme', 'lang', 'autoPause', 'view', 'setup', 'ftpEst', 'favs', 'ghost'], settingsSig = () => JSON.stringify(SYNC_KEYS.map(k => S[k]));
 if (store.get('settingsSig', null) === null) store.set('settingsSig', settingsSig());
 const saveS = () => { store.set('settings', S); const sig = settingsSig(); if (sig !== store.get('settingsSig', null)) { store.set('settingsSig', sig); store.set('settingsAt', new Date().toISOString()); hook.touch('settings'); } };
 const fmtT = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
@@ -3106,7 +3241,7 @@ let cssCache = null;
 function applyTheme() {
   const t = S.theme === 'auto' ? (mq.matches ? 'dark' : 'light') : S.theme;
   document.documentElement.dataset.theme = t; cssCache = null;
-  const sel = $('#s-theme'); if (sel) sel.value = S.theme;
+  $$('#s-theme button').forEach(b => press(b, b.dataset.v === S.theme));
   requestAnimationFrame(() => { $('#themeColor').content = getComputedStyle(document.documentElement).getPropertyValue('--face').trim(); drawAll(); drawDetail(); drawTrace(); });
 }
 mq.addEventListener('change', () => S.theme === 'auto' && applyTheme());
@@ -3837,7 +3972,7 @@ function prepareRide(r, a, b) {
   R = freshRide(r, a, b);
   $('#rideEmpty').hidden = true; $('#dash').hidden = false;
   $('#profCap').textContent = `${lname(r.name)} · km ${km(a)}–${km(b)}`;
-  $('#sGhostL').textContent = R.pb ? tl('vs your best', 'do rekordu') : tl('vs plan', 'do planu');
+  ghostLabel();
   setControls(); render(true);
 }
 const pos = () => at(R.route, R.a + R.dist);
@@ -3994,9 +4129,11 @@ function perSecond(P) {
   }
   sendControl(false); drawAll(); if (remote.on) broadcastStatus();
 }
+// the shadow rider is the rider's own fastest finished ride on this route; switched off in Settings, the pacing plan is the only yardstick and nothing is drawn
+const ghostLabel = () => { $('#sGhostL').textContent = S.ghost && R && R.pb ? tl('vs your best', 'do rekordu') : tl('vs plan', 'do planu'); };
 function ghostInfo() {
   if (!R.route) return null; const r = R.route;
-  if (R.pb && R.pb.splits && R.pb.splits.length > 1) { const s = R.pb.splits, k = R.dist / 100, i = Math.min(s.length - 2, Math.floor(k));
+  if (S.ghost && R.pb && R.pb.splits && R.pb.splits.length > 1) { const s = R.pb.splits, k = R.dist / 100, i = Math.min(s.length - 2, Math.floor(k));
     const tAt = s[i] + (s[i + 1] - s[i]) * (k - i); let lo = 0, hi = s.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (s[m] <= R.t) lo = m; else hi = m; }
     const gd = Math.min(R.len, (lo + (s[hi] > s[lo] ? clamp((R.t - s[lo]) / (s[hi] - s[lo]), 0, 1) : 0)) * 100);
     return { delta: R.t - tAt, gx: R.a + clamp(gd, 0, R.len), lab: 'best' }; }
@@ -4049,7 +4186,7 @@ function render(force) {
 function drawAll() {
   if (!R.route || !$('#v-ride').classList.contains('on')) return;
   const r = R.route, x = R.a + R.dist, gi = R.t > 0 ? ghostInfo() : null;
-  drawProfile($('#cProfile'), r, R.a, R.b, { pos: x, done: x, climbs: true, ghost: gi && gi.gx, ghostLab: gi && (gi.lab === 'best' ? tl('best', 'rekord') : 'plan'), posLab: tl('you', 'ty') });
+  drawProfile($('#cProfile'), r, R.a, R.b, { pos: x, done: x, climbs: true, ghost: S.ghost && gi ? gi.gx : null, ghostLab: gi && (gi.lab === 'best' ? `${tl('best', 'rekord')} ${fmtT(R.pb.time)}` : 'plan'), posLab: tl('you', 'ty') });
   const ax0 = Math.min(x, Math.max(R.a, R.b - 2000)); drawProfile($('#cAhead'), r, ax0, Math.min(R.b, ax0 + 2000), { pos: x, labels: 200 });
   drawPower($('#cPower')); drawMap($('#cMap'), r, [R.a, R.b], x);
 }
@@ -4295,10 +4432,10 @@ function adjust(dir, fine) {
 $('#stDn').onclick = () => adjust(-1); $('#stUp').onclick = () => adjust(1);
 $$('#modeSeg button').forEach(b => b.onclick = () => { S.mode = b.dataset.m; saveS(); syncMode(); if (R.route) R.ergCmd = null; sendControl(true); render(true); });
 document.addEventListener('keydown', e => {
-  if (!$('#v-ride').classList.contains('on') || (e.target.matches && e.target.matches('input:not([type=checkbox]):not([type=range]),select,textarea')) || $('#dlg').open || !R.route) return;
+  if (!$('#v-ride').classList.contains('on') || (e.target.matches && e.target.matches('input:not([type=checkbox]):not([type=range]),select,textarea')) || (e.target.closest && e.target.closest('#media')) || $('#dlg').open || !R.route) return;
   if (e.code === 'Space') { e.preventDefault(); if (R.finished) return; if (!R.running || R.paused) go(); else pause(false); }
   else if (e.key === 'f') $('#bFull').click();
-  else if (e.key === 'v') { S.view = S.view === 'scenic' ? 'data' : 'scenic'; saveS(); syncView(); }
+  else if (e.key === 'v') nextView();
   else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); adjust(e.key === 'ArrowUp' ? 1 : -1, true); }
 });
 function show(v) {
@@ -4329,112 +4466,140 @@ function renderPace() {
 }
 ['ftp', 'weight', 'bike', 'cda', 'crr'].forEach(k => { const el = $('#s-' + k); el.value = S[k];
   el.onchange = () => { const v = num(el.value); if (!isFinite(v) || v <= 0) { el.value = S[k]; return; } S[k] = v; if (k === 'ftp') S.ftpEst = false; saveS(); routes.forEach(plan); renderPace(); renderRoutes(); if (R.route) render(true); toast(tl('Saved. All targets are updated.', 'Zapisano. Wszystkie cele zaktualizowane.')); }; });
-$('#s-theme').onchange = e => { S.theme = e.target.value; saveS(); applyTheme(); };
-$('#s-lang').value = S.lang; $('#s-lang').onchange = e => { if (R.id && !R.finished) { e.target.value = S.lang; return toast(tl('Finish or save the current ride first', 'Najpierw zakończ albo zapisz bieżącą jazdę')); } S.lang = e.target.value; saveS(); location.reload(); };
+$('#s-theme').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.theme = b.dataset.v; saveS(); applyTheme(); };
+$$('#s-lang button').forEach(b => press(b, b.dataset.v === S.lang));
+$('#s-lang').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.v === S.lang) return; if (R.id && !R.finished) return toast(tl('Finish or save the current ride first', 'Najpierw zakończ albo zapisz bieżącą jazdę')); S.lang = b.dataset.v; saveS(); location.reload(); };
+// the index beside the settings: a press goes to the section, and the lamp follows the section being read
+{ const nav = $('#setNav'), secs = $$('#v-settings .set'), top = $('.top'), mark = () => { if (!$('#v-settings').classList.contains('on')) return; const y = top.offsetHeight + 48, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    let cur = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top <= y) cur = s; if (end) cur = secs[secs.length - 1]; $$('#setNav button').forEach(b => b.setAttribute('aria-current', b.dataset.go === cur.id)); };
+  let tick = 0; addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; mark(); }); }, { passive: true });
+  new ResizeObserver(() => { document.documentElement.style.setProperty('--topH', top.offsetHeight + 'px'); mark(); }).observe(top);
+  nav.onclick = e => { const b = e.target.closest('button'); if (!b) return; const s = $('#' + b.dataset.go); s.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' }); s.querySelector('h2').focus({ preventScroll: true }); };
+  mark(); }
 $('#s-autoPause').checked = S.autoPause; $('#s-autoPause').onchange = e => { S.autoPause = e.target.checked; saveS(); };
+$('#s-ghost').checked = S.ghost; $('#s-ghost').onchange = e => { S.ghost = e.target.checked; saveS(); ghostLabel(); if (R && R.route) render(true); };
 
 /* ================= scenic view ================= */
-const scene = { k: 0, crank: 0, last: 0, drawn: 0 };
+const scene = { crank: 0, last: 0, drawn: 0, on: 0, best: 0, cl: null, done: null, th: null, e0: null, roll: 0, rt: null, t0: 0 };
+const nextView = () => { S.view = { data: 'scenic', scenic: 'split', split: 'data' }[S.view] || 'data'; saveS(); syncView(); };
 const hsh = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 function syncView() {
   $$('#viewSeg button').forEach(b => press(b, b.dataset.v === S.view));
-  $('#dash').classList.toggle('scenic', S.view === 'scenic');
+  $('#dash').classList.toggle('scenic', S.view === 'scenic'); $('#dash').classList.toggle('split', S.view === 'split');
+  if (S.view === 'split') mRender();
   requestAnimationFrame(() => render(true));
 }
 $$('#viewSeg button').forEach(b => b.onclick = () => { S.view = b.dataset.v; saveS(); syncView(); });
 function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-function cyclist(c, x, y, ang, s, T, crank, alpha, ghost) {
-  c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); c.globalAlpha = alpha; c.lineCap = 'round'; c.lineJoin = 'round';
-  const ink = ghost ? T.mute : T.ink, jer = ghost ? T.mute : T.you;
-  const leg = (ph, a) => { const P = [-2 + 6.5 * Math.cos(ph), -11 + 6.5 * Math.sin(ph)], H = [-7, -29], dx = P[0] - H[0], dy = P[1] - H[1], d = Math.min(27.5, Math.hypot(dx, dy)), h = Math.sqrt(Math.max(0, 14 * 14 - (d / 2) ** 2));
-    const mx = H[0] + dx / 2, my = H[1] + dy / 2, nx = -dy / Math.hypot(dx, dy), ny = dx / Math.hypot(dx, dy), sg = nx > 0 ? 1 : -1, K = [mx + nx * h * sg, my + ny * h * sg];
-    c.globalAlpha = alpha * a; c.strokeStyle = ink; c.lineWidth = 3.6; c.beginPath(); c.moveTo(H[0], H[1]); c.lineTo(K[0], K[1]); c.lineTo(P[0], P[1]); c.stroke(); c.globalAlpha = alpha; };
-  leg(crank + Math.PI, 0.55);
-  c.strokeStyle = ink; c.lineWidth = 2.2;
-  for (const wx of [-17, 17]) { c.beginPath(); c.arc(wx, -11, 10.5, 0, 7); c.stroke(); }
-  c.lineWidth = 2.6; c.strokeStyle = jer; c.beginPath(); c.moveTo(-17, -11); c.lineTo(-2, -11); c.lineTo(-7, -27); c.lineTo(13, -28); c.lineTo(17, -11); c.moveTo(-2, -11); c.lineTo(13, -28); c.moveTo(-7, -27); c.lineTo(-17, -11); c.stroke();
-  c.strokeStyle = ink; c.lineWidth = 2; c.beginPath(); c.moveTo(-10, -29); c.lineTo(-4, -29); c.moveTo(13, -28); c.lineTo(16, -31); c.lineTo(19, -28); c.stroke();
-  c.strokeStyle = jer; c.lineWidth = 6; c.beginPath(); c.moveTo(-7, -30); c.lineTo(8, -41); c.stroke();
-  c.strokeStyle = ink; c.lineWidth = 3; c.beginPath(); c.moveTo(8, -40); c.lineTo(17, -30); c.stroke();
-  c.fillStyle = jer; c.beginPath(); c.arc(12, -46, 5.2, Math.PI * 0.95, Math.PI * 2.15); c.fill(); c.fillStyle = ink; c.beginPath(); c.arc(13, -44.5, 3.4, 0, 7); c.fill();
-  leg(crank, 1);
+// which way the road points at every route sample, unwrapped so a loop never jumps by a full turn
+function headings(r) {
+  if (r._hd) return r._hd; const n = r.n, hd = new Float32Array(n); let prev = 0, off = 0;
+  for (let i = 0; i < n; i++) { const a = Math.max(0, i - 2), b = Math.min(n - 1, i + 2), dy = r.lat[b] - r.lat[a], dx = (r.lon[b] - r.lon[a]) * Math.cos(r.lat[i] * Math.PI / 180);
+    let t = (dx || dy ? Math.atan2(dx, dy) : prev - off) + off; while (t - prev > Math.PI) { t -= 2 * Math.PI; off -= 2 * Math.PI; } while (t - prev < -Math.PI) { t += 2 * Math.PI; off += 2 * Math.PI; } hd[i] = prev = t; }
+  return r._hd = hd;
+}
+// a rider seen from behind; m is pixels per metre at the rider's distance
+function riderBack(c, X, Y, m, crank, lean, T, ghost) {
+  c.save(); c.translate(X, Y); c.globalAlpha = ghost ? 0.7 : 1; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(0, 0, 0.42 * m, 0.08 * m, 0, 0, 7); c.fill();
+  c.rotate(lean); const dark = ghost ? T.mute : '#0b0c0c', jer = ghost ? T.mute : T.you, lite = ghost ? T.mute : '#e9ebe9', lw = k => Math.max(1.5, k * m);
+  c.strokeStyle = lite; c.lineWidth = lw(0.05); c.beginPath(); c.moveTo(0, -0.02 * m); c.lineTo(0, -0.68 * m); c.stroke();
+  for (const sd of [-1, 1]) { const ph = crank + (sd > 0 ? 0 : Math.PI), fy = -(0.3 + 0.17 * Math.sin(ph)) * m, ky = -(0.64 + 0.1 * Math.sin(ph)) * m;
+    c.strokeStyle = lite; c.lineWidth = lw(0.09); c.beginPath(); c.moveTo(sd * 0.17 * m, ky); c.lineTo(sd * 0.13 * m, fy); c.stroke();
+    c.strokeStyle = dark; c.lineWidth = lw(0.13); c.beginPath(); c.moveTo(sd * 0.1 * m, -0.94 * m); c.lineTo(sd * 0.17 * m, ky); c.stroke();
+    c.lineWidth = lw(0.1); c.beginPath(); c.moveTo(sd * 0.13 * m, fy); c.lineTo(sd * 0.13 * m, fy + 0.05 * m); c.stroke(); }
+  c.fillStyle = jer; c.beginPath(); c.moveTo(-0.17 * m, -0.9 * m); c.lineTo(0.17 * m, -0.9 * m); c.lineTo(0.23 * m, -1.36 * m); c.lineTo(-0.23 * m, -1.36 * m); c.closePath(); c.fill();
+  c.strokeStyle = jer; c.lineWidth = lw(0.09); for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * 0.21 * m, -1.32 * m); c.lineTo(sd * 0.26 * m, -1.06 * m); c.stroke(); }
+  c.fillStyle = lite; c.beginPath(); c.ellipse(0, -1.5 * m, 0.11 * m, 0.13 * m, 0, 0, 7); c.fill();
   c.restore();
 }
+// the scenic view: a drone follows the rider, 6.5 m behind and 3 m up. The road is drawn in perspective from the route's own bends and gradients,
+// so speed shows in the centre dashes, the marker posts and the trees going past.
 function drawScene(now) {
   const cv = $('#cScene'); if (!cv || !R.route) return; const [c, w, h] = fit(cv); if (w < 60 || h < 60) return;
-  const dark = true, T = css(), r = R.route, riding = R.running && !R.paused && !R.finished;
+  const T = css(), r = R.route, hd = headings(r), riding = R.running && !R.paused && !R.finished, still = calm.matches;
   const dt = scene.last ? Math.min(0.1, (now - scene.last) / 1000) : 0; scene.last = now;
-  const rel = clamp(R.dist + (riding ? R.v * Math.min(0.3, (now - (R.tickAt || now)) / 1000) : 0), 0, R.len), ax = R.a + rel;
-  const xr = Math.round(w * 0.24), D = 3500, L = 1100, span = w - xr + 30, norm = 1 - Math.exp(-D / L), s0 = span / (L * norm);
-  const X = d => d < 0 ? xr + d * s0 : xr + span * (1 - Math.exp(-d / L)) / norm, SC = d => d < 0 ? 1 : Math.exp(-d / L);
-  const E = d => { const x = ax + d; return x <= 0 ? r.ele[0] : x >= r.total ? r.ele[r.n - 1] : at(r, x).ele; };
-  const pts = [], N = Math.ceil(w / 4);
-  for (let i = 0; i <= N; i++) { const px = i / N * (w + 20), d = px < xr ? (px - xr) / s0 : -L * Math.log(Math.max(1e-6, 1 - (px - xr) * norm / span)); pts.push({ d, x: px, e: E(d) }); }
-  const er = E(0); let up = 1, down = 1; for (const p of pts) { up = Math.max(up, p.e - er); down = Math.max(down, er - p.e); }
-  const yr = h * 0.66, kT = Math.min(4 * s0, (yr - h * 0.2) / up, (h * 0.94 - yr) / down);
-  scene.k = scene.k ? scene.k + (kT - scene.k) * Math.min(1, dt * 2) : kT;
-  const k = scene.k, Y = e => yr - (e - er) * k;
-  // sky
-  const sky = c.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, T.panel); sky.addColorStop(1, '#15181a'); c.fillStyle = sky; c.fillRect(0, 0, w, h);
-  // parallax mountains
-  const ridge = (base, amp, f, off, col, snow) => { c.beginPath(); c.moveTo(0, h);
-    for (let px = 0; px <= w + 8; px += 8) { const u = px + off; c.lineTo(px, base - amp * (0.55 + 0.3 * Math.sin(u * f) + 0.15 * Math.sin(u * f * 2.7 + 1.3) + 0.1 * Math.sin(u * f * 6.1 + 2))); }
-    c.lineTo(w, h); c.closePath(); c.fillStyle = col; c.fill(); };
-  ridge(h * 0.5, h * 0.3, 0.006, ax * 0.012, '#1c1f21');
-  ridge(h * 0.6, h * 0.22, 0.011, ax * 0.04, '#23272a');
-  // trees behind road
-  const tStep = 40, i0 = Math.floor((ax - xr / s0) / tStep), i1 = Math.ceil((ax + D) / tStep);
-  for (let i = i0; i <= i1; i++) { if (hsh(i + 7) < 0.5) continue; const d = i * tStep + hsh(i) * 25 - ax, sc = SC(d); if (sc < 0.06) continue;
-    const x = X(d), y = Y(E(d)) - 3 * sc, th = (26 + 26 * hsh(i + 3)) * sc;
-    c.fillStyle = '#2a2e30'; c.fillRect(x - 1.5 * sc, y - th * 0.3, 3 * sc, th * 0.3);
-    c.fillStyle = hsh(i + 1) < .5 ? '#2f3437' : '#373d40';
-    c.beginPath(); c.moveTo(x, y - th); c.lineTo(x + th * 0.32, y - th * 0.25); c.lineTo(x - th * 0.32, y - th * 0.25); c.closePath(); c.fill(); }
-  // ground
-  c.beginPath(); c.moveTo(pts[0].x, Y(pts[0].e)); for (const p of pts) c.lineTo(p.x, Y(p.e)); c.lineTo(w + 20, h); c.lineTo(0, h); c.closePath();
-  const gg = c.createLinearGradient(0, yr - 60, 0, h); gg.addColorStop(0, '#1b1e1f'); gg.addColorStop(1, '#111314'); c.fillStyle = gg; c.fill();
-  // road with gradient stripe
-  c.lineCap = 'butt';
-  for (const pass of [0, 1]) for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], sc = SC((a.d + b.d) / 2), lw = Math.max(1.5, 11 * sc), past = ax + b.d > R.b + 1 || ax + a.d < R.a - 1;
-    c.globalAlpha = past ? 0.45 : 1; c.beginPath();
-    if (pass === 0) { const g = (b.e - a.e) / Math.max(0.1, b.d - a.d) * 100; c.strokeStyle = gcol(g); c.lineWidth = Math.max(1.5, 4 * sc + 1); c.moveTo(a.x - .5, Y(a.e) + lw * 0.5 + 1); c.lineTo(b.x + .5, Y(b.e) + lw * 0.5 + 1); }
-    else { c.strokeStyle = '#484d50'; c.lineWidth = lw; c.moveTo(a.x - .5, Y(a.e)); c.lineTo(b.x + .5, Y(b.e)); }
-    c.stroke(); }
-  c.globalAlpha = 1; c.lineCap = 'round';
-  // foreground grass streaming past (speed feel)
-  c.strokeStyle = 'rgba(241,243,241,.11)'; c.lineWidth = 2;
-  for (let j = Math.floor(ax / 6) - 2, n = 0; n < 400; j++, n++) { const fx = (j * 6 + hsh(j) * 5 - ax) * s0 * 1.6 + xr; if (fx > w + 10) break; if (fx < -10 || hsh(j + 2) < 0.55) continue;
-    const fy = yr + 30 + hsh(j + 5) * (h - yr - 36), gh = 6 + 10 * hsh(j + 8); c.beginPath(); c.moveTo(fx, fy); c.lineTo(fx - 2, fy - gh); c.moveTo(fx + 3, fy); c.lineTo(fx + 5, fy - gh * .8); c.stroke(); }
-  c.setLineDash([10, 12]); c.lineDashOffset = ax * s0; c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1.4; c.beginPath();
-  let started = false; for (const p of pts) { if (p.d > 400) break; started ? c.lineTo(p.x, Y(p.e)) : c.moveTo(p.x, Y(p.e)); started = true; } c.stroke(); c.setLineDash([]);
-  // roadside signs
-  const post = (d, label, col, big) => { const sc = SC(d); if (sc < 0.12 || d < -xr / s0) return; const x = X(d), y = Y(E(d)), hh = (big ? 46 : 30) * sc;
-    c.fillStyle = '#d5d8d5'; c.fillRect(x - 1.5 * sc, y - hh, 3 * sc, hh);
-    if (!label) return; c.font = `500 ${Math.max(9, Math.round((big ? 14 : 12) * sc + 3))}px ${FONT}`; const tw = c.measureText(label).width + 12 * Math.max(sc, .5), th = Math.max(14, (big ? 24 : 19) * sc);
-    c.fillStyle = col || '#fff'; rrect(c, x - tw / 2, y - hh - th, tw, th, 2); c.fill(); c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 1; c.stroke();
-    c.fillStyle = col && col !== '#fff' ? '#111' : '#111'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, x, y - hh - th / 2 + 1); c.textBaseline = 'alphabetic'; };
-  const inWin = x => x >= ax - xr / s0 && x <= ax + D;
-  for (let kmN = Math.ceil((ax - xr / s0) / 1000); kmN * 1000 <= ax + D; kmN++) { const x = kmN * 1000; if (x <= 0 || x >= r.total || x > R.b) continue;
-    const inClimb = r.climbs.some(cl => x > r.dist[cl.a] + 150 && x < r.dist[cl.b] - 150); if (!inClimb) post(x - ax, `km ${kmN}`, '#fff'); }
+  if (scene.rt !== r.id || R.t < scene.t0 - 1) { scene.on = scene.best = 0; scene.cl = scene.done = null; scene.th = scene.e0 = scene.x = null; scene.roll = scene.lean = scene.v = 0; } scene.rt = r.id; scene.t0 = R.t;
+  const want = clamp(R.dist + (riding ? R.v * clamp((now - (R.tickAt || now)) / 1000, 0, 0.5) : 0), 0, R.len);
+  scene.v = riding ? scene.v + (R.v - scene.v) * Math.min(1, dt * 4) : 0;
+  if (scene.x == null || !riding || Math.abs(want - scene.x) > 25) scene.x = want; else scene.x = clamp(Math.max(scene.x, scene.x + scene.v * dt + (want - scene.x - scene.v * dt) * Math.min(1, dt * 2.5)), 0, R.len);
+  const ax = R.a + scene.x, v = scene.v;
+  const nL = r.n - 1, lerp = (a, s) => { const q = clamp(s / 10, 0, nL - 0.0001), i = Math.floor(q); return a[i] + (a[i + 1] - a[i]) * (q - i); }, E = s => lerp(r.ele, s), H = s => lerp(hd, s), G = s => r.grade[clamp(Math.round(s / 10), 0, nL)];
+  const BACK = 6.5, UP = 3, VE = 1.8, W = 3.2, f = h * 0.82, hz = h * 0.3, ZN = 1.5, ZF = 1600, N = 84, RT = Math.pow(ZF / ZN, 1 / (N - 1)), LRT = Math.log(RT);
+  const thT = H(ax + 12), e0T = E(ax) * VE;
+  scene.th = scene.th == null || Math.abs(thT - scene.th) > 2 ? thT : scene.th + (thT - scene.th) * Math.min(1, dt * 2.2);
+  scene.e0 = scene.e0 == null || Math.abs(e0T - scene.e0) > 30 ? e0T : scene.e0 + (e0T - scene.e0) * Math.min(1, dt * 3);
+  const camS = ax - BACK, camY = scene.e0 + UP + (still ? 0 : Math.sin(now / 1700) * 0.1);
+  const zs = new Array(N), xs = new Array(N), ys = new Array(N); let xi = 0, zp = 0;
+  for (let k = 0; k < N; k++) { const z = ZN * Math.pow(RT, k); xi += Math.sin(clamp(H(camS + (z + zp) / 2) - scene.th, -1.3, 1.3)) * (z - zp); zp = z; zs[k] = z; xs[k] = xi; ys[k] = E(camS + z) * VE - camY; }
+  const at2 = z => { const q = z <= ZN ? 0 : Math.min(N - 1.001, Math.log(z / ZN) / LRT), i = Math.floor(q), t = q - i; return [xs[i] + (xs[i + 1] - xs[i]) * t, ys[i] + (ys[i + 1] - ys[i]) * t]; };
+  const camX = at2(BACK)[0] + (still ? 0 : Math.sin(now / 2300) * 0.3);
+  const P = (z, lx = 0, up = 0) => { const q = at2(z), sc = f / Math.max(0.4, z); return [w / 2 + (q[0] + lx - camX) * sc, hz - (q[1] + up) * sc, sc]; };
+  const kap = (H(ax + 14) - H(ax - 6)) / 20, sp8 = Math.min(1, v / 6), leanT = clamp(kap * 45, -0.3, 0.3) * sp8; scene.lean = (scene.lean || 0) + (leanT - (scene.lean || 0)) * Math.min(1, dt * 4); const lean = scene.lean;
+  scene.roll = (scene.roll || 0) + ((still ? 0 : clamp(kap * 9, -0.05, 0.05) * sp8) - (scene.roll || 0)) * Math.min(1, dt * 2);
+  // sky and far ridges; the ridges slide as the road turns
+  const sky = c.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, T.panel); sky.addColorStop(0.32, '#262b2f'); c.fillStyle = sky; c.fillRect(0, 0, w, h);
+  c.save(); c.translate(w / 2, hz); c.rotate(-scene.roll); c.scale(1.07, 1.07); c.translate(-w / 2, -hz);
+  const ridge = (base, amp, fq, off, col) => { c.beginPath(); c.moveTo(-w, h * 2);
+    for (let px = -w * 0.1; px <= w * 1.1 + 8; px += 8) { const u = px + off; c.lineTo(px, base - amp * (0.55 + 0.3 * Math.sin(u * fq) + 0.15 * Math.sin(u * fq * 2.7 + 1.3) + 0.1 * Math.sin(u * fq * 6.1 + 2))); }
+    c.lineTo(w * 2, h * 2); c.closePath(); c.fillStyle = col; c.fill(); };
+  const yFar = clamp(hz - ys[N - 1] * f / ZF, h * 0.12, h * 0.6);
+  ridge(yFar + h * 0.02, h * 0.2, 0.006, scene.th * 300, '#1e2225'); ridge(yFar + h * 0.04, h * 0.12, 0.011, scene.th * 520, '#191c1e');
+  // things standing by the road, nearest last
+  const sp = [], sign = (z, side, label, col, big) => sp.push({ z, fn: () => { const [X, Y, sc] = P(z, side * (W + 1.5)), ph = (big ? 2.7 : 2.1) * sc; if (sc < 1.2) return;
+    c.fillStyle = '#c9ccc9'; c.fillRect(X - Math.max(1, 0.05 * sc), Y - ph, Math.max(2, 0.1 * sc), ph);
+    const fs = Math.round(clamp((big ? 0.5 : 0.42) * sc, 0, big ? 30 : 24)); if (fs < 8) { c.fillStyle = col || '#fff'; c.fillRect(X - 0.5 * sc, Y - ph - 0.5 * sc, sc, 0.5 * sc); return; }
+    c.font = `500 ${fs}px ${FONT}`; const tw = c.measureText(label).width + fs, th = fs * 1.6; c.fillStyle = col || '#fff'; rrect(c, X - tw / 2, Y - ph - th, tw, th, 2); c.fill();
+    c.fillStyle = '#111'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, X, Y - ph - th / 2 + 1); c.textBaseline = 'alphabetic'; } });
+  const arch = (z, kind, label) => sp.push({ z, fn: () => { const [XL, YL, sc] = P(z, -(W + 0.5)), [XR, YR] = P(z, W + 0.5); if (sc < 0.8) return; const ph = 4.6 * sc, bh = 0.95 * sc, pw = Math.max(2, 0.14 * sc);
+    c.fillStyle = kind === 'finish' ? '#111' : '#c9ccc9'; c.fillRect(XL - pw / 2, YL - ph, pw, ph); c.fillRect(XR - pw / 2, YR - ph, pw, ph);
+    const bx = XL, by = Math.min(YL, YR) - ph, bw = XR - XL; c.fillStyle = '#fff'; c.fillRect(bx, by, bw, bh);
+    if (kind === 'finish') { const q = bh / 2, nq = Math.max(1, Math.round(bw / q)); for (let j = 0; j < nq; j++) for (let m2 = 0; m2 < 2; m2++) { if ((j + m2) % 2) continue; c.fillStyle = '#111'; c.fillRect(bx + j * bw / nq, by + m2 * q, bw / nq + 0.5, q); } }
+    else { c.fillStyle = '#e0242b'; const nd = 11; for (let j = 0; j < nd; j++) for (let m2 = 0; m2 < 2; m2++) { c.beginPath(); c.arc(bx + (j + 0.5 + m2 * 0.5) * bw / (nd + 0.5), by + (m2 ? 0.7 : 0.3) * bh, Math.max(1, 0.12 * sc), 0, 7); c.fill(); } }
+    const fs = Math.round(clamp(0.55 * sc, 0, 26)); if (fs >= 9) { c.font = `500 ${fs}px ${FONT}`; c.fillStyle = T.ink; c.textAlign = 'center'; c.fillText(label, (XL + XR) / 2, by - fs * 0.4); } } });
+  for (let j = Math.floor((camS + 3) / 13); j * 13 < camS + 800; j++) for (const sd of [-1, 1]) { if (hsh(j * 2 + sd + 5) < 0.42) continue; const z = j * 13 + hsh(j + sd * 7) * 9 - camS; if (z < 2.5) continue;
+    const lx = sd * (W + 2.5 + hsh(j * 3 + sd) * 34), tall = 5 + 6 * hsh(j + sd * 3), lite = hsh(j + sd) < 0.5;
+    sp.push({ z, fn: () => { const [X, Y, sc] = P(z, lx), th = tall * sc; if (th < 3) return; c.fillStyle = '#232729'; c.fillRect(X - 0.12 * sc, Y - th * 0.28, 0.24 * sc, th * 0.28);
+      c.fillStyle = lite ? '#343b3f' : '#2b3134'; c.beginPath(); c.moveTo(X, Y - th); c.lineTo(X + th * 0.3, Y - th * 0.22); c.lineTo(X - th * 0.3, Y - th * 0.22); c.closePath(); c.fill(); } }); }
+  for (let j = Math.ceil((camS + 2) / 20); j * 20 < camS + 320; j++) for (const sd of [-1, 1]) { const z = j * 20 - camS; sp.push({ z, fn: () => { const [X, Y, sc] = P(z, sd * (W + 0.7)), ph = 1 * sc, pw = Math.max(1.5, 0.11 * sc); if (ph < 2) return;
+    c.fillStyle = '#c9ccc9'; c.fillRect(X - pw / 2, Y - ph, pw, ph); c.fillStyle = sd > 0 ? '#e85f43' : '#fff'; c.fillRect(X - pw / 2, Y - ph * 0.86, pw, ph * 0.2); } }); }
+  const seen = x => x > camS + 2 && x < camS + 900;
+  for (let kmN = Math.ceil((camS + 2) / 1000); kmN * 1000 < camS + 900; kmN++) { const x = kmN * 1000; if (x <= 0 || x >= r.total || x > R.b) continue;
+    if (!r.climbs.some(cl => x > r.dist[cl.a] + 150 && x < r.dist[cl.b] - 150)) sign(x - camS, 1, `km ${kmN}`, '#fff'); }
   for (const cl of r.climbs) { const xa = r.dist[cl.a], xb = r.dist[cl.b]; if (xb < R.a || xa > R.b) continue;
-    if (inWin(xa)) post(xa - ax, `${tl('Climb', 'Podjazd')} ${cl.no} · ${km(cl.len)} km · ${cl.avg.toFixed(1)}%`, gcol(cl.avg), true);
-    for (let x = xa + 1000; x < xb - 200; x += 1000) if (inWin(x)) { const nx = Math.min(xb, x + 1000), g = (at(r, nx).ele - at(r, x).ele) / (nx - x) * 100; post(x - ax, `${tl('Top', 'Szczyt')} ${km(xb - x)} km · ${g.toFixed(1)}%`, gcol(g)); }
-    if (inWin(xb)) { const d = xb - ax, sc = SC(d); if (sc > 0.1) { const x = X(d), y = Y(E(d)), bw = 70 * sc, hh = 52 * sc;
-      c.fillStyle = '#d5d8d5'; c.fillRect(x - bw / 2, y - hh, 3 * sc, hh); c.fillRect(x + bw / 2 - 3 * sc, y - hh, 3 * sc, hh);
-      c.fillStyle = '#fff'; c.fillRect(x - bw / 2, y - hh, bw, 15 * sc); c.fillStyle = '#e0242b'; for (let j = 0; j < 9; j++) for (let q = 0; q < 2; q++) { c.beginPath(); c.arc(x - bw / 2 + (j + 0.5 + q * 0.5) * bw / 9.5, y - hh + (q ? 10.5 : 4.5) * sc, 1.8 * sc, 0, 7); c.fill(); }
-      if (sc > 0.3) { c.font = `500 ${Math.round(11 * sc + 3)}px ${FONT}`; c.fillStyle = '#111'; c.textAlign = 'center'; c.fillText(`${tl('top', 'szczyt')} ${cl.no}`, x, y - hh - 4); } } } }
-  if (inWin(R.b) && R.b < r.total + 1) { const d = R.b - ax, sc = SC(d); if (sc > 0.08) { const x = X(d), y = Y(E(d)), bw = 80 * sc, hh = 58 * sc, q = 7 * sc;
-    c.fillStyle = '#111'; c.fillRect(x - bw / 2, y - hh, 4 * sc, hh); c.fillRect(x + bw / 2 - 4 * sc, y - hh, 4 * sc, hh);
-    for (let j = 0; j * q < bw; j++) for (let m = 0; m < 2; m++) { c.fillStyle = (j + m) % 2 ? '#111' : '#fff'; c.fillRect(x - bw / 2 + j * q, y - hh + m * q, Math.min(q, bw - j * q), q); }
-    if (sc > 0.25) { c.font = `500 ${Math.round(12 * sc + 3)}px ${FONT}`; c.fillStyle = dark ? '#fff' : '#111'; c.textAlign = 'center'; c.fillText(tl('finish', 'meta'), x, y - hh - 5); } } }
-  // ghost + rider
+    if (seen(xa)) sign(xa - camS, 1, `${tl('Climb', 'Podjazd')} ${cl.no} · ${km(cl.len)} km · ${cl.avg.toFixed(1)}%`, gcol(cl.avg), true);
+    for (let x = xa + 1000; x < xb - 200; x += 1000) if (seen(x)) { const nx = Math.min(xb, x + 1000), g = (at(r, nx).ele - at(r, x).ele) / (nx - x) * 100; sign(x - camS, 1, `${tl('Top', 'Szczyt')} ${km(xb - x)} km · ${g.toFixed(1)}%`, gcol(g)); }
+    if (seen(xb)) arch(xb - camS, 'top', `${tl('top', 'szczyt')} ${cl.no}`); }
+  if (seen(R.b) && R.b < r.total + 1) arch(R.b - camS, 'finish', tl('finish', 'meta'));
   if (riding && live.cad > 0) scene.crank += live.cad / 60 * 2 * Math.PI * dt;
   const gi = R.t > 0 ? ghostInfo() : null;
-  if (gi && gi.gx != null) { const d = gi.gx - ax; if (Math.abs(d) > 4 && d > -xr / s0 && d < D) { const sc = SC(d), gx = X(d), gy = Y(E(d)), ga = Math.atan2(Y(E(d + 6)) - Y(E(d - 6)), X(d + 6) - X(d - 6));
-    cyclist(c, gx, gy - 2 * sc, ga, sc * Math.min(3, h / 280, w / 330), T, scene.crank + 1, 0.45, true);
-    if (sc > 0.3) { c.font = `500 12px ${FONT}`; c.fillStyle = T.ink; c.globalAlpha = .7; c.textAlign = 'center'; c.fillText(gi.lab === 'best' ? tl('your best', 'twój rekord') : 'plan', gx, gy - 62 * sc * Math.min(3, h / 280, w / 330)); c.globalAlpha = 1; } } }
-  const ang = Math.atan2(Y(E(6)) - Y(E(-6)), X(6) - X(-6));
-  cyclist(c, xr, yr - 2, ang, Math.min(3, h / 280, w / 330), T, scene.crank, 1, false);
-  // HUD
+  if (S.ghost && gi && gi.gx != null) { const z = gi.gx - camS, gap = gi.gx - ax; if (z > 2 && z < 700 && Math.abs(gap) > 1.5) {
+      sp.push({ z, fn: () => { const [X, Y, sc] = P(z, -0.9); if (sc >= 1.5) riderBack(c, X, Y, sc, scene.crank + 1, 0, T, true); else { c.fillStyle = T.mute; c.beginPath(); c.arc(X, Y - 1, 2, 0, 7); c.fill(); } } });
+      // a name tag of one size, drawn last so that no tree hides it: far up the road the shadow itself is only a few pixels tall
+      sp.push({ z: 0, fn: () => { const [X, Y, sc] = P(z, -0.9), uu = clamp(h / 420, 1, 2.4), fz = Math.round(13 * uu), txt = `${gi.lab === 'best' ? tl('your best', 'twój rekord') : 'plan'} · ${Math.round(gap)} m`;
+        c.font = `500 ${fz}px ${FONT}`; const bw = c.measureText(txt).width + 14 * uu, bh = fz * 1.75, top = Y - Math.max(4, 1.85 * sc), by = Math.max(4, top - 12 * uu - bh), bx = clamp(X - bw / 2, 4, w - bw - 4);
+        c.strokeStyle = T.ink; c.globalAlpha = .6; c.lineWidth = 1; c.beginPath(); c.moveTo(Math.round(X) + .5, by + bh); c.lineTo(Math.round(X) + .5, top); c.stroke(); c.globalAlpha = 1;
+        c.fillStyle = 'rgba(9,10,10,.72)'; rrect(c, bx, by, bw, bh, 2); c.fill(); c.fillStyle = T.ink; c.textAlign = 'center'; c.fillText(txt, bx + bw / 2, by + bh * 0.68); } }); } }
+  sp.push({ z: BACK, fn: () => { const [X, Y, sc] = P(BACK); riderBack(c, X, Y, sc, scene.crank, lean, T, false); } });
+  sp.sort((a, b) => b.z - a.z);
+  // the ground, far to near: verge bands, road, an edge line in the gradient's colour, centre dashes.
+  // Near the rider it is cut on fixed 8 m lines of the road itself, so the bands glide past instead of shimmering
+  const NEAR = 424, cuts = []; for (let k = N - 1; k > 0 && zs[k] > NEAR; k--) cuts.push(zs[k]);
+  for (let j = Math.floor((camS + NEAR) / 8); j * 8 - camS > ZN; j--) cuts.push(j * 8 - camS); cuts.push(ZN);
+  let si = 0; while (si < sp.length && sp[si].z > cuts[0]) si++;
+  for (let i = 0; i < cuts.length - 1; i++) { const zf = cuts[i], zn = cuts[i + 1], pa = P(zf), pb = P(zn), xa = pa[0], ya = pa[1], sa = pa[2], xb = pb[0], yb = pb[1], sb = pb[2], s = camS + (zf + zn) / 2, odd = zf <= NEAR && (Math.round((camS + zn) / 8) & 1);
+    if (yb > ya && ya < h * 1.3 && yb > -h * 0.3) {
+      c.fillStyle = odd ? '#1d2122' : '#16191a'; c.fillRect(-w, ya - 0.5, 3 * w, yb - ya + 1);
+      const quad = (l0, r0, l1, r1, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(xa + l0 * sa, ya - 0.5); c.lineTo(xa + r0 * sa, ya - 0.5); c.lineTo(xb + r1 * sb, yb + 0.5); c.lineTo(xb + l1 * sb, yb + 0.5); c.closePath(); c.fill(); };
+      quad(-W, W, -W, W, odd ? '#34393c' : '#303538');
+      c.globalAlpha = s > R.b + 1 || s < R.a - 1 ? 0.35 : 0.95; const ec = gcol(G(s)), ea = Math.max(0.22, 1.2 / sa), eb = Math.max(0.22, 1.2 / sb); quad(-W, -W + ea, -W, -W + eb, ec); quad(W - ea, W, W - eb, W, ec); c.globalAlpha = 1;
+      if (zf > 260) { c.fillStyle = `rgba(27,31,34,${Math.min(0.7, (zf - 260) / 1100)})`; c.fillRect(-w, ya - 0.5, 3 * w, yb - ya + 1); }
+      if (zn < 520) { c.fillStyle = 'rgba(241,243,241,.85)'; for (let j = Math.ceil((camS + zn) / 9); j * 9 < camS + zf; j++) { const z0 = j * 9 - camS; if (z0 < ZN) continue; const d0 = P(z0), d1 = P(z0 + 3.2), hw = 0.07;
+        c.beginPath(); c.moveTo(d0[0] - Math.max(0.6, hw * d0[2]), d0[1]); c.lineTo(d0[0] + Math.max(0.6, hw * d0[2]), d0[1]); c.lineTo(d1[0] + Math.max(0.5, hw * d1[2]), d1[1]); c.lineTo(d1[0] - Math.max(0.5, hw * d1[2]), d1[1]); c.closePath(); c.fill(); } } }
+    while (si < sp.length && sp[si].z > zn) { sp[si].fn(); si++; } }
+  while (si < sp.length) { sp[si].fn(); si++; }
+  c.restore();
+  // readouts on the picture
   const u = clamp(h / 420, 1, 2.4), pill = (x, y, txt, sub, col, right) => { const f1 = `500 ${Math.round(28 * u)}px ${FONT}`, f2 = `500 ${Math.round(13 * u)}px ${FONT}`; c.font = f1; const w1 = c.measureText(txt).width; c.font = f2; const w2 = c.measureText(sub).width;
     const bw = Math.max(w1, w2) + 24 * u, bx = right ? x - bw : x; c.fillStyle = 'rgba(9,10,10,.72)'; rrect(c, bx, y, bw, 58 * u, 2); c.fill();
     c.textAlign = 'left'; c.fillStyle = col || T.ink; c.font = f1; c.fillText(txt, bx + 12 * u, y + 29 * u); c.fillStyle = T.mute; c.font = f2; c.fillText(sub, bx + 12 * u, y + 48 * u); };
@@ -4443,14 +4608,192 @@ function drawScene(now) {
   const inC = r.climbs.find(cl => ax >= r.dist[cl.a] && ax <= r.dist[cl.b]), nx = r.climbs.find(cl => r.dist[cl.a] > ax && r.dist[cl.a] < R.b);
   const [t1, t2] = inC ? [`${km(r.dist[inC.b] - ax)} km`, tl(`to the top of climb ${inC.no}`, `do szczytu podjazdu ${inC.no}`)] : nx ? [`${km(r.dist[nx.a] - ax)} km`, `${tl('to climb', 'do podjazdu')} ${nx.no} · ${nx.avg.toFixed(1)}%`] : [`${km(Math.max(0, R.b - ax))} km`, tl('to the finish', 'do mety')];
   if (w > 380) pill(w - 12, 12, t1, t2, null, true);
-  if (R.running && R.paused && !R.finished) { c.fillStyle = dark ? 'rgba(0,0,0,.35)' : 'rgba(255,255,255,.35)'; c.fillRect(0, 0, w, h); c.font = `500 34px ${FONT}`; c.fillStyle = T.ink; c.textAlign = 'center'; c.fillText(R.auto ? tl('Pedal to go on', 'Pedałuj, żeby jechać dalej') : tl('Paused', 'Pauza'), w / 2, h * 0.42); }
+  // where the shadow is, also when it is behind the camera or too far up the road to see
+  if (S.ghost && gi && gi.lab === 'best' && w > 380) { const gap = gi.gx - ax, ad = Math.abs(gap);
+    pill(w - 12, h - 58 * u - 12, ad < 1000 ? `${Math.round(ad)} m` : `${km(ad)} km`, `${gap > 1.5 ? tl('your shadow is ahead', 'twój cień jest z przodu') : gap < -1.5 ? tl('your shadow is behind', 'twój cień jest z tyłu') : tl('level with your shadow', 'równo z twoim cieniem')} · ${fmtT(R.pb.time)}`, gap < -1.5 ? T.ok : null, true); }
+  // a little game: how long the power has stayed on target, and the result of each climb as it ends
+  { const pw3 = p3.length ? p3.reduce((a2, b2) => a2 + b2, 0) / p3.length : 0, tw = S.mode === 'erg' ? (R.ergCmd ?? R.planW) : R.planW, onT = riding && tw > 0 && Math.abs(pw3 - tw) / tw <= 0.08;
+    if (riding) scene.on = onT ? scene.on + dt : 0; if (scene.on > scene.best) scene.best = scene.on;
+    if (scene.on >= 5) pill(12, h - 58 * u - 12, fmtT(scene.on), `${tl('on target', 'w celu')}${scene.best > scene.on + 1 ? ` · ${tl('best', 'rekord')} ${fmtT(scene.best)}` : ''}`, T.ok);
+    if (inC && (!scene.cl || scene.cl.no !== inC.no)) scene.cl = { no: inC.no, t0: R.t, x0: ax };
+    if (!inC && scene.cl) { const c0 = r.climbs[scene.cl.no - 1]; if (c0 && ax > r.dist[c0.b] && scene.cl.x0 <= r.dist[c0.a] + 120) scene.done = { no: c0.no, t: R.t - scene.cl.t0, d: R.t - scene.cl.t0 - c0.sec, until: now + 8000 }; scene.cl = null; }
+    if (scene.done && now < scene.done.until) { const q = scene.done, ad = Math.abs(q.d); pill(12, 12 + 58 * u + 8, `${tl('Climb', 'Podjazd')} ${q.no} · ${fmtT(q.t)}`, ad < 1.5 ? tl('right on plan', 'równo z planem') : q.d < 0 ? tl(`${fmtT(ad)} faster than plan`, `${fmtT(ad)} szybciej niż plan`) : tl(`${fmtT(ad)} slower than plan`, `${fmtT(ad)} wolniej niż plan`), q.d < 1.5 ? T.ok : null); } }
+  if (R.running && R.paused && !R.finished) { c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(0, 0, w, h); c.font = `500 34px ${FONT}`; c.fillStyle = T.ink; c.textAlign = 'center'; c.fillText(R.auto ? tl('Pedal to go on', 'Pedałuj, żeby jechać dalej') : tl('Paused', 'Pauza'), w / 2, h * 0.42); }
 }
 function sceneLoop(now) {
   requestAnimationFrame(sceneLoop);
-  if (S.view !== 'scenic' || !R.route || document.hidden || !$('#v-ride').classList.contains('on') || now - scene.drawn < (calm.matches ? 1000 : 33)) return;
+  if (S.view !== 'scenic' || !R.route || document.hidden || !$('#v-ride').classList.contains('on') || now - scene.drawn < (calm.matches ? 1000 : 6)) return;
   scene.drawn = now; drawScene(now);
 }
 requestAnimationFrame(sceneLoop);
+
+/* ================= media: something to watch or hear while riding ================= */
+// Every source here is free. None carries adverts except the world radio directory, which says so. Nothing is requested from any of them until the rider picks one.
+const getJ = async (u, ms = 15000) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(u, { signal: c.signal, credentials: 'omit' }); if (!r.ok) throw 0; return await r.json(); }
+  catch (e) { throw new Error(tl('That site can\'t be reached right now.', 'Ta strona jest teraz niedostępna.')); } finally { clearTimeout(t); } };
+const https = u => { const s = String(u || '').replace(/^http:/, 'https:'); try { return encodeURI(decodeURI(s)); } catch (e) { return encodeURI(s); } };
+const qWords = q => q.trim().replace(/[^\p{L}\p{N} ]+/gu, ' ').trim();
+const iaQ = (q, sort = 'downloads desc', yr) => getJ(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(q)}&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=year&rows=50&sort%5B%5D=${encodeURIComponent(sort)}&output=json`).then(d => d.response.docs.map(x => ({ id: x.identifier, title: String(x.title || x.identifier), sub: [[].concat(x.creator || []).join(', '), yr && x.year].filter(Boolean).join(' · ') })));
+// the lists that keep themselves fresh: ~week is what people opened this week, ~best the same among well-reviewed items, ~new the latest arrivals
+const IA_GOOD = ' AND num_reviews:[5 TO 100000] AND avg_rating:[4 TO 5]';
+const iaWith = (base, q, yr) => q === '~week' ? iaQ(base, 'week desc', yr) : q === '~best' ? iaQ(base + IA_GOOD, 'week desc', yr) : q === '~top' ? iaQ(base + IA_GOOD, 'avg_rating desc', yr) : q === '~new' ? iaQ(base, 'publicdate desc', yr)
+  : iaQ(base + (!q ? '' : q[0] === '~' ? ` AND ${q.slice(1)}` : ` AND (title:(${q}) OR creator:(${q}))`), 'downloads desc', yr);
+const iaFiles = async (id, ...res) => { const m = await getJ(`https://archive.org/metadata/${encodeURIComponent(id)}`);
+  for (const re of res) { const fs = (m.files || []).filter(f => re.test(f.format || '')); if (fs.length) return fs.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })).map(f => ({ title: f.title || f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '), url: `https://archive.org/download/${encodeURIComponent(id)}/${f.name.split('/').map(encodeURIComponent).join('/')}` })); }
+  return []; };
+const noFile = () => new Error(tl('This one has no file that plays here.', 'Tego nie da się tutaj odtworzyć.'));
+const FILMS = '(collection:Film_Noir OR collection:silent_films) AND mediatype:movies AND licenseurl:*publicdomain* AND NOT title:("birth of a nation")';
+const C3 = new Date().getFullYear() - 1987, c3Year = n => n + (n >= 37 ? 1986 : 1983);
+// stations paid for by listeners or by the public, with no advert breaks. Each one was played from this page before it was listed.
+const STATIONS = [
+  ['r357', 'Radio 357', 'Polska · muzyka i rozmowy', 'https://stream.radio357.pl/', 'pl'],
+  ['rns', 'Radio Nowy Świat', 'Polska · muzyka i rozmowy', 'https://stream.nowyswiat.online/mp3', 'pl'],
+  ['fip', 'FIP', tl('France · a bit of everything, picked by hand', 'Francja · wszystkiego po trochu, dobierane ręcznie'), 'https://icecast.radiofrance.fr/fip-midfi.mp3', 'mix'],
+  ['bbcws', 'BBC World Service', tl('London · news, talk and radio documentaries in English', 'Londyn · wiadomości, rozmowy i reportaże po angielsku'), 'https://stream.live.vc.bbcmedia.co.uk/bbc_world_service', 'talk'],
+  ['swissjazz', 'Radio Swiss Jazz', tl('Switzerland · jazz, soul, blues', 'Szwajcaria · jazz, soul, blues'), 'https://stream.srg-ssr.ch/m/rsj/mp3_128', 'jazz'],
+  ['swissclassic', 'Radio Swiss Classic', tl('Switzerland · classical', 'Szwajcaria · muzyka klasyczna'), 'https://stream.srg-ssr.ch/m/rsc_de/mp3_128', 'classical'],
+  ['nts1', 'NTS 1', tl('London · DJs, every kind of music', 'Londyn · didżeje, każdy rodzaj muzyki'), 'https://stream-relay-geo.ntslive.net/stream', 'mix'],
+  ['kexp', 'KEXP', tl('Seattle · indie and new music', 'Seattle · indie i nowa muzyka'), 'https://kexp-mp3-128.streamguys1.com/kexp128.mp3', 'mix'],
+  ['fipjazz', 'FIP Jazz', tl('France · jazz', 'Francja · jazz'), 'https://icecast.radiofrance.fr/fipjazz-midfi.mp3', 'jazz'],
+  ['fipgroove', 'FIP Groove', tl('France · funk, soul, hip-hop', 'Francja · funk, soul, hip-hop'), 'https://icecast.radiofrance.fr/fipgroove-midfi.mp3', 'mix'],
+  ['fipworld', 'FIP Monde', tl('France · music from around the world', 'Francja · muzyka świata'), 'https://icecast.radiofrance.fr/fipworld-midfi.mp3', 'mix'],
+  ['fmusique', 'France Musique', tl('France · classical', 'Francja · muzyka klasyczna'), 'https://icecast.radiofrance.fr/francemusique-midfi.mp3', 'classical'],
+  ['brklassik', 'BR-Klassik', tl('Germany · classical', 'Niemcy · muzyka klasyczna'), 'https://dispatcher.rndfnk.com/br/brklassik/live/mp3/mid', 'classical'],
+  ['oe1', 'Ö1', tl('Austria · classical and culture, speech in German', 'Austria · klasyka i kultura, mowa po niemiecku'), 'https://orf-live.ors-shoutcast.at/oe1-q2a', 'classical'],
+  ['klara', 'Klara', tl('Belgium · classical', 'Belgia · muzyka klasyczna'), 'https://icecast.vrtcdn.be/klara-high.mp3', 'classical'],
+  ['concertzender', 'Concertzender', tl('Netherlands · classical, jazz, new music', 'Holandia · klasyka, jazz, nowa muzyka'), 'https://streams.greenhost.nl:8006/live', 'classical'],
+  ['swisspop', 'Radio Swiss Pop', tl('Switzerland · pop', 'Szwajcaria · pop'), 'https://stream.srg-ssr.ch/m/rsp/mp3_128', 'mix'],
+  ['nts2', 'NTS 2', tl('London · DJs, every kind of music', 'Londyn · didżeje, każdy rodzaj muzyki'), 'https://stream-relay-geo.ntslive.net/stream2', 'mix'],
+  ['wfmu', 'WFMU', tl('New Jersey · freeform radio', 'New Jersey · radio bez formatu'), 'https://stream0.wfmu.org/freeform-128k', 'mix'],
+  ['dublab', 'dublab', tl('Los Angeles · DJs, every kind of music', 'Los Angeles · didżeje, każdy rodzaj muzyki'), 'https://dublab.out.airtime.pro/dublab_a', 'mix'],
+];
+const onAir = (it, url) => ({ type: 'audio', live: true, tracks: [{ title: it.title, url }] });
+const frameNode = (url, title) => { const f = document.createElement('iframe'); f.className = 'mframe'; f.src = url; f.title = title; f.allow = 'autoplay; fullscreen; encrypted-media'; f.setAttribute('allowfullscreen', ''); f.referrerPolicy = 'no-referrer'; f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-forms allow-presentation'); return f; };
+// ARTE lists its shelves page by page; a page is a subject (documentaries, science, jazz). Whole programmes of ten minutes or more are kept, collections are skipped.
+const arteList = async q => { const d = await getJ(`https://api.arte.tv/api/emac/v4/${LANG}/web/pages/${encodeURIComponent(q.replace('~', ''))}/`, 20000), seen = new Set(), out = [];
+  for (const z of d.zones || []) for (const x of (z.content && z.content.data) || []) { if (!x.kind || x.kind.code !== 'SHOW' || !(x.duration >= 600) || !x.programId || seen.has(x.programId)) continue; seen.add(x.programId);
+    out.push({ id: x.programId, title: [x.title, x.subtitle].filter(Boolean).join(' – '), sub: `${Math.round(x.duration / 60)} min · ${String(x.shortDescription || x.teaserText || z.title || '').replace(/\s+/g, ' ').slice(0, 110)}`, lg: LANG }); }
+  return out; };
+const arteOpen = async it => { const lg = /^[a-z]{2}$/.test(it.lg || '') ? it.lg : LANG; if (!/^[\w-]+$/.test(it.id)) throw noFile(); return { type: 'frame', node: frameNode(`https://www.arte.tv/embeds/${lg}/${it.id}?autoplay=true`, it.title), href: `https://www.arte.tv/${lg}/videos/${it.id}/` }; };
+const DOCS = 'mediatype:movies AND subject:(documentary) AND (licenseurl:*publicdomain* OR licenseurl:*creativecommons*) AND num_reviews:[5 TO 100000] AND avg_rating:[4 TO 5] AND year:[1900 TO 2015] AND NOT title:(fuhrer)';
+const SRC = [
+  { id: 'arte', kind: 'watch', name: 'ARTE', lang: 'app', lic: tl('public broadcaster, shown in its own player', 'nadawca publiczny, we własnym odtwarzaczu'), link: `https://www.arte.tv/${LANG}/`, noSearch: true,
+    about: tl('Documentaries of 25 to 90 minutes: the world today, science, history, nature. No adverts.', 'Filmy dokumentalne od 25 do 90 minut: współczesny świat, nauka, historia, przyroda. Bez reklam.'),
+    topics: [[tl('documentaries now', 'dokumenty teraz'), '~DOR'], [tl('science', 'nauka'), '~SCI'], [tl('history', 'historia'), '~HIS'], [tl('nature and travel', 'przyroda i podróże'), '~DEC'], [tl('society', 'społeczeństwo'), '~ACT'], [tl('culture', 'kultura'), '~CPO']],
+    list: arteList, open: arteOpen },
+  { id: 'artec', kind: 'watch', name: 'ARTE Concert', lang: 'app', lic: tl('public broadcaster, shown in its own player', 'nadawca publiczny, we własnym odtwarzaczu'), link: `https://www.arte.tv/${LANG}/arte-concert/`, noSearch: true,
+    about: tl('Whole concerts of one to two hours: pop, jazz, classical, electronic, opera. No adverts.', 'Całe koncerty, od godziny do dwóch: pop, jazz, klasyka, elektronika, opera. Bez reklam.'),
+    topics: [[tl('on now', 'teraz'), '~ARTE_CONCERT'], ['pop & rock', '~MUA'], ['jazz', '~JAZ'], [tl('classical', 'klasyka'), '~CLA'], [tl('electronic', 'elektronika'), '~MUE'], ['metal', '~MET'], ['hip-hop', '~HIP'], ['opera', '~OPE'], [tl('world', 'muzyka świata'), '~MUD']],
+    list: arteList, open: arteOpen },
+  { id: 'vimeo', kind: 'watch', name: 'Vimeo Staff Picks', lang: 'en', lic: tl('shown in the Vimeo player', 'w odtwarzaczu Vimeo'), link: 'https://vimeo.com/channels/staffpicks', noSearch: true,
+    about: tl('Short films picked by the Vimeo staff: documentary, animation, drama. Most run 5 to 15 minutes. No adverts.', 'Krótkie filmy wybrane przez redakcję Vimeo: dokument, animacja, fabuła. Większość trwa od 5 do 15 minut. Bez reklam.'),
+    topics: [[tl('newest picks', 'najnowsze wybory'), '~staffpicks'], [tl('documentary', 'dokument'), '~documentaryfilm']],
+    list: async q => (await Promise.all([1, 2, 3].map(p => getJ(`https://vimeo.com/api/v2/channel/${encodeURIComponent(q.replace('~', ''))}/videos.json?page=${p}`).catch(() => [])))).flat().filter(v => v && v.id && v.embed_privacy !== 'nowhere').map(v => ({ id: String(v.id), title: String(v.title || ''), sub: `${Math.max(1, Math.round((v.duration || 0) / 60))} min · ${v.user_name || ''}` })),
+    open: async it => { if (!/^\d+$/.test(it.id)) throw noFile(); return { type: 'frame', node: frameNode(`https://player.vimeo.com/video/${it.id}?autoplay=1&dnt=1`, it.title), href: `https://vimeo.com/${it.id}` }; } },
+  { id: 'films', kind: 'watch', name: tl('Classic films', 'Klasyka kina'), lang: 'en', lic: tl('marked public domain at the Internet Archive', 'oznaczone jako domena publiczna w Internet Archive'), link: 'https://archive.org/details/feature_films',
+    about: tl('Whole films from the 1910s to the 1950s: film noir, Keaton, Chaplin, Fritz Lang. The list follows what people watch this week.', 'Całe filmy z lat 1910–1959: film noir, Keaton, Chaplin, Fritz Lang. Lista pokazuje to, co ludzie oglądają w tym tygodniu.'),
+    topics: [[tl('watched this week', 'oglądane w tym tygodniu'), '~week'], [tl('documentaries', 'dokumenty'), '~docs'], [tl('best rated', 'najlepiej oceniane'), '~top'], ['film noir', '~collection:Film_Noir'], [tl('silent films', 'kino nieme'), '~collection:silent_films'], [tl('newly added', 'nowo dodane'), '~new']],
+    list: q => q === '~docs' ? iaQ(DOCS, 'week desc', true) : iaWith(FILMS, q, true),
+    open: async it => { const tr = await iaFiles(it.id, /^h\.264( IA)?$/i, /^(512Kb MPEG4|MPEG4)$/i); if (!tr.length) throw noFile(); return { type: 'video', tracks: tr.length === 1 ? [{ ...tr[0], title: it.title }] : tr }; } },
+  { id: 'nasa', kind: 'watch', name: 'NASA', lang: 'en', lic: tl('public domain', 'domena publiczna'), link: 'https://images.nasa.gov',
+    about: tl('Films from the NASA archive: this year\'s missions first, then Apollo, Mars, the Earth from orbit.', 'Filmy z archiwum NASA: najpierw tegoroczne misje, potem Apollo, Mars, Ziemia z orbity.'),
+    topics: [[tl('new', 'nowe'), '~year'], [tl('documentaries', 'dokumenty'), 'documentary'], ['Apollo', 'Apollo'], [tl('Earth', 'Ziemia'), 'Earth from space'], ['Mars', 'Mars rover'], ['Webb', 'James Webb Space Telescope'], ['ISS', 'International Space Station'], ['Artemis', 'Artemis']],
+    list: async q => { const yr = q === '~year', d = (await getJ(`https://images-api.nasa.gov/search?${yr ? 'year_start=' + new Date(Date.now() - 60 * 864e5).getFullYear() : 'q=' + encodeURIComponent(q[0] === '~' ? q.slice(1) : q)}&media_type=video&page_size=${yr ? 100 : 50}`)).collection.items.map(i => i.data[0]);
+      return (yr ? d.filter(x => !/b-?roll|conference|briefing|ceremony|soundbite|interview|resource reel/i.test(x.title) && String(x.date_created) <= new Date().toISOString()).sort((a, b) => String(b.date_created).localeCompare(String(a.date_created))) : d).map(x => ({ id: x.nasa_id, title: x.title, sub: `${String(x.date_created || '').slice(0, yr ? 10 : 4)} · ${String(x.description || '').slice(0, 120)}` })); },
+    open: async it => { const fs = (await getJ(`https://images-api.nasa.gov/asset/${encodeURIComponent(it.id)}`)).collection.items.map(x => https(x.href)), f = ['~medium.mp4', '~small.mp4', '~mobile.mp4', '~orig.mp4', '.mp4'].map(s => fs.find(u => u.endsWith(s))).find(Boolean); if (!f) throw noFile(); return { type: 'video', tracks: [{ title: it.title, url: f }] }; } },
+  { id: 'ccc', kind: 'watch', name: 'media.ccc.de', lang: 'en', lic: tl('free licence, mostly CC BY', 'wolna licencja, przeważnie CC BY'), link: 'https://media.ccc.de', noSearch: true,
+    about: tl('Talks on technology, science and society from the Chaos Communication Congress. English audio where there is one.', 'Wykłady o technologii, nauce i społeczeństwie z Chaos Communication Congress. Po angielsku, jeśli jest taka ścieżka.'),
+    topics: [...[0, 1, 2, 3].map(i => [`${C3 - i}C3 · ${c3Year(C3 - i)}`, `~${C3 - i}c3`]), [tl('newest talks', 'najnowsze wykłady'), '~recent']],
+    list: async q => { const rec = q === '~recent', all = (await getJ(rec ? 'https://api.media.ccc.de/public/events/recent' : `https://api.media.ccc.de/public/conferences/${encodeURIComponent(q.replace('~', ''))}`)).events.filter(e => e.length > 600);
+      return (rec ? all : all.sort((a, b) => b.view_count - a.view_count)).slice(0, 60).map(e => ({ id: e.guid, title: e.title, sub: `${Math.round(e.length / 60)} min${e.persons && e.persons.length ? ' · ' + e.persons.slice(0, 2).join(', ') : ''}${rec && e.conference_title ? ' · ' + e.conference_title : ''}`, lg: e.original_language })); },
+    open: async it => { const rs = (await getJ(`https://api.media.ccc.de/public/events/${encodeURIComponent(it.id)}`)).recordings.filter(r => r.mime_type === 'video/mp4').sort((a, b) => a.width - b.width), r = rs.find(x => x.language === 'eng') || rs.find(x => x.language === it.lg) || rs[0]; if (!r) throw noFile(); return { type: 'video', tracks: [{ title: it.title, url: https(r.recording_url) }] }; } },
+  { id: 'radio', kind: 'listen', name: tl('Radio without adverts', 'Radio bez reklam'), lang: 'app', lic: tl('public and listener-funded stations', 'stacje publiczne i utrzymywane przez słuchaczy'), link: '',
+    about: tl('Live stations with no advert breaks: jazz, classical, DJs who pick their own records.', 'Stacje na żywo bez bloków reklamowych: jazz, klasyka, didżeje, którzy sami dobierają płyty.'),
+    topics: [[tl('all', 'wszystkie'), ''], ['jazz', '~jazz'], [tl('classical', 'klasyka'), '~classical'], [tl('a bit of everything', 'wszystkiego po trochu'), '~mix'], [tl('in Polish', 'po polsku'), '~pl']],
+    list: async q => { const g = q[0] === '~' ? q.slice(1) : '', w = g ? '' : q.toLowerCase(), l = STATIONS.filter(s => g ? s[4] === g : `${s[1]} ${s[2]}`.toLowerCase().includes(w)).map(s => ({ id: s[0], title: s[1], sub: s[2] }));
+      return PL ? l : l.sort((a, b) => /^Polska/.test(a.sub) - /^Polska/.test(b.sub)); },
+    open: async it => { const s = STATIONS.find(x => x[0] === it.id); if (!s) throw noFile(); return onAir(it, s[3]); } },
+  { id: 'nts', kind: 'listen', name: 'NTS Infinite Mixtapes', lang: 'en', lic: tl('NTS Radio, paid for by listeners', 'NTS Radio, utrzymywane przez słuchaczy'), link: 'https://www.nts.live/infinite-mixtapes', noSearch: true,
+    about: tl('Endless music by mood, picked by NTS: Poolside, Slow Focus, 4 To The Floor, jazz, classical. No talk, no adverts.', 'Muzyka bez końca według nastroju, dobierana przez NTS: Poolside, Slow Focus, 4 To The Floor, jazz, klasyka. Bez gadania, bez reklam.'),
+    topics: [], list: async () => ((await getJ('https://www.nts.live/api/v2/mixtapes')).results || []).filter(m => /^https:\/\/stream-mixtape-geo\.ntslive\.net\//.test(m.audio_stream_endpoint || '')).map(m => ({ id: String(m.mixtape_alias || m.audio_stream_endpoint.split('/').pop()), title: String(m.title || ''), sub: String(m.subtitle || ''), url: m.audio_stream_endpoint })),
+    open: async it => { if (!/^https:\/\/stream-mixtape-geo\.ntslive\.net\//.test(it.url || '')) throw noFile(); return onAir(it, it.url); } },
+  { id: 'soma', kind: 'listen', name: 'SomaFM', lang: 'en', lic: tl('paid for by listeners', 'utrzymywane przez słuchaczy'), link: 'https://somafm.com',
+    about: tl('Music channels put together by people, not by a formula: ambient, electronic, jazz, indie. Live, no adverts.', 'Kanały muzyczne układane przez ludzi, nie przez algorytm: ambient, elektronika, jazz, indie. Na żywo, bez reklam.'),
+    topics: [[tl('most listeners now', 'najwięcej słuchaczy teraz'), ''], ['ambient', '~ambient'], [tl('electronic', 'elektronika'), '~electronic'], ['indie', '~alternative'], [tl('eclectic', 'eklektyczne'), '~eclectic'], ['lounge', '~lounge'], [tl('world', 'muzyka świata'), '~world']],
+    list: async q => { const ch = (await getJ('https://somafm.com/channels.json')).channels, g = q[0] === '~' ? q.slice(1) : '', w = g ? '' : q.toLowerCase();
+      return ch.filter(c => g ? String(c.genre || '').includes(g) : `${c.title} ${c.description} ${c.genre}`.toLowerCase().includes(w)).sort((a, b) => b.listeners - a.listeners).map(c => ({ id: c.id, title: c.title, sub: String(c.description || ''), now: c.lastPlaying || '' })); },
+    open: async it => onAir(it, `https://ice2.somafm.com/${encodeURIComponent(it.id)}-128-mp3`) },
+  { id: 'globe', kind: 'listen', name: tl('Radio globe', 'Globus radiowy'), lang: 'app', ads: true, frame: true, lic: tl('the Radiocast site, shown inside cyqo', 'strona Radiocast, pokazana w cyqo'), link: 'https://radiocast.co',
+    about: tl('Turn the globe and tune in to any dot on it. This is the Radiocast site inside cyqo: it counts its visits, and stations may play adverts.', 'Obróć globus i włącz dowolny punkt. To strona Radiocast wewnątrz cyqo: liczy swoje odwiedziny, a stacje mogą nadawać reklamy.'),
+    topics: [], noSearch: true, list: async () => [],
+    // the page gets no way to move this tab somewhere else: scripts and its own storage, nothing more
+    open: async () => ({ type: 'frame', node: frameNode('https://radiocast.co/', 'Radiocast'), href: 'https://radiocast.co' }) },
+];
+const M = { kind: ['watch', 'listen', 'favs'].find(k => k === store.get('mkind', 'watch')) || 'watch', view: 'sources', src: null, q: '', items: null, play: null, tr: 0, busy: null, err: '', token: 0, favList: [] };
+const mSrc = id => SRC.find(s => s.id === id);
+const mKeep = t => { const p = M.play; store.set('media', p ? { src: p.src.id, it: p.it, tr: M.tr, t: p.live ? 0 : Math.floor(t || 0) } : null); };
+// favourites live in the settings, so they travel with them: this browser, the data folder, the backup file
+const favs = () => Array.isArray(S.favs) ? S.favs : (S.favs = []), favAt = (src, it) => favs().findIndex(f => f && f.src === src.id && f.it && f.it.id === it.id), isFav = (src, it) => favAt(src, it) >= 0;
+function favToggle(src, it) { const k = favAt(src, it); if (k >= 0) favs().splice(k, 1); else { const { now, ...keep } = it; favs().unshift({ src: src.id, it: keep }); if (favs().length > 300) favs().length = 300; } saveS(); return k < 0; }
+function mLoad(at) {
+  const p = M.play, v = $('#mVid'), a = $('#mAudio'); v.pause(); a.pause(); $('#mStage').hidden = true; $('#mAud').hidden = true; if (!p || p.type === 'frame') { v.removeAttribute('src'); a.removeAttribute('src'); mKeep(0); return; }
+  const el = p.type === 'video' ? v : a, t = p.tracks[M.tr]; (p.type === 'video' ? a : v).removeAttribute('src'); el.src = t.url;
+  if (at > 1 && !p.live) el.addEventListener('loadedmetadata', () => { try { el.currentTime = at; } catch (e) {} }, { once: true });
+  el.play().catch(() => {}); mKeep(at);
+}
+for (const id of ['#mVid', '#mAudio']) { const el = $(id); let last = 0; for (const ev of ['play', 'pause', 'volumechange']) el.addEventListener(ev, () => broadcastStatus());
+  el.addEventListener('ended', () => { if (M.play && M.play.tracks && M.tr < M.play.tracks.length - 1) { M.tr++; mLoad(0); mRender(); } });
+  el.addEventListener('timeupdate', () => { if (Math.abs(el.currentTime - last) >= 5) { last = el.currentTime; mKeep(last); } });
+  el.addEventListener('error', () => { if (el.getAttribute('src')) { M.err = M.play && M.play.live ? tl('This station isn\'t answering right now. Try another one.', 'Ta stacja teraz nie odpowiada. Spróbuj innej.') : tl('This file doesn\'t play in this browser. Try another one.', 'Ten plik nie odtwarza się w tej przeglądarce. Spróbuj innego.'); mRender(); } }); }
+async function mList(q) { const tk = ++M.token; M.q = q; M.items = null; M.err = ''; M.view = 'list'; mRender();
+  try { const items = await M.src.list(q); if (tk !== M.token) return; M.items = items; } catch (e) { if (tk !== M.token) return; M.err = e.message; M.items = []; } mRender(); }
+async function mOpen(src, it, tr = 0, at = 0) { const tk = ++M.token; M.err = ''; M.busy = it.id; mRender();
+  try { const p = await src.open(it); if (tk !== M.token) return; M.play = { ...p, src, it }; M.src = src; if (M.kind !== 'favs') M.kind = src.kind; M.tr = Math.max(0, Math.min(tr, (p.tracks || [0]).length - 1)); M.view = 'now'; M.busy = null; mLoad(at); $('#mBody').scrollTop = 0; }
+  catch (e) { if (tk !== M.token) return; M.busy = null; M.err = e.message; } mRender(); }
+function mRender() {
+  const bar = $('#mBar'), body = $('#mBody'), p = M.play, now = M.view === 'now' && p, kinds = [['watch', tl('watch', 'oglądaj')], ['listen', tl('listen', 'słuchaj')], ['favs', tl('favourites', 'ulubione')]];
+  const star = (key, on) => `<button class="mstar" data-fav="${key}" aria-pressed="${on}" aria-label="${on ? tl('Remove from favourites', 'Usuń z ulubionych') : tl('Add to favourites', 'Dodaj do ulubionych')}">${on ? '★' : '☆'}</button>`;
+  const row = (attr, title, sub, tag, on, st) => `<div class="mrow${on ? ' on' : ''}"><button class="mmain" ${attr}><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${tag ? `<span class="tg">${esc(tag)}</span>` : ''}</button>${st || ''}</div>`;
+  const nowRow = () => p ? row('data-now="1"', p.it.title, `${tl('open now', 'otwarte teraz')} · ${p.src.name}`, tl('NOW', 'TERAZ'), true) : '';
+  bar.innerHTML = (now ? '' : `<div class="seg" role="group" aria-label="${tl('Kind of media', 'Rodzaj mediów')}">${kinds.map(([k, l]) => `<button data-k="${k}" class="${k === M.kind && M.view !== 'now' ? 'on' : ''}" aria-pressed="${k === M.kind && M.view !== 'now'}">${l}</button>`).join('')}</div>`)
+    + (M.view !== 'sources' ? `<button class="btn sm ghost" id="mBack">${!now ? tl('all sources', 'wszystkie źródła') : M.items ? tl('back to the list', 'wróć do listy') : M.kind === 'favs' ? tl('back to favourites', 'wróć do ulubionych') : tl('all sources', 'wszystkie źródła')}</button><span class="ttl">${esc(now ? p.it.title : M.src.name)}</span>${now ? star('now', isFav(p.src, p.it)) : ''}` : '');
+  $('#mStage').hidden = !(now && p.type === 'video'); $('#mAud').hidden = !(now && p.type === 'audio'); if (now && p.type === 'audio') $('#mAudT').textContent = p.it.title + (p.live ? ` · ${tl('live', 'na żywo')}` : '');
+  const err = M.err ? `<p class="mnote err" role="alert">${esc(M.err)}</p>` : '';
+  if (now) {
+    if (p.type === 'frame') { if (body.firstChild !== p.node) { body.textContent = ''; body.appendChild(p.node); } }
+    else body.innerHTML = err + (p.tracks.length > 1 ? p.tracks.map((t, i) => row(`data-tr="${i}"`, t.title, '', i === M.tr ? tl('NOW', 'TERAZ') : '', i === M.tr)).join('') : p.live ? `<p class="mnote">${esc(p.it.sub || '')}</p>` : '');
+    $('#mCredit').innerHTML = `${tl('Source:', 'Źródło:')} ${p.href || p.src.link ? `<a href="${esc(p.href || p.src.link)}" target="_blank" rel="noopener">${esc(p.src.name)}</a>` : esc(p.src.name)} · ${esc(p.src.lic)}`;
+  } else if (M.view === 'list') {
+    const s = M.src; body.innerHTML = `<div class="mtools">${s.topics.length ? `<div class="seg">${s.topics.map(([l, q]) => `<button data-top="${esc(q)}" class="${q === M.q ? 'on' : ''}" aria-pressed="${q === M.q}">${esc(l)}</button>`).join('')}</div>` : ''}${s.noSearch ? '' : `<form id="mFind"><input type="search" id="mQ" placeholder="${tl('name or word', 'nazwa albo słowo')}" aria-label="${tl('Search', 'Szukaj')} ${esc(s.name)}" value="${M.q[0] === '~' ? '' : esc(M.q)}"><button class="btn sm" type="submit">${tl('search', 'szukaj')}</button></form>`}</div>`
+      + err + (M.items === null ? `<p class="mnote" role="status">${tl('Loading…', 'Wczytywanie…')}</p>` : !M.items.length && !M.err ? `<p class="mnote">${tl('Nothing found. Try another word.', 'Nic nie znaleziono. Spróbuj innego słowa.')}</p>` : M.items.map((it, i) => row(`data-it="${i}"${M.busy ? ' disabled' : ''}`, it.title, [it.sub, it.now && `${tl('now:', 'teraz:')} ${it.now}`].filter(Boolean).join(' · '), M.busy === it.id ? '…' : '', p && p.src === s && p.it.id === it.id, star('i' + i, isFav(s, it)))).join(''));
+    $('#mCredit').innerHTML = `${s.link ? `<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)} · ${esc(s.lic)} · ${s.ads ? tl('free, but many stations play adverts', 'za darmo, ale wiele stacji nadaje reklamy') : tl('free, no adverts', 'za darmo, bez reklam')}`;
+  } else if (M.kind === 'favs') {
+    const fl = M.favList = favs().filter(f => f && f.it && mSrc(f.src)), kt = Object.fromEntries(kinds);
+    body.innerHTML = err + nowRow() + (fl.length ? fl.map((f, i) => { const s = mSrc(f.src); return row(`data-fo="${i}"${M.busy ? ' disabled' : ''}`, f.it.title, [s.name, f.it.sub].filter(Boolean).join(' · '), M.busy === f.it.id ? '…' : kt[s.kind].toUpperCase(), false, star('f' + i, true)); }).join('')
+        + `<p class="mnote">${tl('Favourites are saved with your settings: in this browser, in the data folder and in the backup file.', 'Ulubione zapisują się razem z ustawieniami: w tej przeglądarce, w folderze danych i w pliku kopii zapasowej.')}</p>`
+      : `<p class="mnote">${tl('Nothing here yet. Press ☆ next to a film, a talk or a station, and it stays here.', 'Jeszcze nic tu nie ma. Naciśnij ☆ przy filmie, wykładzie albo stacji, a zostanie tutaj.')}</p>`);
+    $('#mCredit').innerHTML = '';
+  } else {
+    const saved = store.get('media', null), ss = saved && mSrc(saved.src), list = SRC.filter(s => s.kind === M.kind).sort((a, b) => (a.lang === 'app' || a.lang === LANG ? 0 : 1) - (b.lang === 'app' || b.lang === LANG ? 0 : 1));
+    body.innerHTML = err + (p ? nowRow() : ss ? row(`data-cont="1"${M.busy ? ' disabled' : ''}`, saved.it.title, `${tl('continue where you stopped', 'kontynuuj od miejsca, w którym przerwano')} · ${ss.name}`, M.busy ? '…' : '') : '')
+      + list.map(s => row(`data-src="${s.id}"`, s.name, s.about, s.lang !== 'app' && s.lang !== LANG ? s.lang.toUpperCase() : '')).join('');
+    $('#mCredit').innerHTML = '';
+  }
+}
+$('#media').addEventListener('click', e => { const b = e.target.closest('button,a'); if (!b || !$('#media').contains(b)) return; const d = b.dataset;
+  if (d.fav) { const k = d.fav, f = k === 'now' ? M.play && { src: M.play.src, it: M.play.it } : k[0] === 'i' ? M.items && M.items[+k.slice(1)] && { src: M.src, it: M.items[+k.slice(1)] } : M.favList[+k.slice(1)] && { src: mSrc(M.favList[+k.slice(1)].src), it: M.favList[+k.slice(1)].it };
+    if (f) { const on = favToggle(f.src, f.it); b.setAttribute('aria-pressed', on); b.textContent = on ? '★' : '☆'; b.setAttribute('aria-label', on ? tl('Remove from favourites', 'Usuń z ulubionych') : tl('Add to favourites', 'Dodaj do ulubionych')); } }
+  else if (d.k) { M.kind = d.k; store.set('mkind', d.k); M.view = 'sources'; M.err = ''; mRender(); }
+  else if (b.id === 'mBack') { M.err = ''; if (M.view === 'now' && M.items) M.view = 'list'; else M.view = 'sources'; mRender(); }
+  else if (d.src) { M.src = mSrc(d.src); if (M.src.frame) { M.items = null; mOpen(M.src, { id: M.src.id, title: M.src.name, sub: '' }); } else mList(M.src.topics.length ? M.src.topics[0][1] : ''); }
+  else if (d.top != null) mList(d.top);
+  else if (d.it != null && M.items[+d.it]) mOpen(M.src, M.items[+d.it]);
+  else if (d.fo != null && M.favList[+d.fo]) { const f = M.favList[+d.fo]; M.items = null; mOpen(mSrc(f.src), f.it); }
+  else if (d.tr != null) { M.tr = +d.tr; mLoad(0); mRender(); }
+  else if (d.now) { M.view = 'now'; M.src = M.play.src; mRender(); }
+  else if (d.cont) { const s = store.get('media', null), src = s && mSrc(s.src); if (src) { M.items = null; mOpen(src, s.it, s.tr || 0, s.t || 0); } } });
+$('#media').addEventListener('submit', e => { if (e.target.id !== 'mFind') return; e.preventDefault(); const q = qWords($('#mQ').value); if (q) mList(q); });
 
 /* ================= phone remote: computer side ================= */
 const remote = { on: false, peer: null, conns: new Set(), bc: null, code: null, bcSeen: 0, netErr: false };
@@ -4486,21 +4829,32 @@ function onRemoteMsg(m, reply) {
   if (m.t === 'hello') { reply({ t: 'hi' }); reply(remoteStatus()); return; }
   if (m.t === 'cmd') remoteCmd(m);
 }
+// what the phone needs to show its media keys: the thing that is open, whether it plays, and the favourites it can start
+function mediaStatus() { const p = M.play, fl = favs().filter(f => f && f.it && mSrc(f.src)).slice(0, 8).map(f => ({ k: f.src + '|' + f.it.id, title: f.it.title, sub: mSrc(f.src).name }));
+  if (!p) return { favs: fl }; const el = p.type === 'video' ? $('#mVid') : p.type === 'audio' ? $('#mAudio') : null;
+  return { favs: fl, cur: p.src.id + '|' + p.it.id, title: p.it.title, src: p.src.name, type: p.type, live: !!p.live, playing: el ? !el.paused : null, n: (p.tracks || []).length, tr: M.tr, vol: el ? Math.round((el.muted ? 0 : el.volume) * 100) : null }; }
+function remoteMedia(m) { const c = m.c, p = M.play, el = p && (p.type === 'video' ? $('#mVid') : p.type === 'audio' ? $('#mAudio') : null);
+  if (c === 'mplay') { if (el) { if (el.paused) el.play().catch(() => {}); else el.pause(); } }
+  else if (c === 'mskip') { const k = M.tr + (m.v < 0 ? -1 : 1); if (p && p.tracks && k >= 0 && k < p.tracks.length) { M.tr = k; mLoad(0); mRender(); } }
+  else if (c === 'mvol') { for (const e of [$('#mVid'), $('#mAudio')]) { e.muted = false; e.volume = clamp(Math.round((e.volume + (m.v < 0 ? -0.1 : 0.1)) * 10) / 10, 0, 1); } }
+  else if (c === 'mfav') { const f = favs().find(x => x && x.it && x.src + '|' + x.it.id === m.v), s = f && mSrc(f.src);
+    if (s) { M.items = null; mOpen(s, f.it).then(() => { if (M.play && M.play.type !== 'audio' && S.view !== 'split') { S.view = 'split'; saveS(); syncView(); } broadcastStatus(); }); } }
+  broadcastStatus(); }
 function remoteCmd(m) {
-  const c = m.c;
+  const c = m.c; if (/^m(play|skip|vol|fav)$/.test(c)) return remoteMedia(m);
   if (c === 'go') { if (!R.route) return; if (R.finished) prepareRide(R.route, R.a, R.b); go(); }
   else if (c === 'pause') pause(false);
   else if (c === 'later') { if (R.running && !R.finished) saveForLater(); }
   else if (c === 'finish') { if (R.running && !R.finished) finish(R.len - R.dist <= 50); }
   else if (c === 'mode') { S.mode = m.v === 'erg' ? 'erg' : 'sim'; saveS(); syncMode(); if (R.route) R.ergCmd = null; sendControl(true); }
   else if (c === 'adj') { const v = clamp(+m.v || 0, -10, 10); if (S.mode === 'sim') S.difficulty = clamp(S.difficulty + v, 0, 100); else S.intensity = clamp(S.intensity + v, 60, 120); saveS(); syncMode(); sendControl(true); }
-  else if (c === 'view') { S.view = S.view === 'scenic' ? 'data' : 'scenic'; saveS(); syncView(); }
+  else if (c === 'view') nextView();
   if (R.route && !$('#v-ride').classList.contains('on') && !$('#dlg').open) show('ride');
   render(true); broadcastStatus();
 }
 function remoteStatus() {
   const now = performance.now(), fresh = now - live.lastData < 3000, avg3 = p3.length ? p3.reduce((a, b) => a + b, 0) / p3.length : 0;
-  const base = { t: 'st', mode: S.mode, sl: S.mode === 'sim' ? S.difficulty : S.intensity, view: S.view, trainer: trainer.connected, hr: live.hr || null, cad: fresh && live.cad ? Math.round(live.cad) : null, pow: fresh ? Math.round(avg3) : null };
+  const base = { t: 'st', mode: S.mode, sl: S.mode === 'sim' ? S.difficulty : S.intensity, view: S.view, trainer: trainer.connected, hr: live.hr || null, cad: fresh && live.cad ? Math.round(live.cad) : null, pow: fresh ? Math.round(avg3) : null, media: mediaStatus() };
   if (!R.route) return { ...base, state: 'none' };
   const p = pos(), gi = R.t > 0 ? ghostInfo() : null;
   return { ...base, state: R.finished ? 'finished' : !R.running ? 'ready' : R.paused ? (R.auto ? 'auto' : 'paused') : 'riding', name: lname(R.route.name),
@@ -4595,7 +4949,7 @@ const folder = {
     store.set('folderSeen', this.seen); return got;
   },
   async sync(first) { const out = this.dirty.size, got = await this.pull(); const n = this.dirty.size; if (!n && first) this.dirty.set('settings/', 'put'); await this.push(); this.at = Date.now();
-    if (got.settings) { ['ftp', 'weight', 'bike', 'cda', 'crr'].forEach(k => $('#s-' + k).value = S[k]); $('#s-autoPause').checked = S.autoPause; routes.forEach(plan); applyTheme(); syncMode(); syncView(); renderPace(); }
+    if (got.settings) { ['ftp', 'weight', 'bike', 'cda', 'crr'].forEach(k => $('#s-' + k).value = S[k]); $('#s-autoPause').checked = S.autoPause; $('#s-ghost').checked = S.ghost; ghostLabel(); routes.forEach(plan); applyTheme(); syncMode(); syncView(); renderPace(); }
     return { ...got, sent: n }; },
   fail(e) { console.warn('data folder', e); this.state = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'ask' : 'error'; this.err = e && e.message || String(e); this.paint(); },
   async start() { if (!this.can && !this.dir) { this.paint(); return; }
@@ -4640,18 +4994,18 @@ $('#bImport').onchange = async e => {
       await idb.put('routes', Object.fromEntries(ROUTE_KEYS.map(k => [k, r[k]]))); }
     for (const r of (d.rides || []).filter(ok)) await idb.put('rides', r);
     for (const t of (d.tracks || []).filter(x => ok(x) && Array.isArray(x.samples))) await idb.put('tracks', t);
-    const keep = ['ftp', 'weight', 'bike', 'cda', 'crr', 'difficulty', 'intensity', 'mode', 'theme', 'autoPause', 'view'];
+    const keep = ['ftp', 'weight', 'bike', 'cda', 'crr', 'difficulty', 'intensity', 'mode', 'theme', 'autoPause', 'view', 'favs', 'ghost'];
     if (d.settings) for (const k of keep) if (d.settings[k] !== undefined && typeof d.settings[k] === typeof S[k]) S[k] = d.settings[k];
     saveS(); store.set('lib1', true); store.set('lib', LIBV);
     routes = (await idb.all('routes')).map(hydrate).sort((a, b) => (a.added || '').localeCompare(b.added || '')); rides = await idb.all('rides');
-    ['ftp', 'weight', 'bike', 'cda', 'crr'].forEach(k => $('#s-' + k).value = S[k]); $('#s-autoPause').checked = S.autoPause;
+    ['ftp', 'weight', 'bike', 'cda', 'crr'].forEach(k => $('#s-' + k).value = S[k]); $('#s-autoPause').checked = S.autoPause; $('#s-ghost').checked = S.ghost; ghostLabel();
     applyTheme(); syncMode(); syncView(); renderPace(); renderRoutes(); renderRides();
     toast(tl(`Restored ${d.routes.length} routes and ${(d.rides || []).length} rides`, `Przywrócono. Tras: ${d.routes.length}, jazd: ${(d.rides || []).length}`));
   } catch (err) { toast(tl('Can\'t restore: ', 'Nie udało się przywrócić: ') + err.message, 6000); }
 };
 
 /* ================= boot ================= */
-window.FV = { ftmsPower, ftmsSim, fecMsg, fecPowerPage, fecGradePage, steadySpeed, curveAt, parseLink, tcx, codeFrom, get R() { return R; }, get rides() { return rides; }, get routes() { return routes; }, get folder() { return folder; }, get strava() { return strava; } };
+window.FV = { ftmsPower, ftmsSim, fecMsg, fecPowerPage, fecGradePage, steadySpeed, curveAt, parseLink, tcx, codeFrom, get R() { return R; }, get rides() { return rides; }, get routes() { return routes; }, get folder() { return folder; }, get strava() { return strava; }, get scene() { return scene; } };
 async function migrate() {
   let oldRoutes = null, oldHist = null;
   try { oldRoutes = JSON.parse(localStorage.getItem('rt.races') || 'null'); oldHist = JSON.parse(localStorage.getItem('rt.history') || 'null'); } catch (e) {}
@@ -4701,7 +5055,14 @@ document.body.innerHTML = `<div class="rm">
   <div class="rm-adj"><button class="btn rm-big" id="rmMinus" aria-label="${tl('Less', 'Mniej')}">−</button><div><span id="rmSlL">${tl('difficulty', 'trudność')}</span><b id="rmSl">—</b></div><button class="btn rm-big" id="rmPlus" aria-label="${tl('More', 'Więcej')}">+</button></div>
   <div class="seg" id="rmMode"><button data-m="sim">${tl('sim · gradient', 'sim · nachylenie')}</button><button data-m="erg">${tl('ERG · watts', 'ERG · waty')}</button></div>
   <div class="rm-row"><button class="btn" id="rmLater">${tl('save for later', 'dokończ później')}</button><button class="btn danger" id="rmFin">${tl('finish', 'zakończ')}</button></div>
-  <button class="btn ghost" id="rmView">${tl('switch scenic / dashboard on the big screen', 'przełącz krajobraz / panel na dużym ekranie')}</button>
+  <button class="btn ghost" id="rmView">${tl('switch the view on the big screen', 'zmień widok na dużym ekranie')}</button>
+  <div class="rm-media" id="rmMedia" hidden>
+    <div class="rm-mt"><span class="lg" id="rmMSrc"></span><b id="rmMTitle"></b></div>
+    <p class="muted small" id="rmMNote" hidden>${tl('This one has its own controls on the big screen.', 'To ma własne sterowanie na dużym ekranie.')}</p>
+    <div class="rm-mrow" id="rmMKeys"><button class="btn" id="rmPrev">${tl('previous', 'poprzedni')}</button><button class="btn" id="rmPlay">${tl('play', 'odtwarzaj')}</button><button class="btn" id="rmNext">${tl('next', 'następny')}</button></div>
+    <div class="rm-adj" id="rmMVol"><button class="btn" id="rmVolDn" aria-label="${tl('Quieter', 'Ciszej')}">−</button><div><span>${tl('volume', 'głośność')}</span><b id="rmVol">—</b></div><button class="btn" id="rmVolUp" aria-label="${tl('Louder', 'Głośniej')}">+</button></div>
+  </div>
+  <div class="rm-media" id="rmFavs" hidden><span class="lg">${tl('your favourites', 'twoje ulubione')}</span><div class="rm-favs" id="rmFavList"></div></div>
 </div>`;
 let send = null, kind = '', lastMsg = 0, st = null, finArm = 0;
 const setConn = (cls, txt) => { const p = $('#rmConn'); p.className = 'dev ' + cls; p.querySelector('span').textContent = txt; };
@@ -4722,7 +5083,18 @@ function onMsg(s) {
   const active = ['riding', 'paused', 'auto'].includes(s.state); $('#rmLater').disabled = !active; $('#rmFin').disabled = !active;
   document.querySelectorAll('#rmMode button').forEach(b => b.classList.toggle('on', b.dataset.m === s.mode));
   $('#rmSlL').textContent = s.mode === 'sim' ? tl('trainer difficulty', 'trudność trenażera') : tl('intensity', 'intensywność'); $('#rmSl').textContent = s.sl + '%';
+  // media on the big screen: what is open, its keys, and the favourites that can be started from here
+  const md = s.media || {}, open = !!md.title, own = md.type === 'video' || md.type === 'audio';
+  $('#rmMedia').hidden = !open;
+  if (open) { $('#rmMSrc').textContent = md.src + (md.live ? ' · ' + tl('live', 'na żywo') : md.n > 1 ? ` · ${md.tr + 1} / ${md.n}` : ''); $('#rmMTitle').textContent = md.title;
+    $('#rmMNote').hidden = own; $('#rmMKeys').hidden = !own; $('#rmMVol').hidden = !own;
+    $('#rmPlay').textContent = md.playing ? tl('pause', 'pauza') : tl('play', 'odtwarzaj');
+    $('#rmPrev').disabled = !(md.n > 1 && md.tr > 0); $('#rmNext').disabled = !(md.n > 1 && md.tr < md.n - 1); $('#rmVol').textContent = md.vol == null ? '—' : md.vol + '%'; }
+  const fl = md.favs || [], sig = JSON.stringify(fl) + '|' + (md.cur || ''); $('#rmFavs').hidden = !fl.length;
+  if (sig !== favSig) { favSig = sig; const box = $('#rmFavList'); box.textContent = '';
+    for (const f of fl) { const b = document.createElement('button'), t = document.createElement('b'), u = document.createElement('small'); b.className = 'btn' + (f.k === md.cur ? ' on' : ''); t.textContent = f.title; u.textContent = f.sub; b.append(t, u); b.onclick = () => cmd('mfav', f.k); box.appendChild(b); } }
 }
+let favSig = '';
 const cmd = (c, v) => { if (!send) return; send({ t: 'cmd', c, v }); try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} };
 let wl = null; document.addEventListener('click', async () => { try { if (!wl && 'wakeLock' in navigator) wl = await navigator.wakeLock.request('screen'); } catch (e) {} });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wl = null; });
@@ -4733,6 +5105,7 @@ document.querySelectorAll('#rmMode button').forEach(b => b.onclick = () => cmd('
 $('#rmMinus').onclick = () => cmd('adj', st && st.mode === 'erg' ? -2 : -5);
 $('#rmPlus').onclick = () => cmd('adj', st && st.mode === 'erg' ? 2 : 5);
 $('#rmView').onclick = () => cmd('view');
+$('#rmPlay').onclick = () => cmd('mplay'); $('#rmPrev').onclick = () => cmd('mskip', -1); $('#rmNext').onclick = () => cmd('mskip', 1); $('#rmVolDn').onclick = () => cmd('mvol', -1); $('#rmVolUp').onclick = () => cmd('mvol', 1);
 if (code) {
   let bc = null; try { bc = new BroadcastChannel('dot-remote-' + code.toLowerCase()); bc.onmessage = e => { if (!send) { send = m => bc.postMessage(m); kind = 'bc'; } onMsg(e.data); }; bc.postMessage({ t: 'hello' }); } catch (e) {}
   let peer = null;

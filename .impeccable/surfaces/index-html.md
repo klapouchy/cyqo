@@ -109,3 +109,41 @@ First-run setup and data clarity (2026-12-02). Owner's words are quoted in PRODU
 - With an estimated FTP the cue line reads "suggested first ride" and names the FTP test, with the reason and the two ways out (ride something else, type the FTP).
 - Saved status uses existing parts: the notice (green lamp when every ride has a second copy, amber with a "keep a second copy" key when one does not), a lamp line under the notes of a ride summary, and a ruled four-row list with lamps in Settings.
 - New keys: "get my rides back" in the Strava section and in the empty Rides state.
+
+Ride views (2026-12-02). Owner's words are quoted in PRODUCT.md.
+
+- Scenic is a drone view on the same black glass: the camera sits 6.5 m behind and 3 m above the rider, the road is drawn in perspective from the route's bends and gradients, and its edge lines carry the gradient colour ramp. Speed reads from the centre dashes, marker posts every 20 m and trees. Signs keep their old meaning: km posts, climb boards in the gradient colour, a dotted banner at each top, a chequered one at the finish. The ghost rides ahead or behind as a grey rider.
+- Game elements stay small and on the glass: a green pill counting time on target (with the best streak), and for 8 seconds after a top, the climb time against the plan.
+- Media is the third position of the view bank. The readout becomes a quarter-width column (power and target, the four secondary figures, the cue, three key stats); the rest is a face panel with a bank for watch, listen and favourites, ruled rows for sources and items, and a black stage for video. (A read position with a large-type reader was built first and removed at the owner's request.) On phones the readout is a strip across the top.
+- The panel states on every screen where the content comes from and under which licence.
+
+Media: radio, favourites, fresher lists (2026-12-02). Owner's words are quoted in PRODUCT.md.
+
+- The kind bank has a fourth position, favourites. A row is now a row with two keys: the main key opens the item, a square ☆ key at the right edge keeps it. ★ in ink means kept, ☆ in the muted tone means not. Un-starring in the favourites list leaves the row in place until the list is drawn again, so a slip can be undone.
+- The first topic of every source is the one that changes by itself; fixed subjects follow it.
+- A live station shows "live" after its name and has no resume position.
+- World radio is the only source that can carry adverts. Its line, its list footer and the note under the sources all say so.
+- Radio globe is the Radiocast site in a frame that fills the panel under the bar. It is the one place where another product's look appears inside cyqo; the bar above it and the source line below it stay cyqo's own and name the site.
+- On phones the kind bank is hidden once a source is open, to leave room for the list.
+
+Shadow rider (2026-12-02). Owner's words are quoted in PRODUCT.md.
+
+- The shadow is the same rider figure in the muted tone at 70%. Far up the road it shrinks to a dot, so it carries a name tag of one size ("your best · 42 m") on a hairline stem, drawn above everything else in the scene.
+- Bottom right of the scenic picture: distance in large figures, under it "your shadow is ahead" or "behind" and the shadow's time. Green when the shadow is behind.
+- Settings → Preferences has the switch, under auto-pause. Copy says "shadow rider" and "ghost" together, because the rest of the app already says ghost.
+
+Settings (2026-12-02). Owner: "make the settings page easier to use - keep the dieter rams look".
+
+What was wrong: seven blocks in two columns of equal row height, so the eye zig-zagged and short blocks left holes; the power targets sat at the bottom, far from the FTP field that produces them; nothing said that changes save by themselves; two drop-down lists hid three choices each.
+
+- One column of sections in task order: you and your bike, preferences, your data, Strava, phone remote, how it works. Each opens with the ink rule and its heading, as before.
+- A section index stands to the left on wide screens and stays in view: text keys with a lamp, like the tab bank. The lamp follows the section being read; a press scrolls to it and moves focus to its heading. On phones the index is a wrapped row of keys above the first section.
+- FTP and weight come first. The power targets table stands beside them (below on phones), so a change to FTP is seen at once. Bike weight, CdA and Crr sit under their own small heading with a line that says they can be left alone.
+- Preferences is a ruled list: name and one line of explanation on the left, the control on the right. Switches for auto-pause and shadow rider; banks of three keys for language and theme.
+- Help is last and is not mixed with settings. The riding keys are a ruled list with drawn key caps.
+- Under the page title: "Changes save by themselves, straight away."
+- Running text in settings is held to 68 characters; ruled lists to 720 px.
+
+Media keys on the phone remote (2026-12-02). Under the ride keys, below an ink rule: the source as a legend, the title, a row of three keys (previous, play or pause, next), the volume stepper in the same form as the difficulty stepper, then the favourites as full-width keys with the source under the name. The play key is a plain key: yellow stays with the ride start key alone.
+
+Media line-up (2026-12-02). ARTE, ARTE Concert and Vimeo items open in the provider's own player, in a frame that fills the panel between cyqo's bar (back key, title, star) and cyqo's source line. The source line names the provider and says "shown in its own player". Settings rows use the class `pref`; `opt` belongs to the optional ride controls and must not be reused.
