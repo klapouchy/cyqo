@@ -736,7 +736,7 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
 
 <section class="view" id="v-rides">
   <div class="ridehead"><h1 data-pl="Twoje jazdy">Your rides</h1><button class="btn sm ghost" id="selOn" hidden data-pl="zaznacz jazdy">select rides</button></div>
-  <p class="muted measure" data-pl="Jazdy zapisują się same. Wstrzymana jazda czeka tutaj, aż ją wznowisz. Twoja najszybsza ukończona jazda na trasie staje się duchem, z którym ścigasz się następnym razem.">Rides save by themselves. A paused ride waits here until you resume it. Your fastest finished ride on a route becomes the ghost you race next time.</p>
+  <p class="muted measure" data-pl="Jazdy zapisują się same. Wstrzymana jazda czeka tutaj, aż ją wznowisz. Twoja najszybsza ukończona jazda na trasie staje się duchem, z którym ścigasz się następnym razem. Ducha można wyłączyć w Ustawieniach.">Rides save by themselves. A paused ride waits here until you resume it. Your fastest finished ride on a route becomes the ghost you race next time. You can switch the ghost off in Settings.</p>
   <p class="notice" id="ridesSafe" hidden><span></span><button class="btn sm" id="safeBtn" hidden data-pl="zrób drugą kopię">keep a second copy</button></p>
   <div id="ridesBody"></div>
   <div class="fascia selbar" id="selBar" hidden>
@@ -771,6 +771,7 @@ dialog .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5);justi
         <label data-pl-t="język">language<select id="s-lang"><option value="auto" data-pl="Jak w przeglądarce">Match my browser</option><option value="en">English</option><option value="pl">Polski</option></select></label>
         <label data-pl-t="motyw">theme<select id="s-theme"><option value="auto" data-pl="Jak w systemie">Match my system</option><option value="light" data-pl="Jasny">Light</option><option value="dark" data-pl="Ciemny">Dark</option></select></label>
         <label class="check sw" data-pl-t="Pauzuj samoczynnie, gdy przestaję pedałować"><input type="checkbox" id="s-autoPause" role="switch"><span class="track"></span>Pause by itself when I stop pedalling</label>
+        <label class="check sw" data-pl-t="Pokazuj cień: ducha mojej najszybszej jazdy na tej trasie"><input type="checkbox" id="s-ghost" role="switch"><span class="track"></span>Show a shadow rider: the ghost of my fastest ride on the route</label>
       </div>
     </section>
     <section class="set">
@@ -3156,11 +3157,11 @@ const store = {
 };
 let oldS = null; try { oldS = JSON.parse(localStorage.getItem('rt.settings') || 'null'); } catch (e) {}
 const freshUser = !oldS && store.get('settings', null) === null;
-const S = Object.assign({ ftp: 250, weight: 75, bike: 9, cda: 0.32, crr: 0.004, difficulty: 100, intensity: 100, mode: 'sim', theme: 'auto', autoPause: true, lang: 'auto', setup: !freshUser, ftpEst: false, favs: [], stravaId: '', stravaSecret: '', view: 'data', remoteBase: '', remoteCode: '' }, oldS || {}, store.get('settings', {}));
+const S = Object.assign({ ftp: 250, weight: 75, bike: 9, cda: 0.32, crr: 0.004, difficulty: 100, intensity: 100, mode: 'sim', theme: 'auto', autoPause: true, ghost: true, lang: 'auto', setup: !freshUser, ftpEst: false, favs: [], stravaId: '', stravaSecret: '', view: 'data', remoteBase: '', remoteCode: '' }, oldS || {}, store.get('settings', {}));
 // set by the data folder once it exists; storage writes report here so the folder can follow
 const hook = { touch() {}, drop() {} };
 // rider settings that travel with the data folder; a change is only timestamped when one of these really changes, so a fresh browser's defaults never outrank a folder's settings
-const SYNC_KEYS = ['ftp', 'weight', 'bike', 'cda', 'crr', 'difficulty', 'intensity', 'mode', 'theme', 'lang', 'autoPause', 'view', 'setup', 'ftpEst', 'favs'], settingsSig = () => JSON.stringify(SYNC_KEYS.map(k => S[k]));
+const SYNC_KEYS = ['ftp', 'weight', 'bike', 'cda', 'crr', 'difficulty', 'intensity', 'mode', 'theme', 'lang', 'autoPause', 'view', 'setup', 'ftpEst', 'favs', 'ghost'], settingsSig = () => JSON.stringify(SYNC_KEYS.map(k => S[k]));
 if (store.get('settingsSig', null) === null) store.set('settingsSig', settingsSig());
 const saveS = () => { store.set('settings', S); const sig = settingsSig(); if (sig !== store.get('settingsSig', null)) { store.set('settingsSig', sig); store.set('settingsAt', new Date().toISOString()); hook.touch('settings'); } };
 const fmtT = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
@@ -3913,7 +3914,7 @@ function prepareRide(r, a, b) {
   R = freshRide(r, a, b);
   $('#rideEmpty').hidden = true; $('#dash').hidden = false;
   $('#profCap').textContent = `${lname(r.name)} · km ${km(a)}–${km(b)}`;
-  $('#sGhostL').textContent = R.pb ? tl('vs your best', 'do rekordu') : tl('vs plan', 'do planu');
+  ghostLabel();
   setControls(); render(true);
 }
 const pos = () => at(R.route, R.a + R.dist);
@@ -4070,9 +4071,11 @@ function perSecond(P) {
   }
   sendControl(false); drawAll(); if (remote.on) broadcastStatus();
 }
+// the shadow rider is the rider's own fastest finished ride on this route; switched off in Settings, the pacing plan is the only yardstick and nothing is drawn
+const ghostLabel = () => { $('#sGhostL').textContent = S.ghost && R && R.pb ? tl('vs your best', 'do rekordu') : tl('vs plan', 'do planu'); };
 function ghostInfo() {
   if (!R.route) return null; const r = R.route;
-  if (R.pb && R.pb.splits && R.pb.splits.length > 1) { const s = R.pb.splits, k = R.dist / 100, i = Math.min(s.length - 2, Math.floor(k));
+  if (S.ghost && R.pb && R.pb.splits && R.pb.splits.length > 1) { const s = R.pb.splits, k = R.dist / 100, i = Math.min(s.length - 2, Math.floor(k));
     const tAt = s[i] + (s[i + 1] - s[i]) * (k - i); let lo = 0, hi = s.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (s[m] <= R.t) lo = m; else hi = m; }
     const gd = Math.min(R.len, (lo + (s[hi] > s[lo] ? clamp((R.t - s[lo]) / (s[hi] - s[lo]), 0, 1) : 0)) * 100);
     return { delta: R.t - tAt, gx: R.a + clamp(gd, 0, R.len), lab: 'best' }; }
@@ -4125,7 +4128,7 @@ function render(force) {
 function drawAll() {
   if (!R.route || !$('#v-ride').classList.contains('on')) return;
   const r = R.route, x = R.a + R.dist, gi = R.t > 0 ? ghostInfo() : null;
-  drawProfile($('#cProfile'), r, R.a, R.b, { pos: x, done: x, climbs: true, ghost: gi && gi.gx, ghostLab: gi && (gi.lab === 'best' ? tl('best', 'rekord') : 'plan'), posLab: tl('you', 'ty') });
+  drawProfile($('#cProfile'), r, R.a, R.b, { pos: x, done: x, climbs: true, ghost: S.ghost && gi ? gi.gx : null, ghostLab: gi && (gi.lab === 'best' ? `${tl('best', 'rekord')} ${fmtT(R.pb.time)}` : 'plan'), posLab: tl('you', 'ty') });
   const ax0 = Math.min(x, Math.max(R.a, R.b - 2000)); drawProfile($('#cAhead'), r, ax0, Math.min(R.b, ax0 + 2000), { pos: x, labels: 200 });
   drawPower($('#cPower')); drawMap($('#cMap'), r, [R.a, R.b], x);
 }
@@ -4408,6 +4411,7 @@ function renderPace() {
 $('#s-theme').onchange = e => { S.theme = e.target.value; saveS(); applyTheme(); };
 $('#s-lang').value = S.lang; $('#s-lang').onchange = e => { if (R.id && !R.finished) { e.target.value = S.lang; return toast(tl('Finish or save the current ride first', 'Najpierw zakończ albo zapisz bieżącą jazdę')); } S.lang = e.target.value; saveS(); location.reload(); };
 $('#s-autoPause').checked = S.autoPause; $('#s-autoPause').onchange = e => { S.autoPause = e.target.checked; saveS(); };
+$('#s-ghost').checked = S.ghost; $('#s-ghost').onchange = e => { S.ghost = e.target.checked; saveS(); ghostLabel(); if (R && R.route) render(true); };
 
 /* ================= scenic view ================= */
 const scene = { crank: 0, last: 0, drawn: 0, on: 0, best: 0, cl: null, done: null, th: null, e0: null, roll: 0, rt: null, t0: 0 };
@@ -4430,7 +4434,7 @@ function headings(r) {
 }
 // a rider seen from behind; m is pixels per metre at the rider's distance
 function riderBack(c, X, Y, m, crank, lean, T, ghost) {
-  c.save(); c.translate(X, Y); c.globalAlpha = ghost ? 0.5 : 1; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.save(); c.translate(X, Y); c.globalAlpha = ghost ? 0.7 : 1; c.lineCap = 'round'; c.lineJoin = 'round';
   c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(0, 0, 0.42 * m, 0.08 * m, 0, 0, 7); c.fill();
   c.rotate(lean); const dark = ghost ? T.mute : '#0b0c0c', jer = ghost ? T.mute : T.you, lite = ghost ? T.mute : '#e9ebe9', lw = k => Math.max(1.5, k * m);
   c.strokeStyle = lite; c.lineWidth = lw(0.05); c.beginPath(); c.moveTo(0, -0.02 * m); c.lineTo(0, -0.68 * m); c.stroke();
@@ -4503,8 +4507,13 @@ function drawScene(now) {
   if (seen(R.b) && R.b < r.total + 1) arch(R.b - camS, 'finish', tl('finish', 'meta'));
   if (riding && live.cad > 0) scene.crank += live.cad / 60 * 2 * Math.PI * dt;
   const gi = R.t > 0 ? ghostInfo() : null;
-  if (gi && gi.gx != null) { const z = gi.gx - camS; if (z > 2 && z < 700 && Math.abs(gi.gx - ax) > 1.5) sp.push({ z, fn: () => { const [X, Y, sc] = P(z, -0.9); if (sc < 1.5) return; riderBack(c, X, Y, sc, scene.crank + 1, 0, T, true);
-    if (sc > 9) { c.font = `500 ${Math.round(clamp(0.3 * sc, 11, 16))}px ${FONT}`; c.fillStyle = T.ink; c.globalAlpha = .75; c.textAlign = 'center'; c.fillText(gi.lab === 'best' ? tl('your best', 'twój rekord') : 'plan', X, Y - 1.85 * sc); c.globalAlpha = 1; } } }); }
+  if (S.ghost && gi && gi.gx != null) { const z = gi.gx - camS, gap = gi.gx - ax; if (z > 2 && z < 700 && Math.abs(gap) > 1.5) {
+      sp.push({ z, fn: () => { const [X, Y, sc] = P(z, -0.9); if (sc >= 1.5) riderBack(c, X, Y, sc, scene.crank + 1, 0, T, true); else { c.fillStyle = T.mute; c.beginPath(); c.arc(X, Y - 1, 2, 0, 7); c.fill(); } } });
+      // a name tag of one size, drawn last so that no tree hides it: far up the road the shadow itself is only a few pixels tall
+      sp.push({ z: 0, fn: () => { const [X, Y, sc] = P(z, -0.9), uu = clamp(h / 420, 1, 2.4), fz = Math.round(13 * uu), txt = `${gi.lab === 'best' ? tl('your best', 'twój rekord') : 'plan'} · ${Math.round(gap)} m`;
+        c.font = `500 ${fz}px ${FONT}`; const bw = c.measureText(txt).width + 14 * uu, bh = fz * 1.75, top = Y - Math.max(4, 1.85 * sc), by = Math.max(4, top - 12 * uu - bh), bx = clamp(X - bw / 2, 4, w - bw - 4);
+        c.strokeStyle = T.ink; c.globalAlpha = .6; c.lineWidth = 1; c.beginPath(); c.moveTo(Math.round(X) + .5, by + bh); c.lineTo(Math.round(X) + .5, top); c.stroke(); c.globalAlpha = 1;
+        c.fillStyle = 'rgba(9,10,10,.72)'; rrect(c, bx, by, bw, bh, 2); c.fill(); c.fillStyle = T.ink; c.textAlign = 'center'; c.fillText(txt, bx + bw / 2, by + bh * 0.68); } }); } }
   sp.push({ z: BACK, fn: () => { const [X, Y, sc] = P(BACK); riderBack(c, X, Y, sc, scene.crank, lean, T, false); } });
   sp.sort((a, b) => b.z - a.z);
   // the ground, far to near: verge bands, road, an edge line in the gradient's colour, centre dashes.
@@ -4533,6 +4542,9 @@ function drawScene(now) {
   const inC = r.climbs.find(cl => ax >= r.dist[cl.a] && ax <= r.dist[cl.b]), nx = r.climbs.find(cl => r.dist[cl.a] > ax && r.dist[cl.a] < R.b);
   const [t1, t2] = inC ? [`${km(r.dist[inC.b] - ax)} km`, tl(`to the top of climb ${inC.no}`, `do szczytu podjazdu ${inC.no}`)] : nx ? [`${km(r.dist[nx.a] - ax)} km`, `${tl('to climb', 'do podjazdu')} ${nx.no} · ${nx.avg.toFixed(1)}%`] : [`${km(Math.max(0, R.b - ax))} km`, tl('to the finish', 'do mety')];
   if (w > 380) pill(w - 12, 12, t1, t2, null, true);
+  // where the shadow is, also when it is behind the camera or too far up the road to see
+  if (S.ghost && gi && gi.lab === 'best' && w > 380) { const gap = gi.gx - ax, ad = Math.abs(gap);
+    pill(w - 12, h - 58 * u - 12, ad < 1000 ? `${Math.round(ad)} m` : `${km(ad)} km`, `${gap > 1.5 ? tl('your shadow is ahead', 'twój cień jest z przodu') : gap < -1.5 ? tl('your shadow is behind', 'twój cień jest z tyłu') : tl('level with your shadow', 'równo z twoim cieniem')} · ${fmtT(R.pb.time)}`, gap < -1.5 ? T.ok : null, true); }
   // a little game: how long the power has stayed on target, and the result of each climb as it ends
   { const pw3 = p3.length ? p3.reduce((a2, b2) => a2 + b2, 0) / p3.length : 0, tw = S.mode === 'erg' ? (R.ergCmd ?? R.planW) : R.planW, onT = riding && tw > 0 && Math.abs(pw3 - tw) / tw <= 0.08;
     if (riding) scene.on = onT ? scene.on + dt : 0; if (scene.on > scene.best) scene.best = scene.on;
@@ -4909,7 +4921,7 @@ const folder = {
     store.set('folderSeen', this.seen); return got;
   },
   async sync(first) { const out = this.dirty.size, got = await this.pull(); const n = this.dirty.size; if (!n && first) this.dirty.set('settings/', 'put'); await this.push(); this.at = Date.now();
-    if (got.settings) { ['ftp', 'weight', 'bike', 'cda', 'crr'].forEach(k => $('#s-' + k).value = S[k]); $('#s-autoPause').checked = S.autoPause; routes.forEach(plan); applyTheme(); syncMode(); syncView(); renderPace(); }
+    if (got.settings) { ['ftp', 'weight', 'bike', 'cda', 'crr'].forEach(k => $('#s-' + k).value = S[k]); $('#s-autoPause').checked = S.autoPause; $('#s-ghost').checked = S.ghost; ghostLabel(); routes.forEach(plan); applyTheme(); syncMode(); syncView(); renderPace(); }
     return { ...got, sent: n }; },
   fail(e) { console.warn('data folder', e); this.state = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'ask' : 'error'; this.err = e && e.message || String(e); this.paint(); },
   async start() { if (!this.can && !this.dir) { this.paint(); return; }
@@ -4954,11 +4966,11 @@ $('#bImport').onchange = async e => {
       await idb.put('routes', Object.fromEntries(ROUTE_KEYS.map(k => [k, r[k]]))); }
     for (const r of (d.rides || []).filter(ok)) await idb.put('rides', r);
     for (const t of (d.tracks || []).filter(x => ok(x) && Array.isArray(x.samples))) await idb.put('tracks', t);
-    const keep = ['ftp', 'weight', 'bike', 'cda', 'crr', 'difficulty', 'intensity', 'mode', 'theme', 'autoPause', 'view'];
+    const keep = ['ftp', 'weight', 'bike', 'cda', 'crr', 'difficulty', 'intensity', 'mode', 'theme', 'autoPause', 'view', 'favs', 'ghost'];
     if (d.settings) for (const k of keep) if (d.settings[k] !== undefined && typeof d.settings[k] === typeof S[k]) S[k] = d.settings[k];
     saveS(); store.set('lib1', true); store.set('lib', LIBV);
     routes = (await idb.all('routes')).map(hydrate).sort((a, b) => (a.added || '').localeCompare(b.added || '')); rides = await idb.all('rides');
-    ['ftp', 'weight', 'bike', 'cda', 'crr'].forEach(k => $('#s-' + k).value = S[k]); $('#s-autoPause').checked = S.autoPause;
+    ['ftp', 'weight', 'bike', 'cda', 'crr'].forEach(k => $('#s-' + k).value = S[k]); $('#s-autoPause').checked = S.autoPause; $('#s-ghost').checked = S.ghost; ghostLabel();
     applyTheme(); syncMode(); syncView(); renderPace(); renderRoutes(); renderRides();
     toast(tl(`Restored ${d.routes.length} routes and ${(d.rides || []).length} rides`, `Przywrócono. Tras: ${d.routes.length}, jazd: ${(d.rides || []).length}`));
   } catch (err) { toast(tl('Can\'t restore: ', 'Nie udało się przywrócić: ') + err.message, 6000); }
