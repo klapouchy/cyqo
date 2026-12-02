@@ -6,6 +6,8 @@ An indoor training app for smart trainers (built for Garmin Tacx) that runs enti
 
 ## What it does
 
+- In **English and Polish**. The app picks the language from your browser; change it in **Settings → App → language**.
+
 - Rides GPX routes on your trainer over Bluetooth (FTMS, with Tacx FE-C fallback): **Sim** mode sends the road's gradient, **ERG** mode holds target watts.
 - Builds a pacing plan from your FTP: targets for every climb, a flat target, and a ghost to race.
 - Live dashboard plus an optional **Scenic** view of the road ahead.
@@ -63,6 +65,18 @@ Safari, Firefox and phone browsers have no folder access; use the backup file th
 ### Backup file
 
 `download backup` saves everything in one file and `restore from backup` reads it in another browser.
+
+## Languages
+
+English and Polish. On first open the app takes the first English or Polish entry in the browser's language list, and falls back to English. The choice in Settings is stored with the other settings.
+
+In `index.html` every piece of text carries both languages side by side:
+
+- Text in the markup is English, with Polish in a `data-pl` attribute (`data-pl-t` for the first text node of an element that has children, `data-pl-<attribute>` for attributes such as `aria-label`).
+- Text built in JavaScript is written as `tl('English', 'Polski')`. `plur(n, …)` picks the plural form.
+- Built-in routes and workouts keep their English name as their identity. Their Polish name (`pn`) and both descriptions (`d`, `pd`) are looked up by that name, so a library made in one language shows correctly in the other.
+
+Polish copy is informal, avoids gendered verb forms, and keeps the decimal point as a dot.
 
 ## Licence and credits
 

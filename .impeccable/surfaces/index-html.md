@@ -95,3 +95,10 @@ Rides, select mode (2026-12-01). Owner's request: "add ability o delete rides"; 
 - A fascia docked to the bottom of the view carries the count, "select all" or "select none", "select N demo rides" when there are demo rides, the red-text delete key that states its count, and "done". Escape or leaving the tab ends the mode.
 - One confirm for the lot. It states the riding time and distance being removed, and says so when a selected ride is a best time, is unfinished, or will also be removed from the data folder.
 - No new tokens. The bar reuses the fascia and the sticky dock of the ride controls; the checkbox is native with ink accent.
+
+Languages (2026-12-02). Owner's request: "add translations into english and polish - simplify the language - automatically guess language".
+
+- Every string exists in English and Polish; the language is guessed from the browser and can be set in Settings, App, language (the page reloads).
+- English copy was simplified: short sentences, one idea each, plain verbs ("Can't connect", "Rides save by themselves"). Headings changed with it: "Rider" is "You and your bike", "Your pacing guide" is "Your power targets", "How the trainer is controlled" is "How cyqo controls the trainer".
+- Polish is informal, with no gendered verb forms. Terms are fixed: jazda, trasa, podjazd, moc, cel, tętno, kadencja, nachylenie, trenażer, rekord, duch, obciążenie.
+- Layout changes made for Polish: on phones the section selector uses 14px type and tighter padding so "ustawienia" fits; the ride stat "climbed" is "w górę"; the heart-rate axis reads "200/min".
